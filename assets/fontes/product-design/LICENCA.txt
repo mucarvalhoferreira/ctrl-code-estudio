@@ -1,0 +1,10 @@
+Product Design — Vladimir Nikolic (2023)
+Fonte baixada do DaFont: https://www.dafont.com/pt/product-design.font
+Licença indicada no DaFont: 100% Grátis (livre para uso pessoal e comercial).
+O arquivo original da fonte não traz um texto de licença próprio.
+
+Ajustes feitos para este site, no arquivo ProductDesign-ctrlcode.ttf:
+- retiradas as linhas-guia (moldura fina e tracinhos em volta de cada letra);
+- acrescentadas letras acentuadas do português (á à â ã é ê í ó ô õ ú ü ç e maiúsculas),
+  hífen, meia-risca, travessão, ponto do meio e parênteses, desenhados no mesmo estilo.
+O desenho das letras originais não foi alterado.

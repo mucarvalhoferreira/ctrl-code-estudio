@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ctrl Code Estúdio — Aquisição + Gestão</title>
+<meta name="description" content="Sites, sistemas de gestão e marketing em três planos: Presença, Gestão e Expansão. O cliente acompanha cada etapa pelo painel." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='6' y='6' width='108' height='108' rx='30' fill='%230b0d0c' stroke='%235fe08f' stroke-width='7'/%3E%3Cpolyline points='34,70 60,42 86,70' fill='none' stroke='%23e8ede9' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='48' y1='88' x2='72' y2='88' stroke='%235fe08f' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=IBM+Plex+Sans:wght@400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="sites-incriveis.css" />
+<script src="sites-incriveis.js" defer></script>
+<script src="nuvem-desenhos.js" defer></script>
+<style>
+  /* =========================================================
+     CTRL CODE ESTÚDIO — sala de controle
+     Paleta: grafite (fundo) + verde de terminal (UM acento)
+     Fontes: Product Design (títulos) + Allerta Stencil (textos pequenos) + Share Tech Mono (textos secundários e rótulos)
+     Escala: 13 / 16 / 19 / 26 / 40 / 64 / 104
+     Espaço: 8 / 16 / 24 / 40 / 64 / 104 / 168
+     ========================================================= */
+  /* Product Design (Vladimir Nikolic, "100% Grátis" no DaFont — ver assets/fontes/product-design/LICENCA.txt), servida da pasta do site.
+     Esta versão não tem as linhas-guia em volta das letras e ganhou acentos, "ç" e sinais no mesmo estilo. */
+  @font-face { font-family: "Product Design"; src: url("assets/fontes/product-design/ProductDesign-ctrlcode.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  :root {
+    --fundo: #0b0d0c;
+    --sup: #121614;
+    --sup2: #181d1a;
+    --tinta: #e8ede9;
+    --suave: #8d9891;
+    --linha: rgba(232,237,233,.09);
+    --verde: #5fe08f;
+    --verde-esc: rgba(95,224,143,.12);
+    --mono: "Share Tech Mono", ui-monospace, monospace;
+    --texto: "IBM Plex Sans", system-ui, sans-serif; /* textos explicativos: fácil de ler em parágrafo */
+    --titulo: "Product Design", "Allerta Stencil", system-ui, sans-serif;
+    --ease: cubic-bezier(.7,0,.2,1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--fundo); color: var(--tinta);
+    font-family: var(--mono); font-size: 16px; line-height: 1.6;
+    overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  }
+  html { scrollbar-gutter: stable; } /* o espaço da barra de rolagem fica sempre reservado: a página não muda de largura quando a abertura termina */
+  body.intro-on { overflow: hidden; }
+  /* corta o que entra deslizando pelos lados, para o celular não alargar a página (clip não atrapalha as cenas presas) */
+  main { overflow-x: clip; }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--verde); color: var(--fundo); }
+  .mono { font-family: var(--mono); }
+  /* títulos na Product Design; o resto do texto fica na Share Tech Mono */
+  h1, h2, h3, .wm-main, .logo, .sala-cab .t-junto, .btn-zap { font-family: var(--titulo); font-synthesis: none; }
+  /* textos pequenos (logo do menu, botão, nomes dos módulos) ficam na Allerta Stencil: a Product Design só fica legível grande */
+  .logo, .modulo .mod-cab h3 { font-family: "Allerta Stencil", system-ui, sans-serif; }
+  /* botões na fonte dos títulos, como a frase da abertura */
+  .acao, .btn-zap { font-family: var(--titulo); font-synthesis: none; font-weight: 400; letter-spacing: .03em; }
+  .rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .rotulo b { color: var(--verde); font-weight: 500; }
+  .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+  /* grade fina de fundo, como papel milimetrado de painel */
+  .grade {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cpath d='M0 -6V6M-6 0H6M256 -6V6M250 0H262M0 250V262M-6 256H6M256 250V262M250 256H262' stroke='%23e8ede9' stroke-opacity='.28' stroke-width='1' fill='none'/%3E%3C/svg%3E"),
+      linear-gradient(rgba(232,237,233,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,237,233,.06) 1px, transparent 1px),
+      linear-gradient(rgba(232,237,233,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,237,233,.035) 1px, transparent 1px);
+    background-size: 256px 256px, 256px 256px, 256px 256px, 64px 64px, 64px 64px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 45%, rgba(0,0,0,.35) 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 45%, #000 45%, rgba(0,0,0,.35) 100%);
+  }
+  /* linha de varredura, como num monitor de controle */
+  .varredura {
+    position: fixed; left: 0; right: 0; top: 0; height: 160px; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(95,224,143,.035) 85%, rgba(95,224,143,.16) 99%, transparent);
+    animation: varrer 11s linear infinite;
+  }
+  @keyframes varrer { from { transform: translateY(-160px); } to { transform: translateY(100vh); } }
+  /* moldura da tela: cantoneiras + leitura de posição */
+  .hud { position: fixed; inset: 14px; z-index: 40; pointer-events: none; opacity: 0; transition: opacity 1s; }
+  .ready .hud { opacity: 1; transition-delay: 1.9s; }
+  .hud .c { position: absolute; width: 16px; height: 16px; border: 0 solid rgba(232,237,233,.28); }
+  .hud .c1 { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+  .hud .c2 { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+  .hud .c3 { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+  .hud .c4 { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; border-color: rgba(95,224,143,.6); }
+  .hud .ler { position: absolute; bottom: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(141,152,145,.75); font-variant-numeric: tabular-nums; }
+  .hud .ler.e { left: 26px; } .hud .ler.d { right: 26px; }
+  .hud .ler b { color: var(--verde); font-weight: 500; }
+  @media (max-width: 700px) { .hud .c1, .hud .c2 { display: none; } .hud .ler { font-size: 11px; } }
+  /* radar e luz ambiente atrás do topo */
+  .hero-fundo { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .hero-fundo .luz { position: absolute; width: 1100px; height: 1100px; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(95,224,143,.075), transparent 60%); }
+  /* o centro do radar fica na borda direita: só a metade esquerda aparece */
+  .radar { position: absolute; width: min(860px, 150vw, 80vh); aspect-ratio: 1; left: 100%; top: 50%; translate: -50% -50%; opacity: .7; }
+  .radar svg { width: 100%; height: 100%; }
+  .radar .giro {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg 290deg, rgba(95,224,143,.14) 360deg);
+    animation: girar 9s linear infinite;
+    mask-image: radial-gradient(circle, #000 69%, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000 69%, transparent 70%);
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  .radar .ponto { position: absolute; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--verde); opacity: 0; animation: piscar 9s linear infinite; }
+  @keyframes piscar { 0%, 100% { opacity: 0; } 2% { opacity: .9; } 30% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .varredura { display: none; } .radar .giro, .radar .ponto { animation: none; } }
+
+  /* =========================================================
+     ABERTURA: a logo (a tecla) + clique → a câmera entra na tecla e o site aparece lá dentro
+     ========================================================= */
+  .intro { position: fixed; inset: 0; z-index: 80; cursor: pointer; }
+  /* fundo escuro da abertura; ao clicar, ele some e quem cobre a tela é a "janela": um quadro escuro com o formato da tecla vazado no meio, que só aumenta de escala (leve para a placa de vídeo) */
+  /* quase opaco de propósito: o navegador já desenha o site por baixo enquanto a tecla está na tela, e o clique não trava (a diferença não aparece) */
+  .intro { background: rgba(7,8,7,.995); }
+  .intro .inner { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; }
+  .intro.entrando { background: transparent; cursor: default; }
+  .intro.entrando .tag, .intro.entrando .corner { opacity: 0 !important; transition: opacity .25s; transition-delay: 0s; }
+  .janela { position: fixed; z-index: 1; pointer-events: none; will-change: transform; }
+  .ctrl-logo { will-change: transform, opacity; }
+  .intro.entrando .ctrl-frame { transform: none; transition: none; }
+  .intro.entrando .ctrl-logo path, .intro.entrando .ctrl-logo .traco { opacity: 0; transition: none; }
+  .ctrl-frame { position: relative; padding: .1em .32em; transition: transform .35s var(--ease); }
+  .ctrl-logo { display: block; width: clamp(150px, 22vw, 250px); height: auto; opacity: 0; }
+  .intro.in .ctrl-logo { animation: wordIn 1.1s var(--ease) .1s forwards; }
+  @keyframes wordIn { from { opacity: 0; transform: translateY(8%); } to { opacity: 1; transform: none; } }
+  .ctrl-logo .tampa { transition: fill .3s; }
+  .intro.hover .ctrl-logo .tampa { fill: rgba(95,224,143,.06); }
+  .ctrl-logo .traco { transform-box: fill-box; transform-origin: center; transition: transform .35s var(--ease); }
+  .intro.hover .ctrl-logo .traco { transform: scaleX(1.35); }
+  .corner { position: absolute; width: 22px; height: 22px; border: 0 solid rgba(232,237,233,.45); opacity: 0; transition: all .9s var(--ease); }
+  .corner.tl { top: -26px; left: -30px; border-top-width: 1.5px; border-left-width: 1.5px; transform: translate(-14px,-14px); }
+  .corner.tr { top: -26px; right: -30px; border-top-width: 1.5px; border-right-width: 1.5px; transform: translate(14px,-14px); }
+  .corner.bl { bottom: -26px; left: -30px; border-bottom-width: 1.5px; border-left-width: 1.5px; transform: translate(-14px,14px); }
+  .corner.br { bottom: -26px; right: -30px; border-bottom-width: 1.5px; border-right-width: 1.5px; transform: translate(14px,14px); border-color: var(--verde); }
+  .intro.in .corner { opacity: 1; transform: none; transition-delay: .7s; }
+  .intro.hover .corner { transform: scale(.75); border-color: var(--verde); }
+  .tag { position: absolute; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #67716b; white-space: nowrap; opacity: 0; transition: opacity 1s 1s; }
+  .tag.t1 { top: -58px; left: -30px; } .tag.t2 { bottom: -60px; right: -30px; }
+  .tag b { color: var(--verde); font-weight: 500; }
+  .intro.in .tag { opacity: 1; }
+  .intro.hover .ctrl-frame { transform: scale(1.03); }
+  .intro.press .ctrl-frame { transform: scale(.95); transition-duration: .12s; }
+  .fake-cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 30px; height: 30px; pointer-events: none; opacity: 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,.6)); }
+  .fake-cursor svg { width: 100%; height: 100%; transition: transform .12s ease; transform-origin: 20% 10%; }
+  .fake-cursor.press svg { transform: scale(.82); }
+
+  /* ---------- Navegação ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center; padding: 20px clamp(16px, 3vw, 40px);
+    opacity: 0; transition: opacity 1s;
+  }
+  .ready nav { opacity: 1; transition-delay: 1.1s; }
+  nav::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: rgba(11,13,12,.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+  nav.rolou::before { opacity: 1; }
+  .logo { font-weight: 700; font-size: 15px; letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+  nav ul { display: flex; gap: 32px; list-style: none; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  nav ul a { color: var(--suave); transition: color .3s; }
+  nav ul a:hover { color: var(--tinta); }
+  nav ul a.zap { color: var(--verde); }
+  @media (max-width: 700px) { nav ul li:not(:last-child) { display: none; } }
+
+  /* no topo da página, a tela fica limpa: sem o logo pequeno do menu (o nome grande já está ali) e sem a leitura da moldura */
+  nav .logo { transition: opacity .4s; }
+  nav:not(.rolou) .logo { opacity: 0; pointer-events: none; }
+  .hud .ler { transition: opacity .5s; }
+  .no-topo .hud .ler { opacity: 0; }
+
+  /* =========================================================
+     CENA 1 — ABERTURA (minimalista: a marca, uma frase e o radar atrás)
+     ========================================================= */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 104px 0; }
+  .hero-centro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  /* a logo (desenho em SVG): as letras se escrevem quando as portas da abertura terminam de abrir */
+  .logo-marca { display: block; width: min(600px, 90vw); margin-bottom: clamp(28px, 3.6vw, 44px); }
+  .logo-marca svg { display: block; width: 100%; height: auto; overflow: visible; }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-marca .letras > path, .logo-marca .letras > g > path, .logo-marca .simbolo, .logo-marca .assinatura { opacity: 0; }
+    .ready .logo-marca .letras > path, .ready .logo-marca .letras > g > path { animation: escrever .78s ease-out forwards; animation-delay: calc(.2s + var(--d, 0s)); }
+    .ready .logo-marca .simbolo { animation: aparecerSimbolo .8s var(--ease) 0s forwards; }
+    .ready .logo-marca .assinatura { animation: aparecer .45s 1.8s forwards; }
+  }
+  @keyframes escrever { from { stroke-dasharray: 1.01; stroke-dashoffset: 1.01; opacity: 0; } to { stroke-dasharray: 1.01; stroke-dashoffset: 0; opacity: 1; } }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes aparecerSimbolo { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
+  .logo-marca .simbolo { transform-box: fill-box; transform-origin: center; }
+  /* a frase na fonte dos títulos, maior e em duas linhas; as palavras-chave em verde */
+  .hero-frase { font-family: var(--titulo); font-synthesis: none; font-size: clamp(21px, 2vw, 30px); line-height: 1.25; letter-spacing: .01em; max-width: 36ch; color: rgba(232,237,233,.66); text-wrap: balance; }
+  .hero-frase .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-top: .18em; margin-top: -.18em; } /* folga em cima para os acentos não serem cortados */
+  .hero-frase .w > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease); }
+  .ready .hero-frase .w > span { transform: none; transition-delay: calc(1.2s + var(--i) * .06s); }
+
+  .hero-frase em { font-style: normal; color: var(--verde); }
+  /* as duas ações do topo: falar agora ou ver o trabalho */
+  .hero-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 3.4vw, 40px); }
+  .acao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 22px; border-radius: 99px;
+    font-size: 14.5px; white-space: nowrap;
+    border: 1px solid rgba(232,237,233,.22); color: var(--tinta);
+    transition: border-color .3s, background-color .3s, transform .3s var(--ease);
+  }
+  .acao:hover { border-color: var(--verde); transform: translateY(-2px); }
+  .acao.cheia { background: var(--verde); border-color: var(--verde); color: var(--fundo); font-weight: 700; }
+  .acao.cheia:hover { background: #7ce9a5; }
+  .acao svg { width: 18px; height: 18px; }
+  .hero-acoes .acao { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform .9s var(--ease), border-color .3s, background-color .3s; }
+  .ready .hero-acoes .acao { opacity: 1; transform: none; transition-delay: 1.8s, 1.8s, 0s, 0s; }
+  .ready .hero-acoes .acao + .acao { transition-delay: 1.95s, 1.95s, 0s, 0s; }
+  .ready .hero-acoes .acao:hover { transform: translateY(-2px); transition-delay: 0s; }
+
+  /* indicação de rolagem: uma linha fina com um traço verde descendo */
+  .rolar { position: absolute; left: 50%; bottom: clamp(20px, 3vh, 32px); width: 24px; height: 56px; translate: -50% 0; opacity: 0; transition: opacity 1s; }
+  .ready .rolar { opacity: 1; transition-delay: 1.9s; }
+  .rolar::before, .rolar::after { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 100%; }
+  .rolar::before { background: rgba(232,237,233,.14); }
+  .rolar::after { height: 36%; background: var(--verde); animation: descer 2.4s var(--ease) infinite; }
+  @keyframes descer { from { transform: translateY(-100%); } to { transform: translateY(280%); } }
+  .rolar { overflow: hidden; }
+
+  @media (max-width: 600px) {
+    .hero-frase { max-width: 22ch; text-wrap: balance; }
+    .hero-acoes { flex-direction: column; align-items: stretch; width: min(100%, 300px); }
+  }
+
+
+  /* ---------- prateleira (lado esquerdo da abertura): o essencial para quem chega ----------
+     Cada informação é uma peça apoiada numa tábua. Depois da abertura, as tábuas entram e as peças
+     caem nelas, uma de cada vez; ao passar o mouse, a peça sai da prateleira em direção a quem olha. */
+  .prateleira { width: min(100%, 360px); margin-top: clamp(40px, 6vh, 64px); text-align: left; perspective: 900px; }
+  .pt-cab { display: block; margin: 0 0 14px 2px; font-size: 13px; }
+  .pt-cab b { color: var(--verde); font-weight: 400; }
+  .pt-lista { list-style: none; display: grid; gap: clamp(14px, 2vh, 20px); transform-style: preserve-3d; }
+  .pt-item { position: relative; padding-bottom: 7px; transform-style: preserve-3d; }
+  .pt-peca {
+    position: relative; z-index: 1; display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; align-items: center;
+    margin: 0 14px; padding: 12px 14px 12px 12px; border: 1px solid var(--linha); border-bottom-color: transparent; border-radius: 8px 8px 2px 2px;
+    background: var(--sup); color: var(--tinta); transform-origin: 50% 100%;
+    transition: transform .45s var(--ease), border-color .35s, box-shadow .45s var(--ease);
+  }
+  .pt-peca svg { grid-row: span 2; width: 36px; height: 36px; padding: 7.5px; border-radius: 8px; border: 1px solid rgba(232,237,233,.12); color: var(--verde); }
+  .pt-peca strong { font-family: var(--titulo); font-weight: 400; font-size: 17px; letter-spacing: .02em; text-transform: uppercase; line-height: 1.25; }
+  .pt-peca small { font-size: 13.5px; line-height: 1.35; color: var(--suave); }
+  .pt-tabua { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; border-radius: 2px; background: #1d2320; border-top: 1px solid rgba(232,237,233,.2); box-shadow: 0 14px 18px -10px rgba(0,0,0,.9); transform-origin: 0 50%; }
+  .pt-tabua::before, .pt-tabua::after { content: ""; position: absolute; top: 7px; width: 7px; height: 10px; border: solid rgba(232,237,233,.16); border-width: 0 1px 1px 0; border-radius: 0 0 4px 0; }
+  .pt-tabua::before { left: 22px; } .pt-tabua::after { right: 22px; transform: scaleX(-1); }
+  .pt-item:hover .pt-peca, .pt-peca:focus-visible { transform: translateY(-5px) translateZ(26px) rotateX(-7deg); border-color: rgba(95,224,143,.45); box-shadow: 0 18px 26px -14px rgba(0,0,0,.9); outline: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .prateleira .pt-cab, .pt-tabua, .pt-peca { opacity: 0; }
+    .ready .prateleira .pt-cab { animation: aparecer .6s 1.2s forwards; }
+    .ready .pt-tabua { animation: tabuaEntra .7s var(--ease) forwards; animation-delay: calc(1.3s + var(--i) * .16s); }
+    .ready .pt-peca { animation: pecaCai .75s cubic-bezier(.3,1.5,.55,1) forwards; animation-delay: calc(1.65s + var(--i) * .16s); }
+  }
+  @keyframes tabuaEntra { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: none; } }
+  @keyframes pecaCai { from { opacity: 0; transform: translateY(-26px) rotateX(18deg); } to { opacity: 1; transform: none; } }
+  /* em tela larga, a prateleira fica presa na parede da esquerda, levemente virada para o centro */
+  @media (min-width: 1280px) {
+    .prateleira { position: absolute; left: clamp(20px, 2vw, 72px); top: 50%; translate: 0 -50%; width: clamp(330px, calc((100vw - 760px) / 2 - 40px), 380px); margin: 0; }
+    .pt-peca strong { font-size: 15.5px; }
+    .pt-lista { transform: rotateY(10deg); transform-origin: 0 50%; }
+  }
+  @media (max-width: 1279px) {
+    .pt-lista { grid-template-columns: 1fr; }
+  }
+
+  /* =========================================================
+     CENA 3 — OS DOIS LADOS (revelações laterais; média)
+     ========================================================= */
+  /* Um fluxo: os serviços de aquisição (esquerda) levam o cliente até o centro (a tecla do Ctrl Code)
+     e de lá saem as ferramentas de gestão (direita). Pontinhos verdes correm pelos fios o tempo todo. */
+  .lados { padding: 104px 0 160px; }
+  .lados-topo { text-align: center; max-width: 860px; margin: 0 auto clamp(56px, 8vh, 88px); }
+  .lados-topo .rotulo { display: block; margin-bottom: 18px; }
+  .lados-topo h2 { font-weight: 800; font-size: clamp(40px, 6vw, 88px); line-height: 1; letter-spacing: -.01em; }
+  .lados-topo h2 .suave { color: var(--suave); }
+  .lados-topo p { margin: 22px auto 0; max-width: 34ch; font-family: var(--texto); font-size: clamp(18px, 1.6vw, 24px); line-height: 1.5; color: var(--suave); text-wrap: balance; }
+  .lados-topo p strong { color: var(--verde); font-weight: 500; }
+
+  .fluxo { position: relative; display: grid; grid-template-columns: 1fr minmax(220px, 300px) 1fr; column-gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .fios { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+  .fios .fio { fill: none; stroke: rgba(232,237,233,.16); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke .35s, stroke-dashoffset 1.1s var(--ease); transition-delay: 0s, calc(.5s + var(--i, 0) * .08s); }
+  .fios .fio.aceso { stroke: var(--verde); }
+  .fios .pulso { fill: var(--verde); opacity: 0; transition: opacity .6s 1.4s; }
+  .fluxo.vivo .fios .fio { stroke-dashoffset: 0; }
+  .fluxo.vivo .fios .pulso { opacity: 1; }
+
+  .ponta { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
+  .ponta.esq { align-items: flex-end; text-align: right; }
+  .ponta.dir { align-items: flex-start; }
+  .ponta-cab { margin-bottom: 14px; }
+  .ponta-cab .rotulo { display: block; margin-bottom: 10px; }
+  .ponta-cab .rotulo b { color: var(--verde); font-weight: 400; }
+  .ponta-cab h3 { font-weight: 800; font-size: clamp(34px, 3.6vw, 52px); line-height: 1; }
+  /* rótulo, título e frase centralizados entre si: a frase fica da largura do título, bem embaixo dele */
+  .ponta-cab { width: fit-content; text-align: center; }
+  .ponta-cab .rotulo { white-space: nowrap; }
+  .ponta-cab p { margin-top: 10px; font-family: var(--texto); font-size: 17px; line-height: 1.5; color: var(--suave); contain: inline-size; text-wrap: balance; }
+  .no {
+    display: inline-flex; align-items: center; gap: 12px; width: min(100%, 290px); padding: 12px 18px 12px 12px;
+    border: 1px solid var(--linha); border-radius: 14px; background: var(--sup);
+    font-family: var(--texto); font-size: 16px; font-weight: 500; color: var(--tinta);
+    transition: border-color .35s, transform .45s var(--ease), opacity .7s var(--ease);
+  }
+  .ponta.esq .no { flex-direction: row-reverse; padding: 12px 12px 12px 18px; }
+  .no svg { flex: none; width: 38px; height: 38px; padding: 9px; border-radius: 10px; border: 1px solid rgba(232,237,233,.12); color: var(--verde); }
+  .no:hover, .no.aceso { border-color: rgba(95,224,143,.5); }
+  .ponta.esq .no:hover { transform: translateX(-4px); }
+  .ponta.dir .no:hover { transform: translateX(4px); }
+
+  .nucleo { position: relative; z-index: 1; display: grid; place-items: center; aspect-ratio: 1; }
+  .nucleo .aneis { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: visible; }
+  .nucleo .aneis circle { fill: none; stroke: rgba(232,237,233,.12); }
+  .nucleo .aneis .gira { transform-origin: 50% 50%; animation: girar 40s linear infinite; }
+  .nucleo .aneis .gira.volta { animation-duration: 28s; animation-direction: reverse; }
+  .nucleo .tecla { position: relative; width: 52%; transition: transform .9s var(--ease) .3s, opacity .9s .3s; }
+  .nucleo .tecla svg { display: block; width: 100%; height: auto; }
+  .nucleo .legenda { position: absolute; bottom: -4px; left: 50%; translate: -50% 0; white-space: nowrap; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .nucleo .legenda b { color: var(--verde); font-weight: 400; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* entrada: as pontas deslizam de cada lado, a tecla cresce, os fios se desenham */
+  @media (prefers-reduced-motion: no-preference) {
+    .fluxo .ponta-cab, .fluxo .no { opacity: 0; }
+    .fluxo .ponta.esq .no, .fluxo .ponta.esq .ponta-cab { transform: translateX(-28px); }
+    .fluxo .ponta.dir .no, .fluxo .ponta.dir .ponta-cab { transform: translateX(28px); }
+    .fluxo .nucleo .tecla { opacity: 0; transform: scale(.7); }
+    .fluxo.vivo .ponta.esq .ponta-cab, .fluxo.vivo .ponta.dir .ponta-cab, .fluxo.vivo .ponta.esq .no, .fluxo.vivo .ponta.dir .no { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * .09s), calc(var(--i, 0) * .09s), 0s; }
+    .fluxo.vivo .nucleo .tecla { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fios .fio { stroke-dashoffset: 0; } .fios .pulso { display: none; } .nucleo .aneis .gira { animation: none; } }
+
+  @media (max-width: 900px) {
+    .fluxo { grid-template-columns: 1fr; row-gap: 56px; }
+    .ponta.esq, .ponta.dir { align-items: stretch; text-align: left; }
+    .ponta.esq .no { flex-direction: row; padding: 12px 18px 12px 12px; }
+    .no { width: 100%; }
+    .ponta-cab { width: auto; text-align: left; }
+    .ponta-cab p { contain: none; }
+    .nucleo { width: min(240px, 70%); justify-self: center; }
+    .fluxo:not(.vivo) .ponta.esq .no, .fluxo:not(.vivo) .ponta.esq .ponta-cab, .fluxo:not(.vivo) .ponta.dir .no, .fluxo:not(.vivo) .ponta.dir .ponta-cab { transform: translateY(18px); }
+  }
+
+  /* =========================================================
+     CENA 4 — PICO: A SALA DE CONTROLE LIGA (liga sozinha ao aparecer)
+     ========================================================= */
+  /* Console: as chaves ficam à esquerda; à direita, uma tela única (feita só de código, sem imagem)
+     com quatro módulos. Cada chave acende o seu módulo; com os quatro ligados, a tela inteira acende. */
+  .sala-palco { padding: 120px 0 104px; }
+  .sala-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: clamp(28px, 4vh, 44px); }
+  .sala-cab .rotulo-cena { display: block; margin-bottom: 14px; }
+  .sala-cab .titulos { display: grid; }
+  .sala-cab .titulos > * { grid-area: 1 / 1; transition: opacity .6s, transform .6s var(--ease); }
+  .sala-cab h2, .sala-cab .t-junto { font-weight: 800; font-size: clamp(30px, 3.8vw, 56px); line-height: 1; letter-spacing: -.01em; }
+  .sala-cab h2 span { color: var(--suave); }
+  .sala-cab .t-junto { opacity: 0; transform: translateY(12px); }
+  .sala-cab .t-junto em { font-style: normal; color: var(--verde); }
+  .sala.junto .sala-cab .t-antes { opacity: 0; transform: translateY(-12px); }
+  .sala.junto .sala-cab .t-junto { opacity: 1; transform: none; }
+  .contador-box { display: grid; justify-items: end; gap: 8px; }
+  .contador-barra { display: flex; gap: 4px; }
+  .contador-barra i { width: 22px; height: 4px; border-radius: 2px; background: #232925; transition: background .4s; }
+  .contador-barra i.on { background: var(--verde); }
+  .contador { font-variant-numeric: tabular-nums; }
+
+  .console { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: clamp(20px, 2.4vw, 32px); align-items: stretch; }
+
+  /* chaves */
+  .chaves { display: grid; grid-template-rows: repeat(4, 1fr); gap: 12px; }
+  .chave {
+    position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; padding: 16px 18px;
+    border: 1px solid var(--linha); border-radius: 14px; background: var(--sup); color: inherit; font: inherit; text-align: left; cursor: pointer;
+    transition: border-color .4s, background .4s, transform .35s var(--ease);
+  }
+  .chave:hover { transform: translateX(4px); border-color: rgba(232,237,233,.2); }
+  .chave.on { border-color: rgba(95,224,143,.45); background: var(--sup2); }
+  .alavanca { position: relative; width: 48px; height: 26px; flex: none; border-radius: 99px; background: #070908; border: 1px solid rgba(232,237,233,.12); transition: border-color .3s; }
+  .alavanca i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #3a413c; transition: transform .4s cubic-bezier(.3,1.5,.5,1), background .3s, box-shadow .3s; }
+  .chave.on .alavanca { border-color: rgba(95,224,143,.5); }
+  .chave.on .alavanca i { transform: translateX(22px); background: var(--verde); box-shadow: 0 0 0 4px rgba(95,224,143,.14); }
+  .chave .txt { display: grid; gap: 3px; min-width: 0; }
+  .chave .txt small { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+  .chave .txt b { font-family: var(--titulo); font-synthesis: none; font-weight: 400; font-size: 19px; letter-spacing: .02em; }
+  .chave .txt span { font-family: var(--texto); font-size: 14.5px; color: var(--suave); }
+  .chave.on .txt small { color: var(--verde); }
+
+  /* a tela */
+  .tela-sala { position: relative; display: flex; flex-direction: column; border: 1px solid var(--linha); border-radius: 18px; background: #0d100e; overflow: hidden; transition: border-color .7s, box-shadow .7s; }
+  .sala.junto .tela-sala { border-color: rgba(95,224,143,.55); box-shadow: 0 0 0 6px rgba(95,224,143,.05); }
+  .tela-barra { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--linha); font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--suave); }
+  .tela-barra i { width: 8px; height: 8px; border-radius: 50%; background: #2a302c; }
+  .tela-barra span { margin-left: 10px; }
+  .tela-barra .status { margin-left: auto; color: var(--suave); transition: color .4s; }
+  .sala.junto .tela-barra .status { color: var(--verde); }
+  .grade-sala { flex: 1; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; padding: 12px; }
+
+  .modulo { position: relative; display: flex; flex-direction: column; min-height: 200px; padding: 16px 18px; border: 1px dashed rgba(232,237,233,.12); border-radius: 12px; background: transparent; overflow: hidden; transition: border-color .5s, background .5s; }
+  .modulo.on { border-style: solid; border-color: rgba(232,237,233,.1); background: var(--sup); }
+  .mod-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+  .mod-cab .estado { margin-left: auto; }
+  .led { width: 7px; height: 7px; border-radius: 50%; background: #2a302c; transition: background .4s, box-shadow .4s; }
+  .modulo.on .led { background: var(--verde); box-shadow: 0 0 0 3px rgba(95,224,143,.15); }
+  .modulo.on .estado { color: var(--verde); }
+  .modulo .tela { flex: 1; opacity: .08; transition: opacity .6s; }
+  .modulo.on .tela { opacity: 1; }
+  .modulo .tela > * { transition: transform .7s var(--ease), opacity .7s; }
+
+  /* site: um mini site com a pontinha de partículas */
+  .t-site { display: grid; grid-template-columns: 1fr 38%; gap: 14px; align-items: center; }
+  .t-site .nav { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; }
+  .t-site .nav b { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--verde); }
+  .t-site .nav s { height: 5px; width: 26px; border-radius: 3px; background: rgba(232,237,233,.14); }
+  .t-site .nav s:first-of-type { margin-left: auto; }
+  .t-site .txt { display: grid; gap: 8px; }
+  .t-site .l { height: 7px; border-radius: 4px; background: rgba(232,237,233,.14); }
+  .t-site .l.g { height: 13px; width: 92%; background: rgba(232,237,233,.5); }
+  .t-site .l.g2 { height: 13px; width: 64%; background: var(--verde); }
+  .t-site .l.p { width: 80%; } .t-site .l.p2 { width: 56%; }
+  .t-site .botao { justify-self: start; margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px; background: var(--verde); color: var(--fundo); font-family: var(--texto); font-weight: 500; font-size: 12px; }
+  .t-site .nuvem { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--linha); background-image: radial-gradient(circle, rgba(95,224,143,.85) 1px, transparent 1.4px); background-size: 9px 9px; -webkit-mask: radial-gradient(circle at 50% 50%, #000 30%, transparent 72%); mask: radial-gradient(circle at 50% 50%, #000 30%, transparent 72%); }
+  .modulo:not(.on) .t-site .txt { transform: translateY(8px); }
+  .sala .modulo.on .t-site .nuvem { animation: respirar 4s ease-in-out infinite; }
+  @keyframes respirar { 50% { background-size: 10.5px 10.5px; } }
+
+  /* agenda: uma semana com horários sendo marcados */
+  .t-agenda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-content: start; }
+  .t-agenda .dia { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--suave); text-align: center; padding-bottom: 2px; }
+  .t-agenda .h { height: 22px; border-radius: 5px; background: rgba(232,237,233,.06); transition: background .4s; transition-delay: calc(var(--k) * 60ms + 200ms); }
+  .modulo.on .t-agenda .h.m { background: rgba(95,224,143,.28); }
+  .modulo.on .t-agenda .h.n { background: var(--verde); animation: piscar 1.6s ease-in-out infinite 1.2s; }
+  @keyframes piscar { 50% { opacity: .45; } }
+
+  /* equipe: quem está atendendo agora */
+  .t-equipe { display: grid; gap: 8px; align-content: start; }
+  .t-equipe .p { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--linha); border-radius: 9px; }
+  .t-equipe .av { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(232,237,233,.25); background: rgba(232,237,233,.06); }
+  .t-equipe .nm { height: 6px; border-radius: 3px; background: rgba(232,237,233,.22); width: 70%; }
+  .t-equipe .st { font-family: var(--texto); font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--linha); color: var(--suave); }
+  .t-equipe .st.v { color: var(--verde); border-color: rgba(95,224,143,.4); }
+  .modulo:not(.on) .t-equipe .p { transform: translateX(10px); }
+
+  /* gráficos: uma linha que se desenha */
+  .t-graf { position: relative; }
+  .t-graf svg { display: block; width: 100%; height: 100%; min-height: 110px; overflow: visible; }
+  .t-graf .grade line { stroke: rgba(232,237,233,.06); }
+  .t-graf .area { fill: rgba(95,224,143,.1); }
+  .t-graf .linha { fill: none; stroke: var(--verde); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .t-graf .revela { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s var(--ease); }
+  .modulo.on .t-graf .revela { clip-path: inset(-10px -10px -10px 0); }
+  .t-graf .pontos { position: absolute; inset: 0; pointer-events: none; }
+  .t-graf .ponto { position: absolute; right: calc(10 / 300 * 100%); top: calc(20 / 120 * 100%); width: 9px; height: 9px; margin: -4.5px -4.5px 0 0; border-radius: 50%; background: var(--verde); opacity: 0; transition: opacity .4s 1.3s; }
+  .modulo.on .t-graf .ponto { opacity: 1; animation: aura 2s ease-out infinite 1.6s; }
+  @keyframes aura { 0% { box-shadow: 0 0 0 0 rgba(95,224,143,.6); } 100% { box-shadow: 0 0 0 12px rgba(95,224,143,0); } }
+
+
+  @media (max-width: 900px) {
+    .sala-palco { padding: 88px 0 72px; }
+    .sala-cab { flex-direction: column; align-items: flex-start; }
+    .contador-box { justify-items: start; }
+    .console { grid-template-columns: 1fr; }
+    .chaves { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
+    .chave { grid-template-columns: 1fr; align-content: start; gap: 10px; padding: 12px; }
+    .chave:hover { transform: none; }
+    .chave .txt span { display: none; }
+    .chave .txt b { font-size: 16px; }
+    .grade-sala { grid-template-columns: 1fr; grid-template-rows: none; gap: 8px; padding: 8px; }
+    .modulo { min-height: 0; padding: 14px; }
+    .t-graf svg { height: 110px; }
+    .tela-barra span:not(.status) { display: none; }
+  }
+
+  /* =========================================================
+     CENA 5 — PROJETOS (um botão por projeto; cada um abre
+     a página dele numa aba nova, em projetos/<nome>/)
+     ========================================================= */
+  .projetos { padding: 40px 0 96px; }
+  .proj-topo { text-align: center; }
+  .proj-topo h2 { font-weight: 800; font-size: clamp(40px, 6vw, 88px); line-height: .95; letter-spacing: -.01em; margin-top: 16px; }
+  .proj-topo h2 span { color: var(--suave); }
+  .proj-topo p { margin: 22px auto 0; max-width: 40ch; font-family: var(--texto); font-size: clamp(17px, 1.4vw, 20px); color: var(--suave); }
+  .proj-topo p strong { color: var(--tinta); font-weight: 500; }
+  /* palco: três janelas de projeto em leque, desenhadas em código, e o botão por cima */
+  .palco-proj { position: relative; height: clamp(360px, 40vw, 520px); margin-top: clamp(32px, 5vh, 56px); display: grid; place-items: center; }
+  .deck { position: absolute; inset: 0; pointer-events: none; }
+  .janela { position: absolute; left: 50%; top: 50%; width: min(540px, 74%); aspect-ratio: 16 / 10; border: 1px solid var(--linha); border-radius: 14px; background: var(--sup); overflow: hidden;
+    transform: translate(-50%, -50%) rotate(0) scale(.92); opacity: 0; transition: transform 1.1s var(--ease), opacity .8s, border-color .5s; }
+  .jb { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--linha); font-family: var(--mono); font-size: 11px; color: var(--suave); }
+  .jb i { width: 7px; height: 7px; border-radius: 50%; background: rgba(232,237,233,.15); }
+  .jb span { margin-left: 8px; }
+  .jc { position: relative; height: calc(100% - 26px); padding: 8% 7%; display: grid; align-content: start; gap: 10px; }
+  .jc .l { height: 10px; border-radius: 5px; background: rgba(232,237,233,.12); }
+  .jc .g { width: 62%; height: 16px; background: rgba(232,237,233,.22); } .jc .g2 { width: 44%; height: 16px; }
+  .jc .p { width: 70%; } .jc .p2 { width: 52%; }
+  .jbot { width: 96px; height: 22px; margin-top: 6px; border-radius: 99px; border: 1px solid rgba(95,224,143,.35); }
+  .jgrade { position: absolute; left: 7%; right: 7%; bottom: 8%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .jgrade b { height: 44px; border-radius: 8px; background: rgba(232,237,233,.05); border: 1px solid var(--linha); }
+  .j3 { z-index: 2; } .j3 .g { background: rgba(95,224,143,.5); } .j3 .jbot { background: rgba(95,224,143,.15); }
+  .palco-proj.vivo .janela { opacity: 1; }
+  .palco-proj.vivo .j1 { transform: translate(-50%, -50%) translate(-30%, 4%) rotate(-7deg) scale(.86); opacity: .55; }
+  .palco-proj.vivo .j2 { transform: translate(-50%, -50%) translate(30%, 4%) rotate(7deg) scale(.86); opacity: .55; }
+  .palco-proj.vivo .j3 { transform: translate(-50%, -50%); }
+  .palco-proj:hover .j1 { transform: translate(-50%, -50%) translate(-38%, 6%) rotate(-10deg) scale(.86); }
+  .palco-proj:hover .j2 { transform: translate(-50%, -50%) translate(38%, 6%) rotate(10deg) scale(.86); }
+  .palco-proj:hover .j3 { border-color: rgba(95,224,143,.4); transform: translate(-50%, -50%) translateY(-8px); }
+  /* o botão: a atração principal */
+  .btn-proj { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 22px; padding: 22px 26px 22px 34px; border-radius: 99px; background: var(--verde); color: var(--fundo);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); transition: transform .45s var(--ease); }
+  .btn-proj:hover { transform: translateY(-4px) scale(1.03); }
+  .btn-proj:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
+  .btn-proj-txt { display: grid; font-family: var(--titulo); font-synthesis: none; font-size: clamp(20px, 2.2vw, 28px); letter-spacing: .02em; line-height: 1.05; text-transform: uppercase; }
+  .btn-proj-txt small { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; opacity: .7; margin-bottom: 6px; }
+  .btn-proj .seta { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--fundo); color: var(--verde); font-size: 22px; transition: transform .45s var(--ease); }
+  .btn-proj:hover .seta { transform: rotate(45deg); }
+  .btn-proj .anel { position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--verde); animation: anelProj 2.4s var(--ease) infinite; pointer-events: none; }
+  @keyframes anelProj { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.18, 1.5); opacity: 0; } }
+  .proj-rodape { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 28px; margin-top: clamp(24px, 4vh, 40px); }
+  .proj-rodape li::before { content: "+"; color: var(--verde); margin-right: 10px; }
+  @media (prefers-reduced-motion: reduce) { .btn-proj .anel { animation: none; opacity: 0; } .janela { transition: none; } }
+  @media (max-width: 700px) {
+    .palco-proj { height: 340px; }
+    .janela { width: 82%; }
+    .palco-proj.vivo .j1 { transform: translate(-50%, -50%) translate(-14%, -16%) rotate(-6deg) scale(.86); }
+    .palco-proj.vivo .j2 { transform: translate(-50%, -50%) translate(14%, -16%) rotate(6deg) scale(.86); }
+    .btn-proj { gap: 16px; padding: 18px 18px 18px 26px; }
+    .btn-proj .seta { width: 44px; height: 44px; }
+    .proj-rodape { flex-direction: column; align-items: center; }
+  }
+
+  /* =========================================================
+     CENA 2 — QUEM É O CTRL CODE (uma frase por tela, em terceira
+     pessoa; ao lado de cada uma, um desenho do post "Manifesto"
+     montado por uma nuvem de pontos, em lados alternados. A página
+     rola normal: só o fundo com a nuvem acompanha a cena)
+     ========================================================= */
+  .porque { position: relative; padding: 104px 0 24vh; }
+  /* a nuvem fica atrás das frases, do tamanho da tela, enquanto a cena passa */
+  .nuvem-trilho { position: absolute; inset: 0; pointer-events: none; }   /* o palco gruda só dentro da seção, nunca invade a próxima */
+  .nuvem-palco { position: sticky; top: 0; height: 100vh; height: 100svh; }
+  .nuvem-palco canvas { display: block; width: 100%; height: 100%; }
+  .porque .wrap { position: relative; z-index: 1; }
+  .porque.sobre-desenho { cursor: pointer; }   /* em cima do desenho: dá para clicar (gota) */
+  .porque-topo { margin-bottom: 8px; }
+  .titulos-pq { list-style: none; }
+  .titulo-pq { min-height: 100vh; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 64px; }
+  .titulo-pq .txt { grid-column: 1; grid-row: 1; max-width: 600px; }
+  .titulo-pq[data-lado="esq"] .txt { grid-column: 2; }
+  .titulo-pq .n { display: block; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--verde); margin-bottom: 20px; }
+  .titulo-pq h3 { font-weight: 800; font-size: clamp(30px, 4.8vw, 76px); line-height: .98; letter-spacing: -.015em; }
+  .titulo-pq h3 em { font-style: normal; color: var(--suave); }
+  /* as duas frases explicativas (a curta e a maior) na fonte de leitura, cada uma com a setinha verde na frente */
+  .titulo-pq p { position: relative; margin-top: 20px; padding-left: 26px; font-family: var(--texto); font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: var(--tinta); }
+  .titulo-pq p::before { content: ">"; position: absolute; left: 0; top: 0; font-family: var(--mono); font-weight: 400; color: var(--verde); }
+  /* explicação de cada nível: um parágrafo curto e três pontos, na fonte de leitura */
+  .titulo-pq .pq-mais { margin-top: clamp(22px, 3vh, 32px); padding-top: clamp(20px, 2.6vh, 28px); border-top: 1px solid var(--linha); max-width: 520px; }
+  .titulo-pq .pq-texto { margin: 0; color: rgba(232,237,233,.78); }
+  .pq-lista { list-style: none; margin-top: 18px; padding-left: 26px; display: grid; gap: 10px; font-family: var(--texto); font-size: clamp(15px, 1.1vw, 17px); line-height: 1.45; color: var(--tinta); }
+  .pq-lista li { display: grid; grid-template-columns: 22px 1fr; align-items: baseline; }
+  .pq-lista li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid var(--verde); translate: 0 1px; }
+  /* sem WebGL: o desenho aparece como imagem, no lado dele */
+  .desenho-plano { display: none; grid-row: 1; grid-column: 2; width: 100%; max-width: 560px; justify-self: center; }
+  .titulo-pq[data-lado="esq"] .desenho-plano { grid-column: 1; }
+  .sem-gl .desenho-plano { display: block; }
+  .sem-gl .nuvem-trilho { display: none; }
+  @media (max-width: 700px) {
+    .porque { padding-bottom: 12vh; }
+    /* celular: o desenho no alto da tela, a frase no pé */
+    .titulo-pq { grid-template-columns: 1fr; align-items: end; padding-bottom: 10vh; }
+    .titulo-pq .txt, .titulo-pq[data-lado="esq"] .txt { grid-column: 1; grid-row: 2; }
+    .desenho-plano, .titulo-pq[data-lado="esq"] .desenho-plano { grid-column: 1; grid-row: 1; align-self: center; }
+    .titulo-pq .n { margin-bottom: 14px; }
+  }
+
+  /* =========================================================
+     CENA 6 — COMO FUNCIONA (quatro passos parados numa linha;
+     cada passo só sobe quando aparece, nada anda com a rolagem)
+     ========================================================= */
+  .processo { padding: 104px 0 168px; }
+  .proc-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 64px; flex-wrap: wrap; margin-bottom: clamp(48px, 7vh, 72px); }
+  .proc-cab h2 { font-weight: 800; font-size: clamp(40px, 5.5vw, 80px); line-height: .98; letter-spacing: -.01em; margin-top: 16px; }
+  .proc-cab h2 span { color: var(--suave); }
+  .proc-cab p { max-width: 30ch; font-family: var(--texto); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--suave); }
+  .proc-cab p strong { color: var(--tinta); font-weight: 500; }
+
+  /* a linha que vai pontuando cada passo: ela se desenha da esquerda para a direita e cada bolinha acende quando a linha chega */
+  .passos-wrap { position: relative; --n: 4; }
+  .passos-trilho { position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: rgba(232,237,233,.08); }
+  .passos-trilho::after { content: ""; position: absolute; inset: 0; background: var(--verde); transform-origin: left; transform: scaleX(0); transition: transform 2.2s var(--ease) .2s; }
+  .passos-wrap.vivo .passos-trilho::after { transform: scaleX(1); }
+  .passos { position: relative; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .passo { position: relative; display: flex; flex-direction: column; padding-top: 40px; }
+  .p-no { position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--fundo); border: 2px solid rgba(232,237,233,.2); transition: background .4s, border-color .4s, box-shadow .4s; transition-delay: calc(.2s + var(--i) * .55s); }
+  .passos-wrap.vivo .p-no { background: var(--verde); border-color: var(--verde); box-shadow: 0 0 0 6px rgba(95,224,143,.12); }
+  .p-card { flex: 1; display: flex; flex-direction: column; padding: 22px 22px 20px; border: 1px solid var(--linha); border-radius: 16px; background: var(--sup); transition: border-color .4s, transform .45s var(--ease); }
+  .p-card:hover { border-color: rgba(95,224,143,.35); transform: translateY(-4px); }
+  .p-card .rotulo { display: flex; justify-content: space-between; margin-bottom: 18px; }
+  .p-card .rotulo b { color: var(--verde); font-weight: 400; }
+  .passo h3 { font-weight: 800; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.05; letter-spacing: -.005em; margin-bottom: 12px; }
+  .passo p { font-family: var(--texto); font-size: 16px; line-height: 1.55; color: var(--suave); }
+  .passo p strong { color: var(--tinta); font-weight: 500; }
+  .p-planos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .p-planos span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border: 1px solid rgba(95,224,143,.3); border-radius: 99px; color: var(--verde); }
+  /* mini histórico de versões do painel do cliente (ilustrativo) */
+  .p-versoes { list-style: none; margin-top: 14px; display: grid; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--suave); }
+  .p-versoes li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 8px; }
+  .p-versoes li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; background: rgba(232,237,233,.25); }
+  .p-versoes li.ok::before { background: var(--verde); }
+  .p-versoes li.agora { border-color: rgba(95,224,143,.35); color: var(--tinta); }
+  .p-versoes li.agora::before { border: 1px solid var(--verde); background: transparent; animation: piscaVersao 1.4s steps(2) infinite; }
+  .p-versoes b { color: var(--tinta); font-weight: 400; }
+  .p-versoes em { margin-left: auto; font-style: normal; color: var(--verde); }
+  @keyframes piscaVersao { 50% { background: var(--verde); } }
+  @media (prefers-reduced-motion: reduce) { .p-versoes li.agora::before { animation: none; } }
+  .p-acao {
+    margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 99px;
+    border: 1px solid rgba(232,237,233,.18); font-family: var(--titulo); font-synthesis: none; font-size: 13.5px; letter-spacing: .03em; color: var(--tinta);
+    transition: border-color .3s, background .3s, color .3s;
+  }
+  .p-acao:hover { border-color: var(--verde); color: var(--verde); }
+  .p-acao.cheia { background: var(--verde); border-color: var(--verde); color: var(--fundo); }
+  .p-acao.cheia:hover { background: transparent; color: var(--verde); }
+  .p-acao svg { width: 15px; height: 15px; flex: none; }
+  .p-corpo { display: flex; flex-direction: column; flex: 1; padding-bottom: 22px; }
+  @media (prefers-reduced-motion: reduce) { .passos-trilho::after { transition: none; transform: none; } .p-no { transition: none; } }
+  @media (max-width: 1100px) and (min-width: 901px) { .passos { grid-template-columns: 1fr 1fr; row-gap: 32px; } .passos-trilho { display: none; } }
+  @media (max-width: 900px) {
+    .passos { grid-template-columns: 1fr; gap: 20px; padding-left: 34px; }
+    .passos-trilho { display: none; }
+    /* no celular, um pedaço de linha liga cada bolinha à de baixo */
+    .passo:not(:last-child)::before { content: ""; position: absolute; left: -27px; top: 24px; bottom: -22px; width: 2px; background: rgba(95,224,143,.35); }
+    .passo { padding-top: 0; }
+    .p-no { left: -34px; top: 22px; }
+    .p-card { padding: 20px 18px 18px; }
+  }
+
+  /* =========================================================
+     CENA 7 — FECHAMENTO (calmo, uma chamada só)
+     ========================================================= */
+  .garantias { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 36px; }
+  .garantias li::before { content: "+"; color: var(--verde); margin-right: 10px; }
+  .fecho { padding: 168px 0 40px; border-top: 1px solid var(--linha); }
+  .fecho-grade { display: grid; grid-template-columns: 1.3fr minmax(320px, .8fr); gap: 48px 56px; align-items: center; }
+  .fecho-frase { margin-top: 32px; max-width: 34ch; font-family: var(--texto); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.5; color: var(--suave); }
+  .fecho-frase strong { color: var(--tinta); font-weight: 500; }
+  .fecho-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .fecho-acoes .btn-zap, .fecho-acoes .btn-planos { padding: 18px 26px; font-size: clamp(15px, 4vw, 17px); }
+  .btn-planos { display: inline-flex; align-items: center; gap: 10px; padding: 20px 30px; border-radius: 99px; border: 1px solid rgba(232,237,233,.2); font-family: var(--titulo); font-synthesis: none; font-size: clamp(15px, 4vw, 19px); letter-spacing: .03em; white-space: nowrap; transition: border-color .3s, color .3s; }
+  .btn-planos:hover { border-color: var(--verde); color: var(--verde); }
+  /* ficha do próximo projeto: o nome do negócio se escreve sozinho e o plano vai trocando */
+  .ficha { border: 1px solid rgba(95,224,143,.28); border-radius: 20px; background: var(--sup); overflow: hidden; }
+  .ficha-barra { display: flex; align-items: center; gap: 6px; padding: 14px 20px; border-bottom: 1px solid var(--linha); font-family: var(--mono); font-size: 12px; color: var(--suave); }
+  .ficha-barra i { width: 8px; height: 8px; border-radius: 50%; background: rgba(232,237,233,.15); }
+  .ficha-barra span:first-of-type { margin-left: 10px; }
+  .ficha-status { margin-left: auto; color: var(--verde); display: flex; align-items: center; gap: 8px; }
+  .ficha-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--verde); animation: piscaVersao 1.4s steps(2) infinite; }
+  .ficha-linha { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 16px; padding: 20px 22px; border-bottom: 1px solid var(--linha); }
+  .f-rot { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .f-neg { white-space: nowrap; font-family: var(--titulo); font-synthesis: none; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.1; min-height: 1.1em; text-transform: uppercase; }
+  .f-neg::after { content: ""; display: inline-block; width: .5em; height: .12em; margin-left: 4px; background: var(--verde); animation: piscaVersao 1s steps(2) infinite; }
+  .f-planos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .f-planos span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border: 1px solid var(--linha); border-radius: 99px; color: var(--suave); transition: color .4s, border-color .4s, background .4s; }
+  .f-planos span.on { color: var(--fundo); background: var(--verde); border-color: var(--verde); }
+  .f-linha-etapas { grid-template-columns: 1fr; gap: 14px; }
+  .f-etapas { display: grid; grid-template-columns: repeat(5, auto); gap: 10px; white-space: nowrap; }
+  .f-etapas > span { display: grid; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0; text-transform: uppercase; color: var(--suave); transition: color .3s; }
+  .f-etapas b { height: 6px; border-radius: 3px; background: rgba(232,237,233,.1); transition: background .3s; }
+  .f-etapas .on { color: var(--tinta); } .f-etapas .on b { background: var(--verde); }
+  .ficha-pe { padding: 16px 22px; font-family: var(--mono); font-size: 13px; color: var(--verde); }
+  .f-cursor { display: inline-block; width: 8px; height: 14px; margin-left: 4px; vertical-align: -2px; background: var(--verde); animation: piscaVersao 1s steps(2) infinite; }
+  @media (prefers-reduced-motion: reduce) { .ficha *, .ficha *::before, .ficha *::after { animation: none !important; } }
+  @media (max-width: 900px) { .fecho-grade { grid-template-columns: 1fr; } .fecho-acoes a { flex: 1 1 auto; justify-content: center; } }
+  .fecho h2 { font-weight: 800; font-size: clamp(48px, 7vw, 112px); line-height: .95; letter-spacing: -.015em; max-width: 12ch; }
+  .fecho h2 .suave { color: var(--suave); }
+  .btn-zap {
+    display: inline-flex; align-items: center; gap: 14px; padding: 20px 32px; border-radius: 99px;
+    background: var(--verde); color: var(--fundo); font-weight: 700; font-size: clamp(15px, 4vw, 19px); white-space: nowrap; transition: transform .3s var(--ease);
+  }
+  .btn-zap:hover { transform: translateY(-3px); }
+  .btn-zap svg { width: 22px; height: 22px; }
+  @media (max-width: 520px) { .btn-zap { padding: 18px 24px; gap: 10px; } }
+  .rodape { padding-bottom: 48px; }
+  footer { margin-top: 0; padding-top: 24px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a:hover { color: var(--tinta); }
+
+  /* movimento reduzido: tudo visível e parado */
+  @media (prefers-reduced-motion: reduce) {
+    .ready .hero-frase .w > span, .hero-frase .w > span { transform: none; transition: none; }
+    .hero-acoes .acao, .ready .hero-acoes .acao { opacity: 1; transform: none; transition: none; }
+    .rolar, nav { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .rolar::after { animation: none; }
+    .modulo .tela, .t-graf i, .alavanca i { transition: none !important; }
+  }
+
+  /* logo compacta do topo: CTRL e o ∞DE da logo em uma linha, e a tecla com a seta subindo devagar */
+  .mini { display: inline-flex; align-items: center; gap: 12px; }
+  .mini svg { display: block; overflow: visible; }
+  .mini-nome { height: 26px; width: auto; }
+  .mini-tecla { height: 30px; width: auto; }
+  .mini-tecla .seta { transform-box: fill-box; animation: miniSobe 2.4s ease-in-out infinite; }
+  .mini-tecla .traco { animation: miniPisca 2.4s ease-in-out infinite; }
+  @keyframes miniSobe { 50% { transform: translateY(-6px); } }
+  @keyframes miniPisca { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .mini-tecla .seta, .mini-tecla .traco { animation: none; } }
+  @media (max-width: 520px) { .mini-nome { height: 22px; } .mini-tecla { height: 26px; } }
+
+  /* versão publicada: diagnóstico e planos ainda em construção */
+  .aviso-breve { position: fixed; left: 50%; bottom: 28px; z-index: 9999; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    display: flex; align-items: center; gap: 12px; padding: 14px 20px; border: 1px solid rgba(95,224,143,.35); border-radius: 12px;
+    background: #121614; color: var(--tinta); font-family: var(--mono); font-size: 14px; letter-spacing: .06em; white-space: nowrap;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); transition: opacity .3s, transform .3s var(--ease); }
+  .aviso-breve.ver { opacity: 1; transform: translate(-50%, 0); }
+  .aviso-breve b { font-weight: 400; color: var(--verde); text-transform: uppercase; letter-spacing: .16em; }
+  .aviso-breve i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); animation: piscaBreve 1s steps(2) infinite; }
+  @keyframes piscaBreve { 50% { opacity: .2; } }
+  @media (max-width: 520px) { .aviso-breve { font-size: 12px; white-space: normal; width: calc(100vw - 32px); } }
+</style>
+</head>
+<body class="intro-on">
+<div class="grade" aria-hidden="true"></div>
+<div class="varredura" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true"><span class="c c1"></span><span class="c c2"></span><span class="c c3"></span><span class="c c4"></span><span class="ler e" id="hudSecao"><b>01</b> // entrada</span><span class="ler d" id="hudPos">rolagem 000%</span></div>
+
+<!-- ===== Abertura: a logo (a tecla), que se abre ao meio ===== -->
+<template id="ctrlTpl">
+  <div class="ctrl-frame">
+    <span class="tag t1">01 <b>/</b> ctrl code</span>
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <svg class="ctrl-logo" viewBox="0 0 159 160" aria-hidden="true">
+      <rect class="tampa" x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="3"/>
+      <path d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/>
+    </svg>
+    <span class="tag t2">clique para <b>abrir</b></span>
+  </div>
+</template>
+<div class="intro" id="intro" role="button" aria-label="Entrar no site">
+  <div class="inner"></div>
+</div>
+<div class="fake-cursor" id="fakeCursor">
+  <svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.4 L11.6 22 L14.6 20.7 L11.7 14.2 L18 14.2 Z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+</div>
+
+<nav id="menu">
+  <a href="#" class="logo" aria-label="Ctrl Code Estúdio — voltar ao início"><span class="mini"><svg class="mini-nome" viewBox="-20 -24 610 120" aria-hidden="true"><defs><clipPath id="mini-corte"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath></defs><g transform="skewX(-14) scale(.8 .92)" fill="none" stroke-width="20" stroke-linejoin="round"><g stroke="#edf4ef"><path d="M67 0H15L0 15V57L15 72H67"/><path d="M82 0H157M119 0V82"/><path d="M181 82V0H234L248 14V26L235 39H199L248 78"/><path d="M274 -10V72H337"/></g><g transform="translate(372 -99)" stroke="#60ed9d"><path clip-path="url(#mini-corte)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z"/><path d="M181 104H224L248 128V152L224 176H181Z"/><path d="M268 104H338M268 140H323M268 176H338"/></g></g></svg><svg class="mini-tecla" viewBox="0 0 159 160" aria-hidden="true"><rect x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="6"/><path class="seta" d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/></svg></span></a>
+  <ul>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato" class="zap">Contato</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- ===== CENA 1 — Abertura ===== -->
+<header class="hero" id="hero">
+  <div class="hero-fundo" aria-hidden="true">
+    <div class="luz"></div>
+    <div class="radar">
+      <svg viewBox="0 0 200 200" fill="none" stroke="#e8ede9">
+        <circle cx="100" cy="100" r="99" stroke-opacity=".10"/>
+        <circle cx="100" cy="100" r="75" stroke-opacity=".08"/>
+        <circle cx="100" cy="100" r="50" stroke-opacity=".08"/>
+        <circle cx="100" cy="100" r="25" stroke-opacity=".08"/>
+        <path d="M100 1V199M1 100H199" stroke-opacity=".07"/>
+        <path d="M100 1v6M100 193v6M1 100h6M193 100h6" stroke="#5fe08f" stroke-opacity=".5"/>
+        <circle cx="100" cy="100" r="99" stroke-opacity=".22" stroke-dasharray=".6 4.6"/>
+      </svg>
+      <div class="giro"></div>
+      <span class="ponto" style="left:69.2%;top:33.9%;animation-delay:1.25s"></span>
+      <span class="ponto" style="left:71.2%;top:75.3%;animation-delay:3.5s"></span>
+      <span class="ponto" style="left:33.1%;top:56.2%;animation-delay:6.25s"></span>
+    </div>
+  </div>
+  <div class="wrap hero-centro">
+      <h1 class="logo-marca" aria-label="Ctrl Code Estúdio">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 589 278" aria-hidden="true">
+          <!-- CTRL CODE -->
+          <g transform="translate(61 35) skewX(-14) scale(.74 .92)">
+            <g class="letras" fill="none" stroke-width="20" stroke-linejoin="round" stroke="#edf4ef">
+              <path d="M67 0H15L0 15V57L15 72H67" pathLength="1"/>
+              <path d="M82 0H157M119 0V82" pathLength="1" style="--d:.11s"/>
+              <path d="M181 82V0H234L248 14V26L235 39H199L248 78" pathLength="1" style="--d:.22s"/>
+              <path d="M274 -10V72H337" pathLength="1" style="--d:.33s"/>
+              <g transform="translate(2 5)" stroke="#60ed9d">
+                <defs>
+                  <clipPath id="cc-cut"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath>
+                </defs>
+                <!-- C e O formando o infinito -->
+                <path clip-path="url(#cc-cut)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z" pathLength="1" style="--d:.44s;animation-duration:1s"/>
+                <path d="M181 104H224L248 128V152L224 176H181Z" pathLength="1" style="--d:.66s"/>
+                <path d="M268 104H338M268 140H323M268 176H338" pathLength="1" style="--d:.77s"/>
+              </g>
+            </g>
+          </g>
+          <!-- símbolo: a tecla -->
+          <g transform="translate(329 22) scale(1.5218)">
+            <g class="simbolo">
+      <rect class="tampa" x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="3"/>
+      <path d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/>
+            </g>
+          </g>
+          <!-- ESTÚDIO -->
+          <g class="assinatura" transform="translate(86 233) skewX(-10)" fill="none" stroke="#c6dbd0" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M12 0H0V12H12M0 6H10 M36 0H26Q23 0 23 3T26 6H33Q36 6 36 9T33 12H23 M46 0H60M53 0V13.25 M70 -1.25V8Q70 12 74 12H79Q83 12 83 8V-1.25 M95 0H103L108 4V8L104 12H95Z M120 -1.25V13.25 M136 0H142Q146 0 146 4V8Q146 12 142 12 H136Q132 12 132 8V4Q132 0 136 0Z"/>
+            <path d="M74 -3L77 -6H81L77 -3Z" fill="#c6dbd0" stroke="none"/>
+          </g>
+          <rect class="assinatura" x="137" y="259.2" width="44" height="4" rx="2" fill="#60ed9d"/>
+        </svg>
+      </h1>
+      <p class="hero-frase" id="heroFrase">Sites que atraem <em>clientes</em> e sistemas para organizar a <em>gestão.</em></p>
+      <div class="hero-acoes">
+        <a class="acao cheia" href="#" data-embreve="O diagnóstico">Fazer o diagnóstico <span aria-hidden="true">→</span></a>
+        <a class="acao" href="#" data-embreve="A página dos planos">Conhecer os planos <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <aside class="prateleira" aria-label="Como funciona">
+        <span class="rotulo pt-cab"><b>//</b> como funciona</span>
+        <ul class="pt-lista">
+          <li class="pt-item" style="--i:0"><span class="pt-tabua" aria-hidden="true"></span>
+            <a class="pt-peca" href="#processo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><strong>01 · Diagnóstico</strong><small>Você responde 5 perguntas</small></a></li>
+          <li class="pt-item" style="--i:1"><span class="pt-tabua" aria-hidden="true"></span>
+            <a class="pt-peca" href="#" data-embreve="A página dos planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><strong>02 · Plano</strong><small>Presença, Gestão ou Expansão</small></a></li>
+          <li class="pt-item" style="--i:2"><span class="pt-tabua" aria-hidden="true"></span>
+            <a class="pt-peca" href="#processo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><strong>03 · Você envia</strong><small>Após contratar: logo e fotos</small></a></li>
+          <li class="pt-item" style="--i:3"><span class="pt-tabua" aria-hidden="true"></span>
+            <a class="pt-peca" href="#processo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14l2.5 2.5L16 12"/></svg><strong>04 · Painel</strong><small>Você testa e aprova</small></a></li>
+          <li class="pt-item" style="--i:4"><span class="pt-tabua" aria-hidden="true"></span>
+            <a class="pt-peca" href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg><strong>05 · No ar</strong><small>Publicado, com suporte</small></a></li>
+        </ul>
+      </aside>
+  </div>
+  <a class="rolar" href="#diferenciais" aria-label="Rolar para a próxima seção"></a>
+</header>
+
+<!-- ===== CENA 2 — Quem é o Ctrl Code (uma frase por tela; a nuvem de pontos monta o desenho de cada uma, em lados alternados — nuvem-desenhos.js) ===== -->
+<section class="porque" id="diferenciais" aria-label="Quem é o Ctrl Code">
+  <div class="nuvem-trilho" aria-hidden="true"><div class="nuvem-palco"><canvas id="nuvem"></canvas></div></div>
+  <div class="wrap">
+    <div class="porque-topo"><span class="rotulo"><b>02</b> // quem é o ctrl code</span></div>
+    <ol class="titulos-pq">
+      <li class="titulo-pq" data-lado="dir"><div class="txt" data-fx="subir"><span class="n">01</span><h3>Desenvolvedor de sites <em>sob medida.</em></h3><p>Feitos do zero e pensados para o celular</p><div class="pq-mais"><p class="pq-texto">Nada de modelo pronto: cada site nasce do jeito do negócio, com a cara da marca e um caminho claro até o contato.</p><ul class="pq-lista"><li>Layout próprio, desenhado do zero</li><li>Rápido e confortável no celular</li><li>Botões que levam direto ao WhatsApp</li></ul></div></div><img class="desenho-plano" src="assets/desenhos/tecla.webp" alt="" loading="lazy" width="680" height="452" /></li>
+      <li class="titulo-pq" data-lado="esq"><div class="txt" data-fx="subir"><span class="n">02</span><h3>Criador de sistemas <em>de gestão.</em></h3><p>Agenda, clientes e faturamento em uma tela só</p><div class="pq-mais"><p class="pq-texto">Planilha solta e caderno viram um painel só, feito para a rotina da equipe e simples de usar no dia a dia.</p><ul class="pq-lista"><li>Agenda e cadastro de clientes</li><li>Dashboard financeiro e relatórios mensais</li><li>Permissões por função para a equipe</li></ul></div></div><img class="desenho-plano" src="assets/desenhos/camadas.webp" alt="" loading="lazy" width="600" height="500" /></li>
+      <li class="titulo-pq" data-lado="dir"><div class="txt" data-fx="subir"><span class="n">03</span><h3>Estrategista em <em>atrair clientes.</em></h3><p>Google, anúncios e agendamento online</p><div class="pq-mais"><p class="pq-texto">Não basta estar no ar: o site é preparado para aparecer nas buscas e transformar visita em contato.</p><ul class="pq-lista"><li>Google e SEO para ser encontrado</li><li>Google Ads, Instagram e Facebook</li><li>Agendamento online direto pelo site</li></ul></div></div><img class="desenho-plano" src="assets/desenhos/orbita.webp" alt="" loading="lazy" width="540" height="440" /></li>
+      <li class="titulo-pq" data-lado="esq"><div class="txt" data-fx="subir"><span class="n">04</span><h3>Tradutor de ideias <em>em código.</em></h3><p>Do rascunho no papel ao site no ar</p><div class="pq-mais"><p class="pq-texto">A ideia pode chegar numa conversa, num áudio ou num desenho no papel. O Ctrl Code organiza, desenha e transforma em algo que funciona.</p><ul class="pq-lista"><li>Conversa para entender o negócio</li><li>Plano antes de construir</li><li>Cada versão acompanhada pelo painel</li></ul></div></div><img class="desenho-plano" src="assets/desenhos/terminal.webp" alt="" loading="lazy" width="620" height="480" /></li>
+      <li class="titulo-pq" data-lado="dir"><div class="txt" data-fx="subir"><span class="n">05</span><h3>Responsável <em>do começo ao fim.</em></h3><p>Quem planeja é quem constrói e quem atende</p><div class="pq-mais"><p class="pq-texto">Sem intermediário e sem telefone sem fio: quem conversa com o cliente é quem escreve o código e coloca o projeto no ar.</p><ul class="pq-lista"><li>Atendimento direto, do início ao fim</li><li>Uma pessoa acompanhando cada etapa</li><li>Suporte e manutenção depois da entrega</li></ul></div></div><img class="desenho-plano" src="assets/desenhos/rede.webp" alt="" loading="lazy" width="580" height="494" /></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== CENA 3 — Os dois lados ===== -->
+<section class="lados" id="servicos">
+  <div class="wrap">
+    <div class="lados-topo">
+      <span class="rotulo"><b>03</b> // serviços</span>
+      <h2 data-fx="subir">Muito além <span class="suave">de sites.</span></h2>
+      <p data-fx="surgir" data-fx-atraso="150">O Ctrl Code cuida das duas pontas: <strong>o cliente chegar</strong> e <strong>o negócio rodar</strong>.</p>
+    </div>
+    <div class="fluxo" id="fluxo">
+      <svg class="fios" id="fios" aria-hidden="true"></svg>
+      <div class="ponta esq" data-lado="a">
+        <div class="ponta-cab" style="--i:0"><span class="rotulo"><b>01</b> — entrada</span><h3>Aquisição</h3><p>Mais gente encontrando o negócio e marcando horário.</p></div>
+        <span class="no" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M6.5 6.5h.01M9 6.5h.01"/></svg><span>Site profissional</span></span>
+        <span class="no" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg><span>Google &amp; SEO</span></span>
+        <span class="no" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg><span>Tráfego pago</span></span>
+        <span class="no" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></svg><span>Agendamento online</span></span>
+      </div>
+      <div class="nucleo" id="nucleo" aria-hidden="true">
+        <svg class="aneis" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="96" stroke-dasharray="1 5"/>
+          <g class="gira"><circle cx="100" cy="100" r="80" stroke-dasharray="40 12 4 12"/></g>
+          <g class="gira volta"><circle cx="100" cy="100" r="64" stroke-dasharray="2 7"/></g>
+        </svg>
+        <div class="tecla">
+          <svg viewBox="0 0 159 160"><rect x="3" y="4" width="153" height="153" rx="43" fill="#121614" stroke="#89938d" stroke-width="3"/><path d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/></svg>
+        </div>
+      </div>
+      <div class="ponta dir" data-lado="b">
+        <div class="ponta-cab" style="--i:0"><span class="rotulo"><b>02</b> — controle</span><h3>Gestão</h3><p>O negócio inteiro em uma tela só.</p></div>
+        <span class="no" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M12 16V7M17 16v-7"/></svg><span>Dashboard financeiro</span></span>
+        <span class="no" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.6a3 3 0 0 1 0 5.8M17.5 14.6c1.7.6 2.7 2 3 4.4"/></svg><span>Cadastro de clientes</span></span>
+        <span class="no" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h5"/></svg><span>Relatórios mensais</span></span>
+        <span class="no" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h8M17 6h2M5 12h2M11 12h8M5 18h10M19 18h0"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Sistema sob medida</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CENA 4 — PICO: a sala de controle liga sozinha quando aparece (sem prender a tela) ===== -->
+<section class="sala" id="sala" aria-label="A sala de controle">
+  <div class="sala-palco">
+    <div class="wrap">
+      <div class="sala-cab">
+        <div>
+          <span class="rotulo rotulo-cena"><b>04</b> // sala de controle</span>
+          <div class="titulos"><h2 class="t-antes">A sala de controle <span>do negócio.</span></h2><p class="t-junto" aria-live="polite">Tudo em <em>um lugar só.</em></p></div>
+        </div>
+        <div class="contador-box"><span class="contador-barra" id="contadorBarra" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rotulo"><span class="contador" id="contador">0/4</span> ligados</span></div>
+      </div>
+      <div class="console">
+        <div class="chaves" role="group" aria-label="Chaves de controle">
+          <button class="chave" data-chave="0" type="button"><span class="alavanca"><i></i></span><span class="txt"><small>plano presença</small><b>Site</b><span>A vitrine que traz o cliente</span></span></button>
+          <button class="chave" data-chave="1" type="button"><span class="alavanca"><i></i></span><span class="txt"><small>plano gestão</small><b>Agenda online</b><span>Horários marcados sem ligação</span></span></button>
+          <button class="chave" data-chave="2" type="button"><span class="alavanca"><i></i></span><span class="txt"><small>plano gestão</small><b>Painel da equipe</b><span>Quem atende, o quê e quando</span></span></button>
+          <button class="chave" data-chave="3" type="button"><span class="alavanca"><i></i></span><span class="txt"><small>plano gestão</small><b>Gráficos</b><span>O mês inteiro em um olhar</span></span></button>
+        </div>
+        <div class="tela-sala">
+          <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span>ctrl-code / painel</span><span class="status" id="telaStatus">aguardando</span></div>
+          <div class="grade-sala">
+            <div class="modulo" data-mod="0">
+              <div class="mod-cab"><span class="led"></span>Site<span class="estado">desligado</span></div>
+              <div class="tela t-site" aria-hidden="true">
+                <div class="nav"><b></b><s></s><s></s><s></s></div>
+                <div class="txt"><span class="l g"></span><span class="l g2"></span><span class="l p"></span><span class="l p2"></span><span class="botao">Agendar →</span></div>
+                <div class="nuvem"></div>
+              </div>
+            </div>
+            <div class="modulo" data-mod="1">
+              <div class="mod-cab"><span class="led"></span>Agenda<span class="estado">desligado</span></div>
+              <div class="tela t-agenda" aria-hidden="true"><span class="dia">seg</span><span class="dia">ter</span><span class="dia">qua</span><span class="dia">qui</span><span class="dia">sex</span><span class="h m" style="--k:0"></span><span class="h" style="--k:1"></span><span class="h" style="--k:2"></span><span class="h m" style="--k:3"></span><span class="h" style="--k:4"></span><span class="h" style="--k:5"></span><span class="h m" style="--k:6"></span><span class="h" style="--k:7"></span><span class="h m" style="--k:8"></span><span class="h m" style="--k:9"></span><span class="h m" style="--k:10"></span><span class="h" style="--k:11"></span><span class="h n" style="--k:12"></span><span class="h" style="--k:13"></span><span class="h" style="--k:14"></span><span class="h" style="--k:15"></span><span class="h m" style="--k:16"></span><span class="h" style="--k:17"></span><span class="h" style="--k:18"></span><span class="h m" style="--k:19"></span><span class="h m" style="--k:20"></span><span class="h" style="--k:21"></span><span class="h m" style="--k:22"></span><span class="h" style="--k:23"></span><span class="h" style="--k:24"></span></div>
+            </div>
+            <div class="modulo" data-mod="2">
+              <div class="mod-cab"><span class="led"></span>Equipe<span class="estado">desligado</span></div>
+              <div class="tela t-equipe" aria-hidden="true">
+                <div class="p" style="transition-delay:0s"><span class="av"></span><span class="nm"></span><span class="st v">atendendo</span></div>
+                <div class="p" style="transition-delay:.08s"><span class="av"></span><span class="nm" style="width:55%"></span><span class="st">livre</span></div>
+                <div class="p" style="transition-delay:.16s"><span class="av"></span><span class="nm" style="width:62%"></span><span class="st">pausa</span></div>
+              </div>
+            </div>
+            <div class="modulo" data-mod="3">
+              <div class="mod-cab"><span class="led"></span>Gráficos<span class="estado">desligado</span></div>
+              <div class="tela t-graf" aria-hidden="true">
+                <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+                  <g class="grade"><line x1="0" y1="30" x2="300" y2="30"/><line x1="0" y1="60" x2="300" y2="60"/><line x1="0" y1="90" x2="300" y2="90"/></g>
+                  <g class="revela"><path class="area" d="M0 98 L40 86 L80 90 L120 66 L160 72 L200 48 L240 52 L290 20 L290 120 L0 120Z"/>
+                  <path class="linha" d="M0 98 L40 86 L80 90 L120 66 L160 72 L200 48 L240 52 L290 20" vector-effect="non-scaling-stroke"/></g>
+                </svg>
+                <span class="pontos"><span class="ponto"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CENA 5 — Como funciona (passos parados; cada um só sobe ao aparecer) ===== -->
+<section class="processo" id="processo">
+  <div class="wrap">
+    <div class="proc-cab">
+      <div><span class="rotulo"><b>05</b> // como funciona</span><h2 data-fx="subir">Começa com <span>uma conversa.</span></h2></div>
+      <p data-fx="surgir">Quatro passos, da primeira conversa ao site no ar. <strong>Você acompanha cada um pelo painel.</strong></p>
+    </div>
+    <div class="passos-wrap" id="passosWrap">
+      <span class="passos-trilho" aria-hidden="true"></span>
+      <ol class="passos">
+        <li class="passo" data-fx="subir" style="--i:0"><span class="p-no" aria-hidden="true"></span>
+          <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 01</b><span>você responde</span></span><h3>Diagnóstico</h3><p>Cinco perguntas rápidas sobre o negócio. <strong>O diagnóstico indica o plano certo.</strong></p></div>
+          <a class="p-acao cheia" href="#" data-embreve="O diagnóstico">Fazer o diagnóstico <span aria-hidden="true">↗</span></a></div></li>
+        <li class="passo" data-fx="subir" data-fx-atraso="120" style="--i:1"><span class="p-no" aria-hidden="true"></span>
+          <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 02</b><span>você escolhe</span></span><h3>Plano</h3><p>Cada plano inclui tudo do anterior. <strong>Com o pagamento confirmado, o projeto começa.</strong></p><div class="p-planos" aria-label="Planos"><span>Presença</span><span>Gestão</span><span>Expansão</span></div></div>
+          <a class="p-acao" href="#" data-embreve="A página dos planos">Ver os planos <span aria-hidden="true">↗</span></a></div></li>
+        <li class="passo" data-fx="subir" data-fx-atraso="240" style="--i:2"><span class="p-no" aria-hidden="true"></span>
+          <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 03</b><span>você acompanha</span></span><h3>Painel</h3><p>Com o plano contratado, <strong>é você quem envia logo, fotos e horários</strong> pelo painel. Depois testa cada versão e aprova.</p>
+            <ul class="p-versoes" aria-label="Exemplo de histórico de versões"><li class="ok"><b>v0.1</b>Estrutura</li><li class="ok"><b>v0.2</b>Identidade visual</li><li class="agora"><b>v0.3</b>Página inicial<em>em teste</em></li></ul></div></div></li>
+        <li class="passo" data-fx="subir" data-fx-atraso="360" style="--i:3"><span class="p-no" aria-hidden="true"></span>
+          <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 04</b><span>você recebe</span></span><h3>No ar</h3><p>Com tudo aprovado, o site é publicado e <strong>os acessos são entregues.</strong> O suporte continua.</p></div>
+          <a class="p-acao" href="#contato">Começar agora <span aria-hidden="true">↓</span></a></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CENA 6 — Projetos (depois do como funciona; o botão abre a página do projeto numa aba nova) ===== -->
+<section class="projetos" id="projetos">
+  <div class="wrap">
+    <div class="proj-topo">
+      <span class="rotulo"><b>06</b> // projetos</span>
+      <h2 data-fx="subir">Projetos <span>no ar.</span></h2>
+      <p data-fx="surgir">O trabalho fala por si. <strong>Abra e veja cada projeto por dentro.</strong></p>
+    </div>
+    <div class="palco-proj" id="palcoProj">
+      <div class="deck" aria-hidden="true">
+        <div class="janela j1"><div class="jb"><i></i><i></i><i></i><span>vaga aberta</span></div><div class="jc"><span class="l g"></span><span class="l g2"></span><span class="l p"></span><span class="l p2"></span><span class="jbot"></span><span class="jgrade"><b></b><b></b><b></b></span></div></div>
+        <div class="janela j2"><div class="jb"><i></i><i></i><i></i><span>em breve</span></div><div class="jc"><span class="l g"></span><span class="l g2"></span><span class="l p"></span><span class="l p2"></span><span class="jbot"></span><span class="jgrade"><b></b><b></b><b></b></span></div></div>
+        <div class="janela j3"><div class="jb"><i></i><i></i><i></i><span>projeto / 01</span></div><div class="jc"><span class="l g"></span><span class="l g2"></span><span class="l p"></span><span class="l p2"></span><span class="jbot"></span><span class="jgrade"><b></b><b></b><b></b></span></div></div>
+      </div>
+      <a class="btn-proj" href="projetos/index.html" target="_blank" rel="noopener">
+        <span class="anel" aria-hidden="true"></span>
+        <span class="btn-proj-txt"><small>abrir a vitrine</small>Ver os projetos</span>
+        <span class="seta" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <ul class="proj-rodape rotulo" data-fx="surgir">
+      <li>Abre numa aba nova</li>
+      <li>Clique em um projeto para ver por dentro</li>
+      <li>Site, painéis e prints de cada um</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CENA 7 — Fechamento ===== -->
+<section class="fecho" id="contato">
+  <div class="wrap fecho-grade">
+    <div class="fecho-texto">
+      <span class="rotulo">// próximo projeto</span>
+      <h2 data-fx="palavras">Pode ser <span class="suave">o seu.</span></h2>
+      <p class="fecho-frase" data-fx="surgir">Site, gestão e marketing feitos para o seu negócio. <strong>E você acompanha cada etapa até o site no ar.</strong></p>
+      <div class="fecho-acoes" data-fx="subir">
+        <a class="btn-zap" id="btnZap" href="https://wa.me/5517996322007?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Ctrl%20Code%20Est%C3%BAdio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Chamar no WhatsApp
+      </a>
+        <a class="btn-planos" href="#" data-embreve="A página dos planos">Conhecer os planos <span aria-hidden="true">↗</span></a>
+      </div>
+      <ul class="garantias rotulo" data-fx="surgir" data-fx-atraso="200">
+        <li>Primeira conversa sem compromisso</li>
+        <li>Testado antes de publicar</li>
+        <li>Você aprova cada etapa</li>
+      </ul>
+    </div>
+    <div class="ficha" data-fx="subir" data-fx-atraso="150" aria-hidden="true">
+      <div class="ficha-barra"><i></i><i></i><i></i><span>ctrl-code / novo projeto</span><span class="ficha-status">aguardando você</span></div>
+      <div class="ficha-linha"><span class="f-rot">negócio</span><span class="f-neg" id="fichaNeg">seu negócio</span></div>
+      <div class="ficha-linha"><span class="f-rot">plano</span><span class="f-planos"><span class="on">Presença</span><span>Gestão</span><span>Expansão</span></span></div>
+      <div class="ficha-linha f-linha-etapas"><span class="f-rot">etapas</span><span class="f-etapas"><span class="on"><b></b>Diagnóstico</span><span><b></b>Plano</span><span><b></b>Envio</span><span><b></b>Painel</span><span><b></b>No ar</span></span></div>
+      <div class="ficha-pe">&gt; o próximo projeto no ar pode ser o seu<span class="f-cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap rodape">
+  <footer class="rotulo">
+    <span>© <span id="ano2"></span> Ctrl Code Estúdio</span>
+    <a href="https://wa.me/5517996322007" target="_blank" rel="noopener">WhatsApp (17) 99632-2007</a>
+  </footer>
+</div>
+</main>
+
+<script>
+  const ANO = new Date().getFullYear();
+  document.getElementById("ano2").textContent = ANO;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const $ = id => document.getElementById(id);
+
+
+  /* ---------- frase do topo: cada palavra sobe na sua vez ---------- */
+  (function () {
+    const el = $("heroFrase"); let i = 0;
+    const embrulha = n => n.textContent.split(/(\s+)/).map(t => /^\s+$/.test(t) || !t ? t : `<span class="w"><span style="--i:${i++}">${t}</span></span>`).join("");
+    el.innerHTML = [...el.childNodes].map(n => n.nodeType === 3 ? embrulha(n) : `<em>${embrulha(n)}</em>`).join("");
+  })();
+
+  /* ---------- abertura: clique na logo ---------- */
+  const intro = $("intro"), fake = $("fakeCursor");
+  let clicked = false;
+  intro.querySelectorAll(".inner").forEach(inner => inner.appendChild($("ctrlTpl").content.cloneNode(true)));
+
+  async function openCtrl() {
+    if (clicked) return; clicked = true;
+    fake.classList.add("press"); intro.classList.remove("hover"); intro.classList.add("press");
+    await wait(170);
+    fake.classList.remove("press"); intro.classList.remove("press");
+    fake.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: "forwards" });
+    entrarNaTecla();
+  }
+
+  // a tecla vira uma janela: um quadro escuro com o formato da tecla vazado no meio.
+  // Ele é montado logo no começo (escondido no fundo escuro, da mesma cor) para o navegador já deixá-lo pronto;
+  // no clique o fundo some, o miolo da tecla passa a mostrar o site e o quadro só aumenta de escala até sair da tela.
+  let janela = null, geo = null;
+  function montarJanela() {
+    const logo = intro.querySelector(".ctrl-logo");
+    const lado = parseFloat(getComputedStyle(logo).width) * 153 / 159; // tamanho da tampa da tecla, sem contar animações
+    const cx = innerWidth / 2, cy = innerHeight / 2;
+    const L = Math.ceil(Math.hypot(cx, cy)), rr = lado * 43 / 153, a = L - lado / 2;
+    geo = { cx, cy, lado, fim: (L * 2) / lado * 1.25 };
+    if (!janela) {
+      janela = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      janela.setAttribute("class", "janela");
+      janela.setAttribute("aria-hidden", "true");
+      intro.appendChild(janela);
+    }
+    janela.setAttribute("viewBox", `0 0 ${2 * L} ${2 * L}`);
+    Object.assign(janela.style, { left: cx - L + "px", top: cy - L + "px", width: 2 * L + "px", height: 2 * L + "px" });
+    janela.innerHTML = `<path fill="#070807" fill-opacity=".995" fill-rule="evenodd" d="M0 0H${2 * L}V${2 * L}H0Z M${a + rr} ${a}H${a + lado - rr}A${rr} ${rr} 0 0 1 ${a + lado} ${a + rr}V${a + lado - rr}A${rr} ${rr} 0 0 1 ${a + lado - rr} ${a + lado}H${a + rr}A${rr} ${rr} 0 0 1 ${a} ${a + lado - rr}V${a + rr}A${rr} ${rr} 0 0 1 ${a + rr} ${a}Z"/>`;
+  }
+  addEventListener("resize", () => { if (!clicked && janela) montarJanela(); });
+
+  function entrarNaTecla() {
+    const logo = intro.querySelector(".ctrl-logo");
+    if (!janela) montarJanela();
+    intro.classList.add("entrando");
+    const tempo = { duration: 1150, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" };
+    janela.animate([{ transform: "scale(1)" }, { transform: `scale(${geo.fim})` }], tempo);
+    // a borda da tecla cresce junto e some no fim (a seta e o traço somem no clique, pelo CSS)
+    logo.style.transformOrigin = "50% " + ((4 + 153 / 2) / 160 * 100) + "%";
+    logo.animate([{ transform: "scale(1)", opacity: 1 }, { opacity: 1, offset: .55 }, { transform: `scale(${geo.fim})`, opacity: 0 }], tempo);
+    // a rolagem só volta no fim: liberar antes faz a página inteira ser recalculada no meio da transição
+    // o site só começa a se montar quando o zoom termina: assim nada disputa a placa de vídeo com a tecla crescendo
+    setTimeout(() => { document.body.classList.add("ready"); }, 1100);
+    setTimeout(() => { intro.remove(); fake.remove(); document.body.classList.remove("intro-on"); }, 1250);
+  }
+
+  async function runIntro() {
+    if (reduce) {
+      intro.remove(); fake.remove();
+      document.body.classList.remove("intro-on"); document.body.classList.add("ready");
+      return;
+    }
+    intro.classList.add("in");
+    montarJanela();
+    intro.addEventListener("click", openCtrl);
+    addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openCtrl(); }, { once: true });
+    await wait(1700);
+    if (clicked) return;
+    const sx = innerWidth * .82, sy = innerHeight * 1.05;
+    const tx = innerWidth / 2 + 10, ty = innerHeight / 2 + 6;
+    fake.style.opacity = 1;
+    const move = fake.animate([
+      { transform: `translate(${sx}px, ${sy}px)` },
+      { transform: `translate(${(sx + tx) / 2 + 60}px, ${(sy + ty) / 2 + 30}px)`, offset: .55 },
+      { transform: `translate(${tx}px, ${ty}px)` }
+    ], { duration: 1250, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" });
+    setTimeout(() => { if (!clicked) intro.classList.add("hover"); }, 1000);
+    await wait(1250);
+    if (clicked) return;
+    await wait(380);
+    openCtrl();
+  }
+  // espera a fonte do nome carregar antes de medir as letras (senão mede com a fonte provisória, mais estreita)
+  let iniciou = false;
+  const iniciar = () => { if (!iniciou) { iniciou = true; runIntro(); } };
+  (document.fonts ? Promise.all([document.fonts.load('400 100px "Product Design"'), document.fonts.load('400 100px "Allerta Stencil"'), document.fonts.load('400 16px "Share Tech Mono"')]).then(() => document.fonts.ready) : Promise.resolve())
+    .catch(() => {}).then(iniciar);
+  setTimeout(iniciar, 3000); // segurança se as fontes demorarem
+
+  /* ---------- CENA 3: o fluxo — fios dos serviços até a tecla e da tecla até a gestão ----------
+     Os fios são desenhados medindo onde cada caixinha está (refaz ao mudar o tamanho da tela).
+     Os pontinhos correm pelos fios; fora da tela, a animação fica pausada. */
+  (() => {
+    const fluxo = $("fluxo"), fios = $("fios"), nucleo = $("nucleo");
+    const nosA = [...fluxo.querySelectorAll('[data-lado="a"] .no')], nosB = [...fluxo.querySelectorAll('[data-lado="b"] .no')];
+    const NS = "http://www.w3.org/2000/svg";
+    const curva = (a, b, vertical) => {
+      if (vertical) { const m = (b[1] - a[1]) / 2; return `M${a[0]} ${a[1]}C${a[0]} ${a[1] + m} ${b[0]} ${b[1] - m} ${b[0]} ${b[1]}`; }
+      const m = (b[0] - a[0]) / 2; return `M${a[0]} ${a[1]}C${a[0] + m} ${a[1]} ${b[0] - m} ${b[1]} ${b[0]} ${b[1]}`;
+    };
+    function desenhar() {
+      const caixa = fluxo.getBoundingClientRect();
+      // posição pela diagramação (offset), que ignora as animações de entrada em andamento
+      const r = el => { let x = 0, y = 0, e = el; while (e && e !== fluxo) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } const w = el.offsetWidth, h = el.offsetHeight; return { l: x, t: y, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2 }; };
+      const tecla = r(nucleo.querySelector(".tecla"));
+      const celular = matchMedia("(max-width: 900px)").matches;
+      const linhas = []; // [caminho, nó ligado, sentido]
+      if (celular) {
+        const ultA = r(nosA[nosA.length - 1]);
+        linhas.push([curva([ultA.cx, ultA.b], [tecla.cx, tecla.t], true), null]);
+        const nuc = r(nucleo), cabB = r(fluxo.querySelector('[data-lado="b"] .ponta-cab'));
+        linhas.push([curva([nuc.cx, nuc.b + 14], [nuc.cx, cabB.t - 14], true), null]);
+      } else {
+        nosA.forEach(n => { const q = r(n); linhas.push([curva([q.r, q.cy], [tecla.l, tecla.cy]), n]); });
+        nosB.forEach(n => { const q = r(n); linhas.push([curva([tecla.r, tecla.cy], [q.l, q.cy]), n]); });
+      }
+      fios.setAttribute("viewBox", `0 0 ${caixa.width} ${caixa.height}`);
+      fios.innerHTML = "";
+      linhas.forEach(([d, n], i) => {
+        const fio = document.createElementNS(NS, "path");
+        fio.setAttribute("d", d); fio.setAttribute("pathLength", "1"); fio.setAttribute("class", "fio"); fio.style.setProperty("--i", i);
+        fios.appendChild(fio);
+        if (n) { n.onmouseenter = () => fio.classList.add("aceso"); n.onmouseleave = () => fio.classList.remove("aceso"); }
+        if (reduce) return;
+        const quantos = celular ? 3 : 1;
+        for (let k = 0; k < quantos; k++) {
+          const p = document.createElementNS(NS, "circle");
+          p.setAttribute("r", "3"); p.setAttribute("class", "pulso");
+          const anda = document.createElementNS(NS, "animateMotion");
+          const dur = 2.6;
+          anda.setAttribute("dur", dur + "s"); anda.setAttribute("repeatCount", "indefinite"); anda.setAttribute("path", d);
+          anda.setAttribute("begin", -((i * .37 + k * dur / quantos) % dur).toFixed(2) + "s");
+          anda.setAttribute("keyTimes", "0;1"); anda.setAttribute("calcMode", "spline"); anda.setAttribute("keySplines", ".45 0 .55 1");
+          p.appendChild(anda); fios.appendChild(p);
+        }
+      });
+    }
+    let medido = false;
+    const medir = () => { desenhar(); medido = true; };
+    new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { if (!medido) medir(); fluxo.classList.add("vivo"); fios.unpauseAnimations && fios.unpauseAnimations(); }
+      else if (fios.pauseAnimations) fios.pauseAnimations();
+    }), { threshold: .2 }).observe(fluxo);
+    let espera; addEventListener("resize", () => { clearTimeout(espera); espera = setTimeout(() => { if (medido) desenhar(); }, 150); });
+    if (document.fonts) document.fonts.ready.then(() => { if (medido) desenhar(); });
+  })();
+
+  /* ---------- CENA 4: as chaves de controle (movimento-assinatura) ----------
+     A tela NÃO fica presa: quando o painel aparece, as chaves ligam sozinhas,
+     uma de cada vez. Cada chave acende o seu módulo; com as quatro ligadas,
+     os dois lados se juntam. Clicar numa chave liga ou desliga aquela parte. */
+  const sala = $("sala");
+  const chaves = [...sala.querySelectorAll(".chave")];
+  const modulos = [...sala.querySelectorAll(".modulo")];
+  const ligada = chaves.map(() => false);
+  let timersSala = [], salaComecou = false;
+
+  function aplicarSala() {
+    chaves.forEach((c, i) => { c.classList.toggle("on", ligada[i]); c.setAttribute("aria-pressed", ligada[i]); });
+    modulos.forEach((m, i) => { m.classList.toggle("on", ligada[i]); m.querySelector(".estado").textContent = ligada[i] ? "ligado" : "desligado"; });
+    const n = ligada.filter(Boolean).length;
+    $("contador").textContent = n + "/4";
+    $("contadorBarra").querySelectorAll("i").forEach((b, i) => b.classList.toggle("on", i < n));
+    $("telaStatus").textContent = n === chaves.length ? "tudo ligado" : n ? "ligando…" : "aguardando";
+    sala.classList.toggle("junto", n === chaves.length);
+  }
+  function ligarSala() {
+    if (salaComecou) return;
+    salaComecou = true;
+    if (reduce) { ligada.fill(true); aplicarSala(); return; }
+    timersSala = ligada.map((_, i) => setTimeout(() => { ligada[i] = true; aplicarSala(); }, 350 + i * 550));
+  }
+  chaves.forEach((c, i) => c.addEventListener("click", () => {
+    salaComecou = true;
+    timersSala.forEach(clearTimeout);
+    ligada[i] = !ligada[i];
+    aplicarSala();
+  }));
+  if ("IntersectionObserver" in window) {
+    const olhoSala = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { ligarSala(); olhoSala.disconnect(); }
+    }, { threshold: .4 });
+    olhoSala.observe(sala.querySelector(".console"));
+  } else ligarSala();
+  aplicarSala();
+
+  /* ---------- CENA 5: a linha dos passos se desenha quando aparece ---------- */
+  (() => {
+    const w = $("passosWrap");
+    if (!("IntersectionObserver" in window)) { w.classList.add("vivo"); return; }
+    const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { w.classList.add("vivo"); o.disconnect(); } }, { threshold: .35 });
+    o.observe(w);
+  })();
+
+  /* ---------- fechamento: a ficha escreve o nome do negócio e troca o plano ---------- */
+  (function () {
+    const el = $("fichaNeg"), chips = [...document.querySelectorAll(".f-planos span")], etapas = [...document.querySelectorAll(".f-etapas > span")], status = document.querySelector(".ficha-status");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const nomes = ["sua barbearia", "sua clínica", "seu restaurante", "sua loja", "seu negócio"];
+    let i = 0;
+    (function ciclo() {
+      const t = nomes[i % nomes.length]; let n = 0;
+      const acende = e => { etapas.forEach((s, k) => s.classList.toggle("on", k <= e)); status.textContent = e === etapas.length - 1 ? "no ar" : "aguardando você"; };
+      chips.forEach((c, k) => c.classList.toggle("on", k === i % chips.length)); acende(0);
+      // depois de escrever o nome, as etapas acendem uma a uma até "No ar"
+      const tp = setInterval(() => { el.textContent = t.slice(0, ++n); if (n >= t.length) { clearInterval(tp); let e = 0; const ap = setInterval(() => { acende(++e); if (e >= etapas.length - 1) { clearInterval(ap); setTimeout(() => { i++; ciclo(); }, 1600); } }, 550); } }, 70);
+    })();
+  })();
+
+  /* ---------- projetos: as janelas abrem em leque quando aparecem ---------- */
+  (function () {
+    const p = $("palcoProj");
+    if (!("IntersectionObserver" in window)) { p.classList.add("vivo"); return; }
+    const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { p.classList.add("vivo"); o.disconnect(); } }, { threshold: .3 });
+    o.observe(p);
+  })();
+
+  const hudSecao = $("hudSecao"), hudPos = $("hudPos");
+  const SECOES = [["hero","01","entrada"],["diferenciais","02","quem é o ctrl code"],["servicos","03","serviços"],["sala","04","sala de controle"],["processo","05","como funciona"],["projetos","06","projetos"],["contato","07","contato"]].map(([id, n, nome]) => ({ el: $(id), n, nome }));
+  function aoRolar() {
+    // moldura: em que cena estamos e quanto já rolou
+    const meio = innerHeight * .5; let atual = SECOES[0];
+    for (const s of SECOES) if (s.el.getBoundingClientRect().top <= meio) atual = s;
+    hudSecao.innerHTML = `<b>${atual.n}</b> // ${atual.nome}`;
+    const tot = document.documentElement.scrollHeight - innerHeight;
+    hudPos.textContent = "rolagem " + String(Math.round(tot > 0 ? scrollY / tot * 100 : 0)).padStart(3, "0") + "%";
+    // menu
+    $("menu").classList.toggle("rolou", scrollY > 40);
+    document.body.classList.toggle("no-topo", scrollY < innerHeight * .35);
+  }
+  addEventListener("scroll", aoRolar, { passive: true });
+  addEventListener("resize", aoRolar);
+  aoRolar();
+</script>
+<div class="aviso-breve" id="avisoBreve" role="status" aria-live="polite"><i></i><span><b>Em breve</b> · <span id="avisoTxt"></span></span></div>
+<script>
+  /* versão publicada: diagnóstico e planos mostram "em breve" em vez de abrir */
+  (function () {
+    const aviso = document.getElementById("avisoBreve"), txt = document.getElementById("avisoTxt");
+    let t;
+    document.querySelectorAll("[data-embreve]").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      txt.textContent = a.dataset.embreve + " está em construção.";
+      aviso.classList.add("ver");
+      clearTimeout(t); t = setTimeout(() => aviso.classList.remove("ver"), 2600);
+    }));
+  })();
+</script>
+</body>
+</html>

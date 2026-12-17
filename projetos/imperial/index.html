@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Centro Odontológico Imperial — Projeto · Ctrl Code Estúdio</title>
+<meta name="description" content="Todas as telas do site e dos painéis de agenda do Centro Odontológico Imperial, com as funcionalidades e as tecnologias usadas." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='6' y='6' width='108' height='108' rx='30' fill='%230b0d0c' stroke='%235fe08f' stroke-width='7'/%3E%3Cpolyline points='34,70 60,42 86,70' fill='none' stroke='%23e8ede9' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  /* =========================================================
+     PÁGINA DE PROJETO — mesma sala de controle do site principal
+     grafite + verde de terminal (um acento só) · Product Design (títulos) + Allerta Stencil (textos pequenos) + Share Tech Mono (textos)
+     ========================================================= */
+  /* Product Design (Vladimir Nikolic, "100% Grátis" no DaFont — ver ../../assets/fontes/product-design/LICENCA.txt), servida da pasta do site.
+     Esta versão não tem as linhas-guia em volta das letras e ganhou acentos, "ç" e sinais no mesmo estilo. */
+  @font-face { font-family: "Product Design"; src: url("../../assets/fontes/product-design/ProductDesign-ctrlcode.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  :root {
+    --fundo: #0b0d0c; --sup: #121614; --sup2: #181d1a;
+    --tinta: #e8ede9; --suave: #8d9891; --linha: rgba(232,237,233,.09);
+    --verde: #5fe08f; --verde-esc: rgba(95,224,143,.12);
+    --mono: "Share Tech Mono", ui-monospace, monospace;
+    --titulo: "Product Design", "Allerta Stencil", system-ui, sans-serif;
+    --ease: cubic-bezier(.7,0,.2,1);
+    --topo: 64px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topo) + 64px); }
+  body { background: var(--fundo); color: var(--tinta); font-family: var(--mono); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: var(--verde); color: var(--fundo); }
+  :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; border-radius: 4px; }
+  /* títulos na Product Design; o resto do texto fica na Share Tech Mono */
+  h1, h2, h3, .logo, .tela strong { font-family: var(--titulo); font-synthesis: none; }
+  /* textos pequenos ficam na Allerta Stencil: a Product Design só fica legível grande */
+  .logo, .tela strong { font-family: "Allerta Stencil", system-ui, sans-serif; }
+  .rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .rotulo b { color: var(--verde); font-weight: 500; }
+  .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+  .grade {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(rgba(232,237,233,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(232,237,233,.05) 1px, transparent 1px),
+      linear-gradient(rgba(232,237,233,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232,237,233,.03) 1px, transparent 1px);
+    background-size: 256px 256px, 256px 256px, 64px 64px, 64px 64px; background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 85% 80% at 50% 35%, #000 40%, rgba(0,0,0,.3) 100%);
+  }
+
+  /* ---------- barra do topo ---------- */
+  .topo { position: sticky; top: 0; z-index: 20; height: var(--topo); background: rgba(11,13,12,.86); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+  .topo .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -.01em; }
+  .topo-acoes { display: flex; align-items: center; gap: 8px; }
+  .botao { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 99px; font-size: 14px; font-weight: 500; border: 1px solid rgba(232,237,233,.22); transition: border-color .3s, color .3s; white-space: nowrap; }
+  .botao:hover { border-color: var(--verde); }
+  .botao.cheio { background: var(--verde); color: var(--fundo); border-color: var(--verde); font-weight: 700; }
+  .botao.cheio:hover { background: #7ce9a5; }
+  @media (max-width: 640px) { .logo .mini-nome, .topo .voltar span { display: none; } }
+
+  /* ---------- cabeçalho do projeto ---------- */
+  .cab { padding: 104px 0 64px; }
+  .cab h1 { font-weight: 800; font-size: clamp(32px, 7.5vw, 104px); line-height: .95; letter-spacing: -.015em; margin: 24px 0 24px; max-width: 14ch; }
+  .cab .lead { max-width: 58ch; font-size: 19px; color: var(--suave); }
+  .cab .lead strong { color: var(--tinta); font-weight: 500; }
+  .fichas { margin-top: 64px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+  .ficha { padding: 24px 24px 24px 0; }
+  .ficha + .ficha { padding-left: 24px; border-left: 1px solid var(--linha); }
+  .ficha .rotulo { display: block; margin-bottom: 8px; font-size: 12px; }
+  .ficha p { font-size: 15px; line-height: 1.5; }
+  .ficha a { border-bottom: 1px solid rgba(95,224,143,.4); }
+  .ficha a:hover { color: var(--verde); }
+  .ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); margin-right: 8px; vertical-align: 1px; box-shadow: 0 0 0 4px var(--verde-esc); }
+  .ponto.cinza { background: var(--suave); box-shadow: 0 0 0 4px rgba(141,152,145,.14); }
+  @media (max-width: 900px) { .fichas { grid-template-columns: 1fr 1fr; } .ficha:nth-child(3) { padding-left: 0; border-left: 0; } .ficha:nth-child(n+3) { border-top: 1px solid var(--linha); } }
+  @media (max-width: 520px) { .fichas { grid-template-columns: 1fr; } .ficha + .ficha { padding-left: 0; border-left: 0; border-top: 1px solid var(--linha); } }
+
+  /* ---------- índice (abas que levam a cada parte) ---------- */
+  .indice { position: sticky; top: var(--topo); z-index: 15; background: rgba(11,13,12,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+  .indice ul { list-style: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .indice ul::-webkit-scrollbar { display: none; }
+  .indice a { display: flex; align-items: center; gap: 10px; padding: 18px 16px 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); border-bottom: 2px solid transparent; white-space: nowrap; transition: color .3s, border-color .3s; }
+  .indice a small { font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--linha); color: var(--suave); }
+  .indice a:hover { color: var(--tinta); }
+  .indice a.ativo { color: var(--tinta); border-bottom-color: var(--verde); }
+  .indice a.ativo small { color: var(--verde); border-color: rgba(95,224,143,.35); }
+
+  /* ---------- blocos ---------- */
+  .bloco { padding: 104px 0 40px; }
+  .bloco-cab { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: 64px; }
+  .bloco-cab h2 { font-weight: 800; font-size: clamp(36px, 5vw, 64px); line-height: .95; letter-spacing: -.01em; margin-top: 16px; }
+  .bloco-cab p { color: var(--suave); max-width: 46ch; }
+  .aviso { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--linha); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+  @media (max-width: 800px) { .bloco-cab { grid-template-columns: 1fr; } }
+
+  /* telas do computador: moldura de navegador */
+  .telas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 56px 40px; }
+  @media (max-width: 760px) { .telas { grid-template-columns: 1fr; } }
+  .tela { margin: 0; }
+  .ampliar { display: block; width: 100%; text-align: left; border-radius: 12px; }
+  .moldura { position: relative; border-radius: 12px; overflow: hidden; background: #111; border: 1px solid rgba(232,237,233,.12); box-shadow: 0 40px 80px -48px rgba(0,0,0,.95); transition: transform .5s var(--ease), border-color .3s; }
+  .barra { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #161a18; border-bottom: 1px solid var(--linha); }
+  .barra i { width: 9px; height: 9px; border-radius: 50%; background: #2f3632; }
+  .barra span { margin-left: 12px; flex: 1; max-width: 300px; font-family: var(--mono); font-size: 11px; color: var(--suave); background: #0d100e; border-radius: 6px; padding: 2px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .moldura img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; background: #0f1311; }
+  .moldura::after { content: "Ampliar ↗"; position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 99px; background: rgba(11,13,12,.85); border: 1px solid rgba(95,224,143,.4); color: var(--verde); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s var(--ease); }
+  .ampliar:hover .moldura, .ampliar:focus-visible .moldura { border-color: rgba(95,224,143,.45); transform: translateY(-4px); }
+  .ampliar:hover .moldura::after, .ampliar:focus-visible .moldura::after { opacity: 1; transform: none; }
+  .tela.fone .moldura img { object-fit: contain; padding: 16px 0; background: radial-gradient(ellipse at 50% 40%, #1a201d, #0f1311 70%); }
+  .tela figcaption { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin-top: 20px; }
+  .tela .num { grid-row: span 2; font-family: var(--mono); font-size: 13px; color: var(--verde); padding-top: 3px; }
+  .tela strong { font-weight: 700; font-size: 19px; line-height: 1.3; }
+  .tela figcaption span:last-child { color: var(--suave); font-size: 15px; line-height: 1.5; }
+
+  /* telas do celular: moldura de telefone */
+  .celulares { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px 24px; }
+  @media (max-width: 1000px) { .celulares { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .celulares { grid-template-columns: repeat(2, 1fr); gap: 32px 16px; } }
+  .celulares .moldura { border-radius: 28px; padding: 8px; background: #161a18; }
+  .celulares .moldura img { aspect-ratio: 390 / 844; border-radius: 21px; }
+  .celulares .moldura::after { right: 50%; transform: translate(50%, 6px); bottom: 20px; }
+  .celulares .ampliar:hover .moldura::after, .celulares .ampliar:focus-visible .moldura::after { transform: translate(50%, 0); }
+  .celulares figcaption { grid-template-columns: auto 1fr; }
+  .celulares .tela strong { font-size: 16px; }
+  .celulares .tela figcaption span:last-child { font-size: 14px; }
+
+  /* ---------- funcionalidades ---------- */
+  .lados { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 860px) { .lados { grid-template-columns: 1fr; } }
+  .lado { padding: 40px; border-radius: 16px; background: var(--sup); border: 1px solid var(--linha); }
+  .lado-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--linha); }
+  .lado h3 { font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.01em; }
+  .funcoes { list-style: none; display: grid; gap: 16px; }
+  .funcoes li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.5; color: var(--suave); }
+  .funcoes li strong { display: block; color: var(--tinta); font-weight: 500; font-size: 16px; }
+  .funcoes li::before { content: ">"; position: absolute; left: 0; top: 0; font-family: var(--mono); color: var(--verde); }
+  @media (max-width: 520px) { .lado { padding: 24px; } }
+
+  /* ---------- tecnologias ---------- */
+  .tecs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--linha); border: 1px solid var(--linha); border-radius: 16px; overflow: hidden; }
+  @media (max-width: 960px) { .tecs { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .tecs { grid-template-columns: 1fr; } }
+  .tec { background: var(--fundo); padding: 32px; display: flex; flex-direction: column; gap: 8px; transition: background .3s; }
+  .tec:hover { background: var(--sup); }
+  .tec .rotulo { font-size: 12px; }
+  .tec h3 { font-weight: 700; font-size: 22px; line-height: 1.2; }
+  .tec p { color: var(--suave); font-size: 15px; line-height: 1.55; }
+  .tec .onde { margin-top: auto; padding-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tec .onde span { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--linha); color: var(--suave); }
+
+  /* ---------- fim ---------- */
+  .fim { padding: 104px 0 64px; margin-top: 104px; border-top: 1px solid var(--linha); }
+  .fim h2 { font-weight: 800; font-size: clamp(40px, 6.5vw, 88px); line-height: .95; letter-spacing: -.015em; max-width: 14ch; }
+  .fim h2 span { color: var(--suave); }
+  .fim-linha { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 40px; }
+  .fim-linha p { max-width: 42ch; color: var(--suave); }
+  .fim-acoes { display: flex; gap: 12px; flex-wrap: wrap; }
+  .fim-acoes .botao { padding: 16px 26px; font-size: 16px; }
+  footer { margin-top: 104px; padding-top: 24px; border-top: 1px solid var(--linha); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* ---------- janela para ver a tela grande ---------- */
+  .caixa { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0; background: rgba(6,8,7,.94); color: var(--tinta); }
+  .caixa::backdrop { background: transparent; }
+  .caixa[open] { display: grid; grid-template-rows: auto 1fr auto; }
+  .caixa-topo, .caixa-pe { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; }
+  .caixa-pe { justify-content: center; }
+  .caixa-palco { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 88px; }
+  .caixa-palco img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; border: 1px solid rgba(232,237,233,.14); box-shadow: 0 40px 100px -30px #000; }
+  .caixa-legenda { text-align: center; max-width: 70ch; }
+  .caixa-legenda strong { display: block; font-weight: 700; font-size: 18px; }
+  .caixa-legenda span { color: var(--suave); font-size: 15px; }
+  .redondo { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(232,237,233,.22); display: grid; place-items: center; font-size: 18px; background: rgba(11,13,12,.7); transition: border-color .3s, color .3s; }
+  .redondo:hover { border-color: var(--verde); color: var(--verde); }
+  .seta { position: absolute; top: 50%; transform: translateY(-50%); }
+  .seta.ant { left: 24px; } .seta.prox { right: 24px; }
+  @media (max-width: 700px) {
+    .caixa-palco { padding: 0 12px; }
+    .seta { top: auto; bottom: -64px; transform: none; }
+    .seta.ant { left: 16px; } .seta.prox { right: 16px; }
+    .caixa-pe { padding: 16px 80px 24px; }
+  }
+
+  /* entrada suave das telas */
+  .surge { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .surge.visto { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .surge { opacity: 1; transform: none; transition: none; }
+    .moldura, .moldura::after { transition: none; }
+  }
+
+  /* logo compacta do topo: CTRL e o ∞DE da logo em uma linha, e a tecla com a seta subindo devagar */
+  .mini { display: inline-flex; align-items: center; gap: 12px; }
+  .mini svg { display: block; overflow: visible; }
+  .mini-nome { height: 26px; width: auto; }
+  .mini-tecla { height: 30px; width: auto; }
+  .mini-tecla .seta { transform-box: fill-box; animation: miniSobe 2.4s ease-in-out infinite; }
+  .mini-tecla .traco { animation: miniPisca 2.4s ease-in-out infinite; }
+  @keyframes miniSobe { 50% { transform: translateY(-6px); } }
+  @keyframes miniPisca { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .mini-tecla .seta, .mini-tecla .traco { animation: none; } }
+  @media (max-width: 520px) { .mini-nome { height: 22px; } .mini-tecla { height: 26px; } }
+</style>
+</head>
+<body>
+<div class="grade" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="../../index.html" class="logo" aria-label="Ctrl Code Estúdio — voltar ao site"><span class="mini"><svg class="mini-nome" viewBox="-20 -24 610 120" aria-hidden="true"><defs><clipPath id="mini-corte"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath></defs><g transform="skewX(-14) scale(.8 .92)" fill="none" stroke-width="20" stroke-linejoin="round"><g stroke="#edf4ef"><path d="M67 0H15L0 15V57L15 72H67"/><path d="M82 0H157M119 0V82"/><path d="M181 82V0H234L248 14V26L235 39H199L248 78"/><path d="M274 -10V72H337"/></g><g transform="translate(372 -99)" stroke="#60ed9d"><path clip-path="url(#mini-corte)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z"/><path d="M181 104H224L248 128V152L224 176H181Z"/><path d="M268 104H338M268 140H323M268 176H338"/></g></g></svg><svg class="mini-tecla" viewBox="0 0 159 160" aria-hidden="true"><rect x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="6"/><path class="seta" d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/></svg></span></a>
+    <div class="topo-acoes">
+      <a class="botao voltar" href="../index.html">← <span>Todos os projetos</span></a>
+      <a class="botao cheio" href="https://centroodontologicoimperial.com.br" target="_blank" rel="noopener">Ver site ao vivo ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="cab">
+    <div class="wrap">
+      <span class="rotulo"><b>Projeto 01</b> // Saúde · Odontologia</span>
+      <h1>Centro Odontológico Imperial</h1>
+      <p class="lead">Clínica odontológica de família em São José do Rio Preto (SP), com 38 anos de história. Fiz o <strong>site</strong>, que apresenta a clínica e leva o paciente direto para o WhatsApp, e os <strong>painéis de agenda</strong> da recepção e dos dentistas.</p>
+      <div class="fichas">
+        <div class="ficha"><span class="rotulo">Cliente</span><p>Clínica odontológica · São José do Rio Preto, SP</p></div>
+        <div class="ficha"><span class="rotulo">O que foi feito</span><p>Site institucional + painéis de agenda (recepção e dentista)</p></div>
+        <div class="ficha"><span class="rotulo">Situação</span><p><span class="ponto"></span>Site no ar<br><span class="ponto cinza"></span>Painéis em demonstração</p></div>
+        <div class="ficha"><span class="rotulo">Endereço</span><p><a href="https://centroodontologicoimperial.com.br" target="_blank" rel="noopener">centroodontologicoimperial.com.br</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="indice" aria-label="Partes do projeto">
+    <div class="wrap">
+      <ul>
+        <li><a href="#site">Site <small>14</small></a></li>
+        <li><a href="#celular">No celular <small>5</small></a></li>
+        <li><a href="#paineis">Painéis <small>10</small></a></li>
+        <li><a href="#funcionalidades">Funcionalidades</a></li>
+        <li><a href="#tecnologias">Tecnologias</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== O SITE ===== -->
+  <section class="bloco" id="site">
+    <div class="wrap">
+      <div class="bloco-cab">
+        <div><span class="rotulo"><b>01</b> // Aquisição</span><h2>O site, tela por tela</h2></div>
+        <p>Todas as partes da página, na ordem em que o paciente vê ao rolar. Clique em qualquer tela para ver grande.</p>
+      </div>
+      <div class="telas">
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-01-inicio.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br</span></div><img src="prints/site-01-inicio.webp" alt="Início do site da Clínica Imperial" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">01</span><strong>Início</strong><span>Abertura com o nome da clínica, endereço, horário e o botão de agendar.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-02-tratamentos.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#tratamentos</span></div><img src="prints/site-02-tratamentos.webp" alt="Grade com os 9 tratamentos" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">02</span><strong>Tratamentos</strong><span>Os 9 tratamentos da clínica, cada um com a sua ilustração.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-03-tratamento-janela.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#tratamentos</span></div><img src="prints/site-03-tratamento-janela.webp" alt="Janela do tratamento Implantes" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">03</span><strong>Janela do tratamento</strong><span>Explica o tratamento, mostra quem faz (com o CRO) e já agenda pelo WhatsApp.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-04-implante-3d.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#implante</span></div><img src="prints/site-04-implante-3d.webp" alt="Implante dentário em 3D" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">04</span><strong>Seu sorriso, peça por peça</strong><span>Um implante em 3D que se monta e se abre conforme a pessoa rola a página.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-05-profissional-sandra.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#profissionais</span></div><img src="prints/site-05-profissional-sandra.webp" alt="Perfil da Dra. Sandra Cristina" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">05</span><strong>Profissionais: Dra. Sandra</strong><span>Perfil com formação, áreas de atuação, Instagram e biografia.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-06-profissional-luciano.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#profissionais</span></div><img src="prints/site-06-profissional-luciano.webp" alt="Perfil do Dr. Luciano Pedrin" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">06</span><strong>Profissionais: Dr. Luciano</strong><span>O mesmo formato, espelhado, para o segundo profissional.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-07-sobre.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#sobre</span></div><img src="prints/site-07-sobre.webp" alt="Seção Sobre a Imperial com os 38 anos de tradição" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">07</span><strong>Sobre a Imperial</strong><span>A história da clínica e o selo dos 38 anos de tradição.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-08-antes-depois.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#resultados</span></div><img src="prints/site-08-antes-depois.webp" alt="Casos de diagnóstico e resultado com barra de comparação" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">08</span><strong>Diagnóstico e resultado</strong><span>Antes e depois com uma barra que a pessoa arrasta para comparar.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-09-todos-os-casos.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#galeria</span></div><img src="prints/site-09-todos-os-casos.webp" alt="Galeria com todos os casos" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">09</span><strong>Todos os casos</strong><span>A galeria completa, separada por profissional.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-10-ambientes.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#ambientes</span></div><img src="prints/site-10-ambientes.webp" alt="Fotos dos ambientes da clínica" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">10</span><strong>Os ambientes</strong><span>As fotos da clínica deslizam de lado enquanto a pessoa rola.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-11-foto-ampliada.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#ambientes</span></div><img src="prints/site-11-foto-ampliada.webp" alt="Foto da fachada ampliada" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">11</span><strong>Foto ampliada</strong><span>As fotos dos casos e dos ambientes abrem grandes, por cima da página.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-12-localizacao.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#localizacao</span></div><img src="prints/site-12-localizacao.webp" alt="Seção Onde Estamos" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">12</span><strong>Onde estamos</strong><span>Endereço, telefone, rota e um mapa que só carrega quando a pessoa pede.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-13-agendar.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#contato</span></div><img src="prints/site-13-agendar.webp" alt="Chamada final para agendar uma avaliação" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">13</span><strong>Agendar avaliação</strong><span>A chamada final, com um botão só, para o WhatsApp.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/site-14-rodape.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>centroodontologicoimperial.com.br/#contato</span></div><img src="prints/site-14-rodape.webp" alt="Rodapé do site" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">14</span><strong>Rodapé</strong><span>Contatos, Instagram e os dados que o conselho exige (nome e CRO).</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NO CELULAR ===== -->
+  <section class="bloco" id="celular">
+    <div class="wrap">
+      <div class="bloco-cab">
+        <div><span class="rotulo"><b>02</b> // Aquisição</span><h2>No celular</h2></div>
+        <p>A maioria dos pacientes chega pelo telefone. O site se reorganiza para caber na mão, com menu próprio e botões grandes.</p>
+      </div>
+      <div class="celulares">
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/celular-01-inicio.webp" data-formato="celular"><div class="moldura"><img src="prints/celular-01-inicio.webp" alt="Início no celular" width="780" height="1688" loading="lazy" /></div></button>
+          <figcaption><span class="num">15</span><strong>Início</strong><span>Agendar em destaque.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/celular-02-menu.webp" data-formato="celular"><div class="moldura"><img src="prints/celular-02-menu.webp" alt="Menu aberto no celular" width="780" height="1688" loading="lazy" /></div></button>
+          <figcaption><span class="num">16</span><strong>Menu</strong><span>Tela cheia, fácil de tocar.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/celular-03-tratamentos.webp" data-formato="celular"><div class="moldura"><img src="prints/celular-03-tratamentos.webp" alt="Tratamentos no celular" width="780" height="1688" loading="lazy" /></div></button>
+          <figcaption><span class="num">17</span><strong>Tratamentos</strong><span>Grade de 3 colunas.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/celular-04-profissionais.webp" data-formato="celular"><div class="moldura"><img src="prints/celular-04-profissionais.webp" alt="Profissionais no celular" width="780" height="1688" loading="lazy" /></div></button>
+          <figcaption><span class="num">18</span><strong>Profissionais</strong><span>Foto e formação em coluna.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/celular-05-antes-depois.webp" data-formato="celular"><div class="moldura"><img src="prints/celular-05-antes-depois.webp" alt="Antes e depois no celular" width="780" height="1688" loading="lazy" /></div></button>
+          <figcaption><span class="num">19</span><strong>Antes e depois</strong><span>A barra funciona com o dedo.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAINÉIS ===== -->
+  <section class="bloco" id="paineis">
+    <div class="wrap">
+      <div class="bloco-cab">
+        <div><span class="rotulo"><b>03</b> // Gestão</span><h2>Painéis de agenda</h2></div>
+        <div>
+          <p>Um painel para a recepção organizar o dia de todos os dentistas e outro para cada dentista acompanhar os próprios pacientes.</p>
+          <span class="aviso"><span class="ponto cinza"></span>Demonstração · pacientes fictícios</span>
+        </div>
+      </div>
+      <div class="telas">
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-01-apresentacao.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · demonstração</span></div><img src="prints/painel-01-apresentacao.webp" alt="Página de apresentação dos painéis" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">20</span><strong>Apresentação</strong><span>A entrada da demonstração, com os dois painéis e o que eles fazem.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-02-recepcao-agenda.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-02-recepcao-agenda.webp" alt="Agenda do dia no painel da recepção" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">21</span><strong>Agenda da recepção</strong><span>O dia de todos os dentistas lado a lado, com manhã e tarde e o resumo do dia.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-03-calendario.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-03-calendario.webp" alt="Calendário aberto com a quantidade de consultas por dia" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">22</span><strong>Calendário</strong><span>Cada dia do mês mostra quantas consultas já estão marcadas.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-04-consulta.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-04-consulta.webp" alt="Janela de uma consulta" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">23</span><strong>Consulta</strong><span>Situação, dados do paciente, confirmação pelo WhatsApp, anotação, remarcar e cancelar.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-05-ficha-paciente.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-05-ficha-paciente.webp" alt="Ficha do paciente com o histórico" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">24</span><strong>Ficha do paciente</strong><span>Quantas vezes veio, anotações das consultas anteriores e as próximas.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-06-nova-consulta.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-06-nova-consulta.webp" alt="Formulário de nova consulta" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">25</span><strong>Nova consulta</strong><span>Escolhe o dentista e o dia; só aparecem os horários livres.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-07-pacientes.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-07-pacientes.webp" alt="Lista de pacientes com busca" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">26</span><strong>Pacientes</strong><span>Lista com busca por nome ou telefone, número de consultas e a próxima vinda.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-08-fechar-horarios.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · recepção</span></div><img src="prints/painel-08-fechar-horarios.webp" alt="Janela para fechar dias e horários" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">27</span><strong>Fechar horários</strong><span>Férias, feriados e cursos tiram os horários da agenda.</span></figcaption></figure>
+        <figure class="tela surge"><button class="ampliar" type="button" data-ampliar="prints/painel-09-dentista-agenda.webp"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · dentista</span></div><img src="prints/painel-09-dentista-agenda.webp" alt="Agenda no painel do dentista" width="1440" height="900" loading="lazy" /></div></button>
+          <figcaption><span class="num">28</span><strong>Painel do dentista</strong><span>Cada dentista entra com o próprio login e vê só os seus pacientes.</span></figcaption></figure>
+        <figure class="tela fone surge"><button class="ampliar" type="button" data-ampliar="prints/painel-10-celular.webp" data-formato="celular"><div class="moldura"><div class="barra"><i></i><i></i><i></i><span>painéis · no celular</span></div><img src="prints/painel-10-celular.webp" alt="Painel da recepção no celular" width="780" height="1688" loading="lazy" /></div></button>
+          <figcaption><span class="num">29</span><strong>Painel no celular</strong><span>A agenda também funciona no telefone da recepção ou do dentista.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUNCIONALIDADES ===== -->
+  <section class="bloco" id="funcionalidades">
+    <div class="wrap">
+      <div class="bloco-cab">
+        <div><span class="rotulo"><b>04</b> // O que faz</span><h2>Funcionalidades</h2></div>
+        <p>De um lado, o que traz pacientes. Do outro, o que organiza a clínica.</p>
+      </div>
+      <div class="lados">
+        <div class="lado surge">
+          <div class="lado-cab"><h3>Site</h3><span class="rotulo"><b>Aquisição</b></span></div>
+          <ul class="funcoes">
+            <li><strong>Agendar pelo WhatsApp</strong>Todos os botões abrem o WhatsApp da clínica com a mensagem pronta. Na janela de um tratamento, a mensagem já diz qual é.</li>
+            <li><strong>Ligação com um toque</strong>O telefone fica no topo; no celular, um toque e já liga.</li>
+            <li><strong>9 tratamentos com detalhes</strong>Cada um abre uma janela com a explicação e o profissional responsável.</li>
+            <li><strong>Implante em 3D</strong>Monta, abre e mostra cada parte do implante conforme a pessoa rola.</li>
+            <li><strong>Antes e depois para comparar</strong>Barra que se arrasta com o mouse ou com o dedo.</li>
+            <li><strong>Galeria de casos e fotos ampliáveis</strong>Casos separados por profissional e ambientes que abrem em tela cheia.</li>
+            <li><strong>Regras do conselho cumpridas</strong>Cada caso clínico mostra o nome e o CRO do profissional (Resolução CFO-196/2019).</li>
+            <li><strong>Mapa leve</strong>O mapa do Google só carrega quando a pessoa clica em "Ver mapa".</li>
+            <li><strong>Pronto para o Google e para o WhatsApp</strong>Dados da clínica para a busca, mapa do site e prévia com imagem quando o link é compartilhado.</li>
+            <li><strong>Para todo mundo</strong>Funciona no celular, respeita quem prefere menos movimento na tela e pode ser usado só pelo teclado.</li>
+          </ul>
+        </div>
+        <div class="lado surge">
+          <div class="lado-cab"><h3>Painéis</h3><span class="rotulo"><b>Gestão</b></span></div>
+          <ul class="funcoes">
+            <li><strong>Agenda por dentista</strong>Manhã e tarde lado a lado, com filtro por dentista e o resumo do dia.</li>
+            <li><strong>Calendário com contagem</strong>Cada dia mostra quantas consultas tem.</li>
+            <li><strong>Situação de cada consulta</strong>A confirmar, confirmado, atendido, faltou e cancelado, cada um com a sua cor.</li>
+            <li><strong>Confirmação pelo WhatsApp</strong>Um botão abre a conversa com o paciente para confirmar a consulta.</li>
+            <li><strong>Marcar só em horário livre</strong>Botão "+ Livre" nos horários vagos e formulário que só oferece horários disponíveis.</li>
+            <li><strong>Ficha do paciente</strong>Histórico de vindas (1ª, 2ª, 3ª vez…), anotações e próximas consultas.</li>
+            <li><strong>Cadastro de pacientes</strong>Lista com busca por nome ou telefone e cadastro editável.</li>
+            <li><strong>Remarcar, cancelar e fechar horários</strong>Férias, feriados e compromissos bloqueiam a agenda.</li>
+            <li><strong>Login separado</strong>Recepção vê todos; cada dentista vê só os próprios pacientes.</li>
+            <li><strong>Atualização automática</strong>A agenda se atualiza sozinha e avisa quando chega consulta nova.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECNOLOGIAS ===== -->
+  <section class="bloco" id="tecnologias">
+    <div class="wrap">
+      <div class="bloco-cab">
+        <div><span class="rotulo"><b>05</b> // Por dentro</span><h2>Tecnologias e ferramentas</h2></div>
+        <p>Feito à mão, sem construtor de sites pronto: o código é leve e a clínica não depende de nenhuma plataforma paga.</p>
+      </div>
+      <div class="tecs">
+        <div class="tec surge"><span class="rotulo">Base</span><h3>HTML, CSS e JavaScript</h3><p>Todo o site e os painéis, escritos do zero, sem framework.</p><div class="onde"><span>Site</span><span>Painéis</span></div></div>
+        <div class="tec surge"><span class="rotulo">3D</span><h3>three.js (WebGL)</h3><p>Desenha o implante dentário em 3D que acompanha a rolagem. Sem 3D no aparelho, aparece um desenho em linha.</p><div class="onde"><span>Site</span></div></div>
+        <div class="tec surge"><span class="rotulo">Animações</span><h3>Animações de rolagem</h3><p>Títulos, fotos e cenas que aparecem e se movem conforme a pessoa desce a página.</p><div class="onde"><span>Site</span></div></div>
+        <div class="tec surge"><span class="rotulo">Banco de dados</span><h3>Supabase (PostgreSQL)</h3><p>Guarda consultas, pacientes e bloqueios, com login e regras de acesso por usuário (RLS).</p><div class="onde"><span>Painéis</span></div></div>
+        <div class="tec surge"><span class="rotulo">Hospedagem</span><h3>GitHub Pages</h3><p>O site fica no ar pelo GitHub Pages, com o domínio próprio da clínica.</p><div class="onde"><span>Site</span></div></div>
+        <div class="tec surge"><span class="rotulo">Versões</span><h3>Git e GitHub</h3><p>Cada mudança fica salva com nome, e dá para voltar a qualquer versão anterior.</p><div class="onde"><span>Site</span><span>Painéis</span></div></div>
+        <div class="tec surge"><span class="rotulo">Google</span><h3>Search Console e dados estruturados</h3><p>Site verificado no Google, com mapa do site, robots.txt e os dados da clínica no formato que a busca entende.</p><div class="onde"><span>Site</span></div></div>
+        <div class="tec surge"><span class="rotulo">Compartilhar</span><h3>Open Graph</h3><p>Prévia com título e imagem quando o link é enviado no WhatsApp ou nas redes.</p><div class="onde"><span>Site</span></div></div>
+        <div class="tec surge"><span class="rotulo">Ícones e mapa</span><h3>Font Awesome e Google Maps</h3><p>Ícones da interface e o mapa da localização, que só carrega ao clicar.</p><div class="onde"><span>Site</span><span>Painéis</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fim">
+    <div class="wrap">
+      <span class="rotulo">// próximo projeto</span>
+      <h2>Pode ser <span>o seu.</span></h2>
+      <div class="fim-linha">
+        <p>Me conte como funciona o seu negócio hoje. Eu mostro o que dá para colocar no controle.</p>
+        <div class="fim-acoes">
+          <a class="botao" href="../../index.html#projetos">← Ver outros projetos</a>
+          <a class="botao cheio" href="https://wa.me/5517996322007?text=Ol%C3%A1!%20Vi%20o%20projeto%20do%20Centro%20Odontol%C3%B3gico%20Imperial%20no%20site%20do%20Ctrl%20Code%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+      </div>
+      <footer class="rotulo">
+        <span>© <span id="ano"></span> Ctrl Code Estúdio</span>
+        <a href="https://wa.me/5517996322007" target="_blank" rel="noopener">WhatsApp (17) 99632-2007</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<!-- janela para ver cada tela grande -->
+<dialog class="caixa" id="caixa" aria-label="Tela ampliada">
+  <div class="caixa-topo">
+    <span class="rotulo" id="caixaConta">01 / 29</span>
+    <button class="redondo" type="button" id="caixaFechar" aria-label="Fechar">✕</button>
+  </div>
+  <div class="caixa-palco">
+    <button class="redondo seta ant" type="button" id="caixaAnt" aria-label="Tela anterior">←</button>
+    <img id="caixaImg" alt="" />
+    <button class="redondo seta prox" type="button" id="caixaProx" aria-label="Próxima tela">→</button>
+  </div>
+  <div class="caixa-pe"><p class="caixa-legenda"><strong id="caixaTit"></strong><span id="caixaTxt"></span></p></div>
+</dialog>
+
+<script>
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* ---------- ver cada tela grande, com setas e teclado ---------- */
+  const botoes = [...document.querySelectorAll("[data-ampliar]")];
+  const caixa = document.getElementById("caixa");
+  const img = document.getElementById("caixaImg");
+  const dois = (n) => String(n).padStart(2, "0");
+  let atual = 0;
+  function mostrar(i) {
+    atual = (i + botoes.length) % botoes.length;
+    const b = botoes[atual], cap = b.closest("figure").querySelector("figcaption");
+    img.src = b.dataset.ampliar;
+    img.alt = b.querySelector("img").alt;
+    document.getElementById("caixaTit").textContent = cap.querySelector("strong").textContent;
+    document.getElementById("caixaTxt").textContent = cap.querySelector("span:last-child").textContent;
+    document.getElementById("caixaConta").textContent = `${dois(atual + 1)} / ${dois(botoes.length)}`;
+    // pré-carrega a próxima
+    new Image().src = botoes[(atual + 1) % botoes.length].dataset.ampliar;
+  }
+  botoes.forEach((b, i) => b.addEventListener("click", () => { mostrar(i); caixa.showModal(); }));
+  document.getElementById("caixaFechar").addEventListener("click", () => caixa.close());
+  document.getElementById("caixaAnt").addEventListener("click", () => mostrar(atual - 1));
+  document.getElementById("caixaProx").addEventListener("click", () => mostrar(atual + 1));
+  caixa.addEventListener("click", (e) => { if (e.target === caixa || e.target.classList.contains("caixa-palco")) caixa.close(); });
+  caixa.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") mostrar(atual - 1);
+    if (e.key === "ArrowRight") mostrar(atual + 1);
+  });
+  caixa.addEventListener("close", () => botoes[atual].focus());
+  // arrastar o dedo para os lados troca de tela
+  let x0 = null;
+  caixa.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  caixa.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+  });
+
+  /* ---------- índice: marca a parte que está na tela ---------- */
+  const links = [...document.querySelectorAll(".indice a")];
+  const partes = links.map((a) => document.querySelector(a.getAttribute("href")));
+  function marcar() {
+    const linha = innerHeight * .35;
+    let ativo = -1;
+    partes.forEach((p, i) => { if (p.getBoundingClientRect().top <= linha) ativo = i; });
+    links.forEach((a, i) => {
+      a.classList.toggle("ativo", i === ativo);
+      if (i === ativo) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    // no celular o índice rola de lado: deixa a aba ativa à vista
+    const sel = links[ativo], ul = document.querySelector(".indice ul");
+    if (sel && ul.scrollWidth > ul.clientWidth && ativo !== marcar.ultimo) ul.scrollTo({ left: sel.parentElement.offsetLeft - 16, behavior: "smooth" });
+    marcar.ultimo = ativo;
+  }
+  addEventListener("scroll", marcar, { passive: true });
+  marcar();
+
+  /* ---------- telas aparecem com suavidade ---------- */
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".surge").forEach((el) => obs.observe(el));
+</script>
+</body>
+</html>

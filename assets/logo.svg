@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 589 278" role="img" aria-label="Ctrl Code Estúdio">
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .letras path[pathLength] { animation: escrever .78s ease-out backwards; }
+  .assinatura { animation: aparecer .45s 1.6s backwards; }
+  @keyframes escrever { from { stroke-dasharray:1.01; stroke-dashoffset:1.01; opacity:0; } to { stroke-dasharray:1.01; stroke-dashoffset:0; opacity:1; } }
+  @keyframes aparecer { from {opacity:0} to {opacity:1} }
+}
+</style>
+<g transform="translate(61 35) skewX(-14) scale(.74 .92)">
+<g class="letras" fill="none" stroke-width="20" stroke-linejoin="round" stroke="#edf4ef">
+  <path d="M67 0H15L0 15V57L15 72H67" pathLength="1"/>
+  <path d="M82 0H157M119 0V82" pathLength="1" style="animation-delay:.11s"/>
+  <path d="M181 82V0H234L248 14V26L235 39H199L248 78" pathLength="1" style="animation-delay:.22s"/>
+  <path d="M274 -10V72H337" pathLength="1" style="animation-delay:.33s"/>
+  <g transform="translate(2 5)" stroke="#60ed9d">
+    <defs><clipPath id="cc-cut"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath></defs>
+    <path clip-path="url(#cc-cut)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z" pathLength="1" style="animation-delay:.44s;animation-duration:1s"/>
+    <path d="M181 104H224L248 128V152L224 176H181Z" pathLength="1" style="animation-delay:.66s"/>
+    <path d="M268 104H338M268 140H323M268 176H338" pathLength="1" style="animation-delay:.77s"/>
+  </g>
+</g>
+</g>
+<g transform="translate(329 22) scale(1.5218)">
+  <rect x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="3"/>
+  <path d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/>
+</g>
+<g class="assinatura" transform="translate(86 233) skewX(-10)" fill="none" stroke="#c6dbd0" stroke-width="2.5" stroke-linejoin="round">
+  <path d="M12 0H0V12H12M0 6H10 M36 0H26Q23 0 23 3T26 6H33Q36 6 36 9T33 12H23 M46 0H60M53 0V13.25 M70 -1.25V8Q70 12 74 12H79Q83 12 83 8V-1.25 M95 0H103L108 4V8L104 12H95Z M120 -1.25V13.25 M136 0H142Q146 0 146 4V8Q146 12 142 12 H136Q132 12 132 8V4Q132 0 136 0Z"/>
+  <path d="M74 -3L77 -6H81L77 -3Z" fill="#c6dbd0" stroke="none"/>
+</g>
+<rect class="assinatura" x="137" y="259.2" width="44" height="4" rx="2" fill="#60ed9d"/>
+</svg>
