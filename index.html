@@ -336,15 +336,26 @@
 
   /* celular: igual ao computador (aquisição | tecla | gestão), só que tudo menor */
   @media (max-width: 900px) {
-    .fluxo { grid-template-columns: 1fr clamp(60px, 17vw, 140px) 1fr; column-gap: clamp(10px, 3vw, 28px); }
-    .ponta { gap: 8px; }
-    .ponta-cab { width: 100%; margin-bottom: 6px; }
+    .fluxo { grid-template-columns: minmax(0, 1fr) clamp(50px, 16vw, 130px) minmax(0, 1fr); column-gap: clamp(18px, 5vw, 40px); align-items: stretch; }
+    .ponta { gap: 10px; justify-content: flex-end; }
+    .nucleo { align-self: start; }
+    .nucleo .tecla { width: 86%; }
+    .nucleo .aneis { display: none; }
+    @media (max-width: 400px) {
+      .fluxo { column-gap: 14px; }
+      .no { gap: 6px; padding: 8px 8px 8px 6px; font-size: 12px; }
+      .ponta.esq .no { padding: 8px 6px 8px 8px; }
+      .no svg { width: 24px; height: 24px; padding: 5px; }
+    }
+    .fios .porta { fill: var(--fundo); stroke: rgba(95,224,143,.7); stroke-width: 1.5; opacity: 0; transition: opacity .6s 1.2s; }
+    .fluxo.vivo .fios .porta { opacity: 1; }
+    .ponta-cab { width: 100%; margin-bottom: auto; padding-bottom: 6px; }
     .ponta.esq .ponta-cab { text-align: right; }
     .ponta.dir .ponta-cab { text-align: left; }
     .ponta-cab .rotulo { white-space: normal; font-size: 10px; margin-bottom: 6px; }
     .ponta-cab h3 { font-size: clamp(18px, 5.4vw, 30px); }
     .ponta-cab p { contain: none; margin-top: 6px; font-size: 12.5px; line-height: 1.4; }
-    .no { width: 100%; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 11px; font-size: 12.5px; line-height: 1.25; }
+    .no { width: 100%; min-height: 66px; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 11px; font-size: 12.5px; line-height: 1.25; }
     .ponta.esq .no { padding: 8px 8px 8px 10px; }
     .no svg { width: 28px; height: 28px; padding: 6px; border-radius: 8px; }
     .nucleo { width: 100%; }
@@ -1168,14 +1179,33 @@
       if (vertical) { const m = (b[1] - a[1]) / 2; return `M${a[0]} ${a[1]}C${a[0]} ${a[1] + m} ${b[0]} ${b[1] - m} ${b[0]} ${b[1]}`; }
       const m = (b[0] - a[0]) / 2; return `M${a[0]} ${a[1]}C${a[0] + m} ${a[1]} ${b[0] - m} ${b[1]} ${b[0]} ${b[1]}`;
     };
+    // celular: fio em ângulo reto com cantos arredondados, passando por um trilho (x = trilho)
+    const reto = (x1, y1, trilho, y2, x2) => {
+      const dy = y2 - y1, s = Math.sign(dy), k = Math.min(7, Math.abs(dy) / 2, Math.abs(trilho - x1), Math.abs(x2 - trilho)), a = Math.sign(trilho - x1), b = Math.sign(x2 - trilho);
+      if (Math.abs(dy) < 1) return `M${x1} ${y1}H${x2}`;
+      return `M${x1} ${y1}H${trilho - a * k}Q${trilho} ${y1} ${trilho} ${y1 + s * k}V${y2 - s * k}Q${trilho} ${y2} ${trilho + b * k} ${y2}H${x2}`;
+    };
+    const celular = matchMedia("(max-width: 900px)");
     function desenhar() {
+      nucleo.style.marginTop = "";
       const caixa = fluxo.getBoundingClientRect();
       // posição pela diagramação (offset), que ignora as animações de entrada em andamento
       const r = el => { let x = 0, y = 0, e = el; while (e && e !== fluxo) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } const w = el.offsetWidth, h = el.offsetHeight; return { l: x, t: y, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2 }; };
-      const tecla = r(nucleo.querySelector(".tecla"));
       const linhas = []; // [caminho, nó ligado]
-      nosA.forEach(n => { const q = r(n); linhas.push([curva([q.r, q.cy], [tecla.l, tecla.cy]), n]); });
-      nosB.forEach(n => { const q = r(n); linhas.push([curva([tecla.r, tecla.cy], [q.l, q.cy]), n]); });
+      const portas = [];
+      if (celular.matches) {
+        // a tecla fica na altura do meio das caixas
+        const todos = [...nosA, ...nosB].map(r), meio = (todos[0].t + todos[todos.length - 1].b) / 2;
+        nucleo.style.marginTop = Math.max(0, meio - nucleo.offsetHeight / 2) + "px";
+        const tecla = r(nucleo.querySelector(".tecla"));
+        nosA.forEach(n => { const q = r(n), x = (q.r + tecla.l) / 2; linhas.push([reto(q.r, q.cy, x, tecla.cy, tecla.l), n]); portas.push([q.r, q.cy]); });
+        nosB.forEach(n => { const q = r(n), x = (tecla.r + q.l) / 2; linhas.push([reto(tecla.r, tecla.cy, x, q.cy, q.l), n]); portas.push([q.l, q.cy]); });
+        portas.push([tecla.l, tecla.cy], [tecla.r, tecla.cy]);
+      } else {
+        const tecla = r(nucleo.querySelector(".tecla"));
+        nosA.forEach(n => { const q = r(n); linhas.push([curva([q.r, q.cy], [tecla.l, tecla.cy]), n]); });
+        nosB.forEach(n => { const q = r(n); linhas.push([curva([tecla.r, tecla.cy], [q.l, q.cy]), n]); });
+      }
       fios.setAttribute("viewBox", `0 0 ${caixa.width} ${caixa.height}`);
       fios.innerHTML = "";
       linhas.forEach(([d, n], i) => {
@@ -1196,6 +1226,8 @@
           p.appendChild(anda); fios.appendChild(p);
         }
       });
+      // bolinha em cada ponto de ligação (só no celular)
+      portas.forEach(([x, y]) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", "3"); c.setAttribute("class", "porta"); fios.appendChild(c); });
     }
     let medido = false;
     const medir = () => { desenhar(); medido = true; };
