@@ -733,6 +733,8 @@
   @keyframes piscaBreve { 50% { opacity: .2; } }
   @media (max-width: 520px) { .aviso-breve { font-size: 12px; white-space: normal; width: calc(100vw - 32px); } }
 </style>
+<!-- contador de visitas e cliques (Umami); só conta no site publicado -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3fb6fd2e-bee8-4779-bcf9-78fb8294c922" data-domains="controlcodestudio.com.br"></script>
 </head>
 <body class="intro-on">
 <div class="grade" aria-hidden="true"></div>
@@ -764,7 +766,7 @@
   <ul>
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#projetos">Projetos</a></li>
-    <li><a href="#contato" class="zap">Contato</a></li>
+    <li><a data-umami-event="Contato (topo)" href="#contato" class="zap">Contato</a></li>
   </ul>
 </nav>
 
@@ -828,8 +830,8 @@
       </h1>
       <p class="hero-frase" id="heroFrase">Sites que atraem <em>clientes</em> e sistemas para organizar a <em>gestão.</em></p>
       <div class="hero-acoes">
-        <a class="acao cheia" href="#" data-embreve="O diagnóstico">Fazer o diagnóstico <span aria-hidden="true">→</span></a>
-        <a class="acao" href="#" data-embreve="A página dos planos">Conhecer os planos <span aria-hidden="true">↗</span></a>
+        <a data-umami-event="Diagnóstico" class="acao cheia" href="#" data-embreve="O diagnóstico">Fazer o diagnóstico <span aria-hidden="true">→</span></a>
+        <a data-umami-event="Planos" class="acao" href="#" data-embreve="A página dos planos">Conhecer os planos <span aria-hidden="true">↗</span></a>
       </div>
 
       <aside class="prateleira" aria-label="Como funciona">
@@ -838,7 +840,7 @@
           <li class="pt-item" style="--i:0"><span class="pt-tabua" aria-hidden="true"></span>
             <a class="pt-peca" href="#processo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><strong>01 · Diagnóstico</strong><small>Você responde 5 perguntas</small></a></li>
           <li class="pt-item" style="--i:1"><span class="pt-tabua" aria-hidden="true"></span>
-            <a class="pt-peca" href="#" data-embreve="A página dos planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><strong>02 · Plano</strong><small>Presença, Gestão ou Expansão</small></a></li>
+            <a data-umami-event="Planos" class="pt-peca" href="#" data-embreve="A página dos planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><strong>02 · Plano</strong><small>Presença, Gestão ou Expansão</small></a></li>
           <li class="pt-item" style="--i:2"><span class="pt-tabua" aria-hidden="true"></span>
             <a class="pt-peca" href="#processo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg><strong>03 · Você envia</strong><small>Após contratar: logo e fotos</small></a></li>
           <li class="pt-item" style="--i:3"><span class="pt-tabua" aria-hidden="true"></span>
@@ -975,10 +977,10 @@
       <ol class="passos">
         <li class="passo" data-fx="subir" style="--i:0"><span class="p-no" aria-hidden="true"></span>
           <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 01</b><span>você responde</span></span><h3>Diagnóstico</h3><p>Cinco perguntas rápidas sobre o negócio. <strong>O diagnóstico indica o plano certo.</strong></p></div>
-          <a class="p-acao cheia" href="#" data-embreve="O diagnóstico">Fazer o diagnóstico <span aria-hidden="true">↗</span></a></div></li>
+          <a data-umami-event="Diagnóstico" class="p-acao cheia" href="#" data-embreve="O diagnóstico">Fazer o diagnóstico <span aria-hidden="true">↗</span></a></div></li>
         <li class="passo" data-fx="subir" data-fx-atraso="120" style="--i:1"><span class="p-no" aria-hidden="true"></span>
           <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 02</b><span>você escolhe</span></span><h3>Plano</h3><p>Cada plano inclui tudo do anterior. <strong>Com o pagamento confirmado, o projeto começa.</strong></p><div class="p-planos" aria-label="Planos"><span>Presença</span><span>Gestão</span><span>Expansão</span></div></div>
-          <a class="p-acao" href="#" data-embreve="A página dos planos">Ver os planos <span aria-hidden="true">↗</span></a></div></li>
+          <a data-umami-event="Planos" class="p-acao" href="#" data-embreve="A página dos planos">Ver os planos <span aria-hidden="true">↗</span></a></div></li>
         <li class="passo" data-fx="subir" data-fx-atraso="240" style="--i:2"><span class="p-no" aria-hidden="true"></span>
           <div class="p-card"><div class="p-corpo"><span class="rotulo"><b>Passo 03</b><span>você acompanha</span></span><h3>Painel</h3><p>Com o plano contratado, <strong>é você quem envia logo, fotos e horários</strong> pelo painel. Depois testa cada versão e aprova.</p>
             <ul class="p-versoes" aria-label="Exemplo de histórico de versões"><li class="ok"><b>v0.1</b>Estrutura</li><li class="ok"><b>v0.2</b>Identidade visual</li><li class="agora"><b>v0.3</b>Página inicial<em>em teste</em></li></ul></div></div></li>
@@ -1004,7 +1006,7 @@
         <div class="janela j2"><div class="jb"><i></i><i></i><i></i><span>em breve</span></div><div class="jc"><span class="l g"></span><span class="l g2"></span><span class="l p"></span><span class="l p2"></span><span class="jbot"></span><span class="jgrade"><b></b><b></b><b></b></span></div></div>
         <div class="janela j3"><div class="jb"><i></i><i></i><i></i><span>projeto / 01</span></div><div class="jc"><span class="l g"></span><span class="l g2"></span><span class="l p"></span><span class="l p2"></span><span class="jbot"></span><span class="jgrade"><b></b><b></b><b></b></span></div></div>
       </div>
-      <a class="btn-proj" href="projetos/index.html" target="_blank" rel="noopener">
+      <a data-umami-event="Projetos" class="btn-proj" href="projetos/index.html" target="_blank" rel="noopener">
         <span class="anel" aria-hidden="true"></span>
         <span class="btn-proj-txt"><small>abrir a vitrine</small>Ver os projetos</span>
         <span class="seta" aria-hidden="true">↗</span>
@@ -1026,11 +1028,11 @@
       <h2 data-fx="palavras">Pode ser <span class="suave">o seu.</span></h2>
       <p class="fecho-frase" data-fx="surgir">Site, gestão e marketing feitos para o seu negócio. <strong>E você acompanha cada etapa até o site no ar.</strong></p>
       <div class="fecho-acoes" data-fx="subir">
-        <a class="btn-zap" id="btnZap" href="https://wa.me/5517996322007?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Ctrl%20Code%20Est%C3%BAdio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+        <a data-umami-event="WhatsApp" class="btn-zap" id="btnZap" href="https://wa.me/5517996322007?text=Ol%C3%A1!%20Vi%20o%20site%20do%20Ctrl%20Code%20Est%C3%BAdio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
         Chamar no WhatsApp
       </a>
-        <a class="btn-planos" href="#" data-embreve="A página dos planos">Conhecer os planos <span aria-hidden="true">↗</span></a>
+        <a data-umami-event="Planos" class="btn-planos" href="#" data-embreve="A página dos planos">Conhecer os planos <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="garantias rotulo" data-fx="surgir" data-fx-atraso="200">
         <li>Primeira conversa sem compromisso</li>
@@ -1051,7 +1053,7 @@
 <div class="wrap rodape">
   <footer class="rotulo">
     <span>© <span id="ano2"></span> Ctrl Code Estúdio</span>
-    <a href="https://wa.me/5517996322007" target="_blank" rel="noopener">WhatsApp (17) 99632-2007</a>
+    <a data-umami-event="WhatsApp" href="https://wa.me/5517996322007" target="_blank" rel="noopener">WhatsApp (17) 99632-2007</a>
   </footer>
 </div>
 </main>
