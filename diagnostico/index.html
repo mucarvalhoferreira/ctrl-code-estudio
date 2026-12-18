@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Diagnóstico — Ctrl Code Estúdio</title>
+<meta name="description" content="Responda cinco perguntas rápidas e veja qual plano do Ctrl Code Estúdio combina com o seu negócio." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 159 160'%3E%3Crect x='3' y='4' width='153' height='153' rx='43' fill='%23121614' stroke='%2389938d' stroke-width='3'/%3E%3Cpath d='M43 95L80 55 117 95' stroke='%23eaf1ec' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='60' y='117' width='40' height='6' rx='3' fill='%235dea96'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<style>
+  /* DIAGNÓSTICO — cinco perguntas, uma por vez; no fim, o plano indicado e o porquê */
+  @font-face { font-family: "Product Design"; src: url("../assets/fontes/product-design/ProductDesign-ctrlcode.ttf") format("truetype"); font-display: swap; }
+  :root {
+    --fundo: #0b0d0c; --sup: #121614; --sup2: #181d1a;
+    --tinta: #e8ede9; --suave: #8d9891; --linha: rgba(232,237,233,.09); --verde: #5fe08f;
+    --mono: "Share Tech Mono", ui-monospace, monospace;
+    --texto: "IBM Plex Sans", system-ui, sans-serif;
+    --titulo: "Product Design", system-ui, sans-serif;
+    --ease: cubic-bezier(.7,0,.2,1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scrollbar-gutter: stable; }
+  body {
+    min-height: 100vh; background: var(--fundo); color: var(--tinta); font-family: var(--texto); line-height: 1.5; -webkit-font-smoothing: antialiased;
+    background-image: linear-gradient(rgba(232,237,233,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232,237,233,.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  h1, h2 { font-family: var(--titulo); font-synthesis: none; font-weight: 400; }
+  .wrap { width: min(760px, 100% - 48px); margin-inline: auto; }
+  .rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .rotulo b { color: var(--verde); font-weight: 400; }
+
+  .topo { position: sticky; top: 0; z-index: 5; background: rgba(11,13,12,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+  .topo .wrap { width: min(1200px, 100% - 48px); display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-family: var(--titulo); font-size: 15px; letter-spacing: .03em; }
+  .marca, .voltar { white-space: nowrap; }
+  .voltar { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); transition: color .3s; }
+  .voltar:hover { color: var(--verde); }
+  @media (max-width: 520px) { .marca { font-size: 13px; } .voltar { font-size: 12px; letter-spacing: .04em; } }
+
+  .cab { padding: clamp(56px, 9vh, 96px) 0 clamp(28px, 4vh, 40px); text-align: center; }
+  .cab .rotulo { display: block; margin-bottom: 18px; }
+  .cab h1 { font-size: clamp(36px, 5.5vw, 72px); line-height: 1; letter-spacing: -.01em; }
+  .cab h1 span { color: var(--suave); }
+  .cab p { margin: 18px auto 0; max-width: 40ch; font-size: clamp(16px, 1.4vw, 19px); color: var(--suave); }
+  .cab p strong { color: var(--tinta); font-weight: 500; }
+
+  .caixa { border: 1px solid var(--linha); border-radius: 20px; background: var(--sup); overflow: hidden; margin-bottom: 80px; }
+  .barra { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--linha); }
+  .progresso { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .progresso i { height: 6px; border-radius: 3px; background: rgba(232,237,233,.1); transition: background .4s; }
+  .progresso i.on { background: var(--verde); }
+  .conta { font-family: var(--mono); font-size: 12px; color: var(--suave); white-space: nowrap; }
+
+  .pergunta { padding: clamp(24px, 4vw, 40px); }
+  .pergunta h2 { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; margin: 10px 0 24px; }
+  .opcoes { display: grid; gap: 10px; }
+  .opcao { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); font-size: 16.5px; transition: border-color .3s, background .3s, transform .3s var(--ease); }
+  .opcao::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(232,237,233,.3); transition: border-color .3s, box-shadow .3s; }
+  .opcao:hover { border-color: rgba(95,224,143,.45); transform: translateX(4px); }
+  .opcao.on { border-color: var(--verde); background: var(--sup2); }
+  .opcao.on::before { border-color: var(--verde); box-shadow: inset 0 0 0 4px var(--fundo), inset 0 0 0 9px var(--verde); }
+  .opcao:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+  .nav button { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); padding: 8px 0; transition: color .3s; }
+  .nav button:hover { color: var(--verde); }
+  .nav button[hidden] { display: inline-block; visibility: hidden; }
+
+  .resultado { padding: clamp(24px, 4vw, 44px); }
+  .resultado h2 { font-size: clamp(40px, 6vw, 72px); line-height: 1; margin: 12px 0 14px; color: var(--verde); }
+  .resultado .frase { font-size: clamp(17px, 1.5vw, 20px); color: var(--suave); max-width: 44ch; }
+  .porque { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--linha); }
+  .porque ul { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
+  .porque li { display: grid; grid-template-columns: 22px 1fr; align-items: baseline; font-size: 16px; }
+  .porque li::before { content: ">"; font-family: var(--mono); color: var(--verde); }
+  .inclui { margin-top: 18px; font-size: 15px; color: var(--suave); }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 99px; border: 1px solid rgba(232,237,233,.2); font-family: var(--titulo); font-size: 15px; letter-spacing: .03em; transition: border-color .3s, color .3s, background .3s; }
+  .btn:hover { border-color: var(--verde); color: var(--verde); }
+  .btn.cheio { background: var(--verde); border-color: var(--verde); color: var(--fundo); }
+  .btn.cheio:hover { background: transparent; color: var(--verde); }
+  .refazer { margin-top: 22px; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .refazer:hover { color: var(--verde); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .entra { animation: entra .5s var(--ease); }
+    @keyframes entra { from { opacity: 0; transform: translateY(14px); } }
+  }
+
+  /* logo compacta do topo: CTRL e o ∞DE da logo em uma linha, e a tecla com a seta subindo devagar */
+  .mini { display: inline-flex; align-items: center; gap: 12px; }
+  .mini svg { display: block; overflow: visible; }
+  .mini-nome { height: 26px; width: auto; }
+  .mini-tecla { height: 30px; width: auto; }
+  .mini-tecla .seta { transform-box: fill-box; animation: miniSobe 2.4s ease-in-out infinite; }
+  .mini-tecla .traco { animation: miniPisca 2.4s ease-in-out infinite; }
+  @keyframes miniSobe { 50% { transform: translateY(-6px); } }
+  @keyframes miniPisca { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .mini-tecla .seta, .mini-tecla .traco { animation: none; } }
+  @media (max-width: 520px) { .mini-nome { height: 22px; } .mini-tecla { height: 26px; } }
+</style>
+<!-- contador de visitas e cliques (Umami); só conta no site publicado -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="3fb6fd2e-bee8-4779-bcf9-78fb8294c922" data-domains="controlcodestudio.com.br"></script>
+</head>
+<body>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../index.html" aria-label="Ctrl Code Estúdio — voltar ao site"><span class="mini"><svg class="mini-nome" viewBox="-20 -24 610 120" aria-hidden="true"><defs><clipPath id="mini-corte"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath></defs><g transform="skewX(-14) scale(.8 .92)" fill="none" stroke-width="20" stroke-linejoin="round"><g stroke="#edf4ef"><path d="M67 0H15L0 15V57L15 72H67"/><path d="M82 0H157M119 0V82"/><path d="M181 82V0H234L248 14V26L235 39H199L248 78"/><path d="M274 -10V72H337"/></g><g transform="translate(372 -99)" stroke="#60ed9d"><path clip-path="url(#mini-corte)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z"/><path d="M181 104H224L248 128V152L224 176H181Z"/><path d="M268 104H338M268 140H323M268 176H338"/></g></g></svg><svg class="mini-tecla" viewBox="0 0 159 160" aria-hidden="true"><rect x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="6"/><path class="seta" d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/></svg></span></a>
+    <a class="voltar" href="../index.html#processo">← Voltar ao site</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="cab">
+    <span class="rotulo"><b>Passo 01</b> // diagnóstico gratuito</span>
+    <h1>Qual plano <span>é o seu?</span></h1>
+    <p>Cinco perguntas rápidas sobre o negócio. <strong>No fim, o plano indicado e o porquê.</strong></p>
+  </section>
+  <section class="caixa" aria-live="polite">
+    <div class="barra"><span class="progresso" id="progresso" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="conta" id="conta">1/5</span></div>
+    <div id="tela"></div>
+  </section>
+</main>
+<script>
+  const ZAP = "https://wa.me/5517996322007?text=";
+  // cada resposta soma pontos para Gestão (g) e Expansão (e) e guarda o motivo que aparece no resultado
+  const PERGUNTAS = [
+    { t: "O negócio já tem site?", rot: "presença digital", o: [
+      { r: "Ainda não tem", g: 0, e: 0, m: "O negócio ainda não tem site: o primeiro passo é ser encontrado." },
+      { r: "Tem, mas está desatualizado", g: 0, e: 0, m: "O site atual precisa de um novo, feito do zero e pensado para o celular." },
+      { r: "Tem e funciona bem", g: 0, e: 1, m: "O site já existe: dá para ir além dele." } ] },
+    { t: "Como os clientes marcam horário hoje?", rot: "agendamento", o: [
+      { r: "Não trabalho com horário marcado", g: 0, e: 0, m: null },
+      { r: "Pelo WhatsApp ou telefone", g: 2, e: 0, m: "Os horários são marcados à mão: a agenda online resolve isso." },
+      { r: "Já tenho agenda online", g: 1, e: 0, m: "A agenda pode ficar junto do resto da gestão, num lugar só." } ] },
+    { t: "Como você controla receitas e despesas?", rot: "despesas", o: [
+      { r: "Caderno ou planilha solta", g: 2, e: 0, m: "As contas estão espalhadas: o painel financeiro junta tudo." },
+      { r: "Não controlo", g: 2, e: 0, m: "Sem controle das contas: receitas, despesas e relatórios ajudam a enxergar o mês." },
+      { r: "Já tenho um sistema que funciona", g: 0, e: 0, m: null } ] },
+    { t: "Como chegam os clientes novos?", rot: "aquisição de clientes", o: [
+      { r: "Quase sempre por indicação", g: 0, e: 1, m: "Os clientes vêm por indicação: anúncios abrem outro caminho." },
+      { r: "Pelas redes sociais, sem anúncio", g: 0, e: 1, m: "As redes já trazem gente: com anúncios, trazem mais." },
+      { r: "Já faço anúncios", g: 0, e: 2, m: "Os anúncios já existem: planejamento e relatórios dizem o que funciona." } ] },
+    { t: "Qual é o objetivo principal agora?", rot: "objetivo", o: [
+      { r: "Ser encontrado na internet", g: 0, e: 0, m: "O foco agora é aparecer na internet." },
+      { r: "Organizar o negócio por dentro", g: 2, e: 0, m: "O foco agora é organizar o negócio por dentro." },
+      { r: "Atrair mais clientes", g: 0, e: 3, m: "O foco agora é atrair mais clientes." } ] }
+  ];
+  const PLANOS = {
+    "Presença": { frase: "O site do negócio, para ser encontrado e chamado.", inclui: "Site sob medida, adaptado ao celular, com WhatsApp, redes sociais, mapa e configuração para buscas." },
+    "Gestão": { frase: "Para quem administra: o negócio inteiro em uma tela só.", inclui: "Tudo do Presença, mais painel administrativo, receitas e despesas, relatórios, cadastro de clientes e funcionários e agenda online." },
+    "Expansão": { frase: "Foco em marketing: mais gente encontrando o negócio.", inclui: "Tudo do Gestão, mais planejamento de marketing, Google Ads, anúncios no Instagram e Facebook e relatórios de resultados." }
+  };
+  // os planos são cumulativos: Expansão quando o foco é atrair clientes; Gestão quando a rotina pede organização; senão Presença
+  function recomendar(escolhas) {
+    let g = 0, e = 0;
+    escolhas.forEach((k, i) => { g += PERGUNTAS[i].o[k].g; e += PERGUNTAS[i].o[k].e; });
+    return e >= 3 ? "Expansão" : g >= 2 ? "Gestão" : "Presença";
+  }
+
+  const tela = document.getElementById("tela"), barras = [...document.querySelectorAll("#progresso i")], conta = document.getElementById("conta");
+  let atual = 0, escolhas = [];
+
+  function mostraPergunta() {
+    const p = PERGUNTAS[atual];
+    barras.forEach((b, i) => b.classList.toggle("on", i <= atual));
+    conta.textContent = `${atual + 1}/5`;
+    tela.innerHTML = `<div class="pergunta entra"><span class="rotulo"><b>${String(atual + 1).padStart(2, "0")}</b> // ${p.rot}</span><h2>${p.t}</h2>
+      <div class="opcoes" role="radiogroup">${p.o.map((o, k) => `<button class="opcao${escolhas[atual] === k ? " on" : ""}" role="radio" aria-checked="${escolhas[atual] === k}" data-k="${k}" type="button">${o.r}</button>`).join("")}</div>
+      <div class="nav"><button type="button" id="voltarP" ${atual ? "" : "hidden"}>← Voltar</button><span></span></div></div>`;
+    tela.querySelectorAll(".opcao").forEach(b => b.addEventListener("click", () => {
+      escolhas[atual] = +b.dataset.k;
+      tela.querySelectorAll(".opcao").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-checked", x === b); });
+      setTimeout(() => { atual++; atual < PERGUNTAS.length ? mostraPergunta() : mostraResultado(); }, 280);
+    }));
+    document.getElementById("voltarP").addEventListener("click", () => { atual--; mostraPergunta(); });
+  }
+
+  function mostraResultado() {
+    const plano = recomendar(escolhas), info = PLANOS[plano];
+    // só os motivos que apontam para o plano indicado (os planos são cumulativos)
+    const combina = o => plano === "Expansão" || (o.e === 0 && (plano === "Gestão" || o.g === 0));
+    const motivos = escolhas.map((k, i) => PERGUNTAS[i].o[k]).filter(o => o.m && combina(o)).map(o => o.m);
+    barras.forEach(b => b.classList.add("on")); conta.textContent = "pronto";
+    if (window.umami) umami.track("Diagnóstico concluído", { plano });
+    const texto = encodeURIComponent(`Olá! Fiz o diagnóstico no site do Ctrl Code e o plano indicado foi o ${plano}. Quero conversar sobre ele.`);
+    tela.innerHTML = `<div class="resultado entra"><span class="rotulo"><b>Resultado</b> // plano indicado</span><h2>${plano}</h2><p class="frase">${info.frase}</p>
+      <div class="porque"><span class="rotulo">por que este plano</span><ul>${motivos.map(m => `<li>${m}</li>`).join("")}</ul><p class="inclui">${info.inclui}</p></div>
+      <div class="acoes"><a class="btn cheio" data-umami-event="Diagnóstico: quero o plano" data-umami-event-plano="${plano}" href="${ZAP}${texto}" target="_blank" rel="noopener">Quero este plano →</a></div>
+      <button class="refazer" type="button" id="refazer">↺ Refazer o diagnóstico</button></div>`;
+    document.getElementById("refazer").addEventListener("click", () => { atual = 0; escolhas = []; mostraPergunta(); });
+  }
+
+  mostraPergunta();
+</script>
+</body>
+</html>
