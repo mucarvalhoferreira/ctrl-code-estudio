@@ -334,15 +334,20 @@
   }
   @media (prefers-reduced-motion: reduce) { .fios .fio { stroke-dashoffset: 0; } .fios .pulso { display: none; } .nucleo .aneis .gira { animation: none; } }
 
+  /* celular: igual ao computador (aquisição | tecla | gestão), só que tudo menor */
   @media (max-width: 900px) {
-    .fluxo { grid-template-columns: 1fr; row-gap: 56px; }
-    .ponta.esq, .ponta.dir { align-items: stretch; text-align: left; }
-    .ponta.esq .no { flex-direction: row; padding: 12px 18px 12px 12px; }
-    .no { width: 100%; }
-    .ponta-cab { width: auto; text-align: left; }
-    .ponta-cab p { contain: none; }
-    .nucleo { width: min(240px, 70%); justify-self: center; }
-    .fluxo:not(.vivo) .ponta.esq .no, .fluxo:not(.vivo) .ponta.esq .ponta-cab, .fluxo:not(.vivo) .ponta.dir .no, .fluxo:not(.vivo) .ponta.dir .ponta-cab { transform: translateY(18px); }
+    .fluxo { grid-template-columns: 1fr clamp(60px, 17vw, 140px) 1fr; column-gap: clamp(10px, 3vw, 28px); }
+    .ponta { gap: 8px; }
+    .ponta-cab { width: 100%; margin-bottom: 6px; }
+    .ponta.esq .ponta-cab { text-align: right; }
+    .ponta.dir .ponta-cab { text-align: left; }
+    .ponta-cab .rotulo { white-space: normal; font-size: 10px; margin-bottom: 6px; }
+    .ponta-cab h3 { font-size: clamp(18px, 5.4vw, 30px); }
+    .ponta-cab p { contain: none; margin-top: 6px; font-size: 12.5px; line-height: 1.4; }
+    .no { width: 100%; gap: 8px; padding: 8px 10px 8px 8px; border-radius: 11px; font-size: 12.5px; line-height: 1.25; }
+    .ponta.esq .no { padding: 8px 8px 8px 10px; }
+    .no svg { width: 28px; height: 28px; padding: 6px; border-radius: 8px; }
+    .nucleo { width: 100%; }
   }
 
   /* =========================================================
@@ -461,15 +466,26 @@
     .sala-palco { padding: 88px 0 72px; }
     .sala-cab { flex-direction: column; align-items: flex-start; }
     .contador-box { justify-items: start; }
-    .console { grid-template-columns: 1fr; }
-    .chaves { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
-    .chave { grid-template-columns: 1fr; align-content: start; gap: 10px; padding: 12px; }
+    /* celular: as chaves à esquerda e a tela à direita, lado a lado, como no computador */
+    .console { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 10px; }
+    .chaves { gap: 8px; }
+    .chave { grid-template-columns: 1fr; align-content: center; gap: 8px; padding: 12px; }
     .chave:hover { transform: none; }
-    .chave .txt span { display: none; }
-    .chave .txt b { font-size: 16px; }
-    .grade-sala { grid-template-columns: 1fr; grid-template-rows: none; gap: 8px; padding: 8px; }
-    .modulo { min-height: 0; padding: 14px; }
-    .t-graf svg { height: 110px; }
+    .chave .txt small { font-size: 10px; }
+    .chave .txt b { font-size: 15px; }
+    .chave .txt span { font-size: 12px; line-height: 1.35; }
+    .alavanca { width: 40px; height: 22px; }
+    .alavanca i { width: 14px; height: 14px; }
+    .chave.on .alavanca i { transform: translateX(18px); }
+    .tela-barra { padding: 10px 12px; }
+    .grade-sala { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); gap: 8px; padding: 8px; }
+    .modulo { min-height: 0; padding: 10px; }
+    .mod-cab { gap: 6px; margin-bottom: 8px; font-size: 10px; }
+    .t-graf svg { height: 64px; }
+    .t-site .botao { padding: 5px 9px; font-size: 11px; white-space: nowrap; }
+    .t-equipe .p { grid-template-columns: 20px 1fr auto; gap: 6px; padding: 6px; }
+    .t-equipe .av { width: 20px; height: 20px; }
+    .t-equipe .st { padding: 2px 6px; font-size: 10.5px; }
     .tela-barra span:not(.status) { display: none; }
   }
 
@@ -1155,17 +1171,9 @@
       // posição pela diagramação (offset), que ignora as animações de entrada em andamento
       const r = el => { let x = 0, y = 0, e = el; while (e && e !== fluxo) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } const w = el.offsetWidth, h = el.offsetHeight; return { l: x, t: y, r: x + w, b: y + h, cx: x + w / 2, cy: y + h / 2 }; };
       const tecla = r(nucleo.querySelector(".tecla"));
-      const celular = matchMedia("(max-width: 900px)").matches;
-      const linhas = []; // [caminho, nó ligado, sentido]
-      if (celular) {
-        const ultA = r(nosA[nosA.length - 1]);
-        linhas.push([curva([ultA.cx, ultA.b], [tecla.cx, tecla.t], true), null]);
-        const nuc = r(nucleo), cabB = r(fluxo.querySelector('[data-lado="b"] .ponta-cab'));
-        linhas.push([curva([nuc.cx, nuc.b + 14], [nuc.cx, cabB.t - 14], true), null]);
-      } else {
-        nosA.forEach(n => { const q = r(n); linhas.push([curva([q.r, q.cy], [tecla.l, tecla.cy]), n]); });
-        nosB.forEach(n => { const q = r(n); linhas.push([curva([tecla.r, tecla.cy], [q.l, q.cy]), n]); });
-      }
+      const linhas = []; // [caminho, nó ligado]
+      nosA.forEach(n => { const q = r(n); linhas.push([curva([q.r, q.cy], [tecla.l, tecla.cy]), n]); });
+      nosB.forEach(n => { const q = r(n); linhas.push([curva([tecla.r, tecla.cy], [q.l, q.cy]), n]); });
       fios.setAttribute("viewBox", `0 0 ${caixa.width} ${caixa.height}`);
       fios.innerHTML = "";
       linhas.forEach(([d, n], i) => {
@@ -1174,7 +1182,7 @@
         fios.appendChild(fio);
         if (n) { n.onmouseenter = () => fio.classList.add("aceso"); n.onmouseleave = () => fio.classList.remove("aceso"); }
         if (reduce) return;
-        const quantos = celular ? 3 : 1;
+        const quantos = 1;
         for (let k = 0; k < quantos; k++) {
           const p = document.createElementNS(NS, "circle");
           p.setAttribute("r", "3"); p.setAttribute("class", "pulso");
