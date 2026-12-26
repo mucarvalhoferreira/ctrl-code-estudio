@@ -39,6 +39,12 @@
   fieldset:not(:has([value="Sim"]:checked)) .se-sim { display: none; }
   .se-sim p, .se-sim .quem { display: block; color: #fff; font-weight: 600; }
   .se-sim .quem { margin-top: 20px; }
+  [data-q] .nao { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 8px; color: #c5e0e7; font-size: 16px; font-weight: 400; cursor: pointer; }
+  .nao input { flex: none; width: 20px; height: 20px; accent-color: #35ebff; }
+  .nao:hover { color: #fff; }
+  .de-fora { display: none; color: #35ebff; font-size: 16px; }
+  [data-q]:has([data-nao]:checked) .de-fora { display: block; }
+  [data-q]:has([data-nao]:checked) :is(.opcoes, .se-sim, textarea, .arquivos) { display: none; }
   .arquivos { margin-top: 12px; }
   .anexar { position: relative; display: inline-flex !important; align-items: center; min-height: 48px; padding: 8px 18px !important; border: 1px dashed #6ba1ae; border-radius: 12px; cursor: pointer; }
   .anexar::before { content: "+"; margin-right: 10px; color: #35ebff; font-size: 24px; line-height: 1; }
@@ -63,7 +69,7 @@
 <body><main>
 <header><p id="clinica" hidden></p><h1>Conte como a sua clínica funciona</h1>
 <p>Com as suas respostas, a Ctrl Code monta o site e o painel do jeito da clínica. Escreva como você fala: não precisa caprichar no texto.</p>
-<p>Pode deixar em branco o que não souber ou não usar. O que você digita fica guardado neste aparelho, então dá para parar e continuar depois.</p></header>
+<p>Se não quiser dar alguma informação, marque “Não quero responder”: ela não será colocada no seu site nem no seu painel. O que não souber, pode deixar em branco. O que você digita fica guardado neste aparelho, então dá para parar e continuar depois.</p></header>
 <div class="conta"><p id="conta" aria-live="off"></p><i></i></div>
 <form id="form" novalidate></form>
 <noscript><p>Para responder, ative o JavaScript do navegador.</p></noscript>
@@ -79,18 +85,19 @@ const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), for
 const TODAS = PARTES.flatMap(p => p[2]);
 let R = {}; try { R = JSON.parse(localStorage.getItem(GUARDA)) || {}; } catch {}
 const enviados = r => (r.arqs || []).map(x => `<li>✓ ${esc(x)}</li>`).join("");
-const fechada = k => k.startsWith("comissoes.") && k !== "comissoes.paga" && !R["comissoes.paga"]?.ops?.includes("Sim");
+const fechada = k => k.startsWith("comissoes.") && k !== "comissoes.paga" && (R["comissoes.paga"]?.nao || !R["comissoes.paga"]?.ops?.includes("Sim"));
 const pergunta = ([k, texto, dica, ops, ver]) => {
   const d = dica ? `<span class="dica" id="d-${k}">${esc(dica)}</span>` : "", ajuda = dica ? `aria-describedby="d-${k}"` : "", r = R[k] || {};
+  const nao = `<div><label class="nao"><input type="checkbox" data-nao="${k}" aria-label="Não quero responder: ${esc(texto)}" ${r.nao ? "checked" : ""}>Não quero responder</label><p class="de-fora">Tudo bem. Essa informação não será colocada no seu ${k.startsWith("site.") ? "site" : "painel"}.</p></div>`;
   const campo = extra => `<textarea id="${k}" name="${k}" maxlength="3000" rows="2" ${extra}>${esc(r.texto || "")}</textarea>${ARQUIVOS[k] ? `<div class="arquivos"><label class="anexar"><input type="file" multiple accept="${ACEITA}" data-arq="${k}" aria-label="${ARQUIVOS[k]}: ${esc(texto)}">${ARQUIVOS[k]}</label><small>Imagem, PDF, Word ou Excel, até 10 MB cada.</small><ul id="a-${k}">${enviados(r)}</ul><p role="status" id="s-${k}"></p></div>` : ""}`;
-  if (!ops) return `<div class="campo" data-q="${k}"><label for="${k}"><span data-n></span>. ${esc(texto)}</label>${d}${campo(`placeholder="Escreva aqui" ${ajuda}`)}</div>`;
+  if (!ops) return `<div class="campo" data-q="${k}"><label for="${k}"><span data-n></span>. ${esc(texto)}</label>${d}${campo(`placeholder="Escreva aqui" ${ajuda}`)}${nao}</div>`;
   const varias = ops[0][0] === "+";
-  return `<fieldset data-q="${k}" ${ajuda}><legend><span data-n></span>. ${esc(texto)}</legend>${d}<div class="opcoes">${ops.map(o => o.replace(/^\+/, "")).map(o => `<label><input type="${varias ? "checkbox" : "radio"}" name="${k}:op" data-op="${k}" value="${esc(o)}" ${(r.ops || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>${ver ? `<div class="se-sim"><p id="v-${k}">O que essa pessoa pode ver?</p><div class="opcoes" role="group" aria-labelledby="v-${k}">${ver.map(o => `<label><input type="checkbox" data-ver="${k}" value="${esc(o)}" ${(r.ver || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div><label class="quem" for="${k}">Nome, função e e-mail de cada pessoa</label>${campo(`placeholder="Se for mais de uma pessoa, escreva o que cada uma pode ver"`)}</div>` : k === "comissoes.paga" ? "" : campo(`placeholder="Se quiser, explique melhor" aria-label="Explique melhor: ${esc(texto)}"`)}</fieldset>`;
+  return `<fieldset data-q="${k}" ${ajuda}><legend><span data-n></span>. ${esc(texto)}</legend>${d}<div class="opcoes">${ops.map(o => o.replace(/^\+/, "")).map(o => `<label><input type="${varias ? "checkbox" : "radio"}" name="${k}:op" data-op="${k}" value="${esc(o)}" ${(r.ops || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>${ver ? `<div class="se-sim"><p id="v-${k}">O que essa pessoa pode ver?</p><div class="opcoes" role="group" aria-labelledby="v-${k}">${ver.map(o => `<label><input type="checkbox" data-ver="${k}" value="${esc(o)}" ${(r.ver || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div><label class="quem" for="${k}">Nome, função e e-mail de cada pessoa</label>${campo(`placeholder="Se for mais de uma pessoa, escreva o que cada uma pode ver"`)}</div>` : k === "comissoes.paga" ? "" : campo(`placeholder="Se quiser, explique melhor" aria-label="Explique melhor: ${esc(texto)}"`)}${nao}</fieldset>`;
 };
 form.innerHTML = PARTES.map(([t, d, ps]) => `<section><h2>${esc(t)}</h2>${d ? `<p>${esc(d)}</p>` : ""}${ps.map(pergunta).join("")}</section>`).join("")
   + `<section class="fim"><h2>Enviar as respostas</h2><p>Confira se está tudo certo. Você pode enviar mesmo com perguntas em branco.</p><div><button class="enviar">Enviar as respostas</button><button type="button" id="baixar">Baixar uma cópia</button></div><p role="status" id="aviso"></p><button type="button" id="zap" hidden>Enviar pelo WhatsApp</button></section>`;
 
-const respondida = k => !fechada(k) && !!(k === "agenda.acessos" ? R[k]?.ops?.length : R[k]?.texto?.trim() || R[k]?.ops?.length || R[k]?.arqs?.length), aviso = t => { document.getElementById("aviso").textContent = t; };
+const respondida = k => !fechada(k) && !!(R[k]?.nao || (k === "agenda.acessos" ? R[k]?.ops?.length : R[k]?.texto?.trim() || R[k]?.ops?.length || R[k]?.arqs?.length)), aviso = t => { document.getElementById("aviso").textContent = t; };
 function contar() {
   let n = 0;
   form.querySelectorAll("[data-q]").forEach(x => { x.hidden = fechada(x.dataset.q); if (!x.hidden) x.querySelector("[data-n]").textContent = ++n; });
@@ -99,8 +106,8 @@ function contar() {
   document.querySelector(".conta i").style.setProperty("--pct", `${f / n * 100}%`);
 }
 form.addEventListener("input", e => {
-  const k = e.target.dataset.op || e.target.dataset.ver || e.target.name; if (!k) return;
-  R[k] = { ...R[k], texto: document.getElementById(k)?.value || "", ops: [...form.querySelectorAll(`[data-op="${k}"]:checked`)].map(x => x.value), ver: [...form.querySelectorAll(`[data-ver="${k}"]:checked`)].map(x => x.value) };
+  const k = e.target.dataset.op || e.target.dataset.ver || e.target.dataset.nao || e.target.name; if (!k) return;
+  R[k] = { ...R[k], nao: !!form.querySelector(`[data-nao="${k}"]:checked`), texto: document.getElementById(k)?.value || "", ops: [...form.querySelectorAll(`[data-op="${k}"]:checked`)].map(x => x.value), ver: [...form.querySelectorAll(`[data-ver="${k}"]:checked`)].map(x => x.value) };
   guardar();
 });
 function guardar() {
@@ -134,7 +141,7 @@ form.addEventListener("change", async e => {
 form.addEventListener("click", e => { const x = e.target; if (x.type !== "radio") return; if (x.dataset.antes) { x.checked = false; delete x.dataset.antes; x.dispatchEvent(new Event("input", { bubbles: true })); } else { form.querySelectorAll(`[data-op="${x.dataset.op}"]`).forEach(o => delete o.dataset.antes); x.dataset.antes = 1; } });
 form.querySelectorAll("[type=radio]:checked").forEach(x => x.dataset.antes = 1);
 function texto() {
-  return `*Questionário: ${CLINICA || "clínica"}*\n` + PARTES.map(([t, , ps]) => { const l = ps.filter(p => respondida(p[0])); return l.length ? `\n*${t}*\n` + l.map(([k, q, , , ver]) => `\n${q}\n→ ${(ver && !R[k].ops?.includes("Sim") ? R[k].ops || [] : [R[k].ops?.join(", "), R[k].ver?.length && "Pode ver: " + R[k].ver.join("; "), R[k].texto?.trim(), R[k].arqs?.length && "Arquivos enviados: " + R[k].arqs.join(", ")]).filter(Boolean).join(". ")}\n`).join("") : ""; }).join("");
+  return `*Questionário: ${CLINICA || "clínica"}*\n` + PARTES.map(([t, , ps]) => { const l = ps.filter(p => respondida(p[0])); return l.length ? `\n*${t}*\n` + l.map(([k, q, , , ver]) => `\n${q}\n→ ${R[k].nao ? "Não quis responder" : (ver && !R[k].ops?.includes("Sim") ? R[k].ops || [] : [R[k].ops?.join(", "), R[k].ver?.length && "Pode ver: " + R[k].ver.join("; "), R[k].texto?.trim(), R[k].arqs?.length && "Arquivos enviados: " + R[k].arqs.join(", ")]).filter(Boolean).join(". ")}\n`).join("") : ""; }).join("");
 }
 function baixar() {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + texto().replace(/\*/g, "").replace(/\n/g, "\r\n")], { type: "text/plain;charset=utf-8" }));
@@ -148,7 +155,7 @@ form.addEventListener("submit", async e => {
   if (!EMPRESA || !url) return aviso("Esta é a página de conferência. O envio funciona no link feito para cada cliente.");
   botao.disabled = true; aviso("Enviando…");
   try {
-    const r = await fetch(`${url}/rest/v1/rpc/enviar_questionario`, { method: "POST", signal: AbortSignal.timeout(20000), headers: { apikey: chave, "Content-Type": "application/json" }, body: JSON.stringify({ p_empresa: EMPRESA, p_respostas: Object.fromEntries(TODAS.filter(([k]) => R[k]).map(([k]) => [k, R[k]])) }) });
+    const r = await fetch(`${url}/rest/v1/rpc/enviar_questionario`, { method: "POST", signal: AbortSignal.timeout(20000), headers: { apikey: chave, "Content-Type": "application/json" }, body: JSON.stringify({ p_empresa: EMPRESA, p_respostas: Object.fromEntries(TODAS.filter(([k]) => R[k]).map(([k]) => [k, R[k].nao ? { nao: true } : R[k]])) }) });
     if (!r.ok) throw 0;
     zap.hidden = true; aviso("Respostas enviadas! A Ctrl Code já recebeu. Se quiser mudar algo, é só mudar aqui e enviar de novo.");
   } catch { zap.hidden = false; aviso("Não deu para enviar agora. Suas respostas continuam guardadas aqui. Tente de novo ou envie pelo WhatsApp."); }
