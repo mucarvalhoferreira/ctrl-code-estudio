@@ -1,5 +1,5 @@
-/* Gera assets/desenhos/pontos.js: os pontos da nuvem, sorteados dos desenhos do post
-   "Manifesto" do Instagram (recortes nesta pasta, tirados de instagram/post-manifesto).
+/* Gera assets/desenhos/pontos.js: os pontos da nuvem, sorteados dos desenhos desta pasta
+   (feitos pelo desenhar.mjs: dente, agenda, mapa, código com cruz e coração).
 
    Rodar da pasta do site:  node assets/desenhos/fonte/gerar.mjs
    Precisa do ffmpeg no computador (só para abrir os PNG).
@@ -8,8 +8,7 @@
    (contornos), e somem perto das beiradas do recorte. Os pontos saem em ordem
    aleatória: o celular usa só a primeira metade e continua com o desenho inteiro.
    Formato de cada ponto (5 bytes): x e y em 0..65535 (dentro do recorte) + brilho 0..255.
-   A cor sai do brilho por uma tabela ("tons") medida nos próprios desenhos: verde escuro,
-   verde, verde claro e branco, como nos posts.
+   A cor sai do brilho por uma tabela ("tons"): do ciano ao quase branco.
    O arquivo é um .js (e não .bin) para o site funcionar também aberto direto do disco. */
 import fs from "fs";
 import path from "path";
@@ -20,11 +19,11 @@ const aqui = path.dirname(fileURLToPath(import.meta.url));
 const N = 12000;
 // a ordem é a das frases da cena 2
 const DESENHOS = [
-  { nome: "tecla",   arq: "tecla.png" },    // 01 Desenvolvedor de sites   (post 01: a tecla </>)
-  { nome: "camadas", arq: "camadas.png" },  // 02 Criador de sistemas      (post 03: as camadas)
-  { nome: "orbita",  arq: "orbita.png" },   // 03 Estrategista em atrair   (post 02: a órbita)
-  { nome: "terminal", arq: "terminal.png" }, // 04 Tradutor de ideias      (post 05: o terminal >_)
-  { nome: "rede",    arq: "rede.png" },     // 05 Responsável do começo... (post 04: a rede)
+  { nome: "dente",   arq: "dente.png" },    // 01 Desenvolvedor de sites
+  { nome: "agenda",  arq: "agenda.png" },   // 02 Criador de sistemas
+  { nome: "mapa",    arq: "mapa.png" },     // 03 Estrategista em atrair
+  { nome: "codigo",  arq: "codigo.png" },   // 04 Tradutor de ideias (a cruz entre < e >)
+  { nome: "coracao", arq: "coracao.png" },  // 05 Responsável do começo ao fim
 ];
 
 function sorteio(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -64,8 +63,8 @@ const formas = DESENHOS.map((d, k) => {
 });
 
 const saida = path.join(aqui, "..", "pontos.js");
-// faixa sem nenhum ponto herda a vizinha de baixo
-let ultimo = [20, 60, 40];
-const tabela = tons.map(([r, g, b, c]) => (ultimo = c ? [r / c, g / c, b / c].map(Math.round) : ultimo));
+// fundo claro: o ponto mais "brilhante" é o mais escuro na tela (azul-gelo, petróleo, marinho)
+const RAMPA = [[0, [92, 190, 210]], [18, [128, 230, 246]], [31, [234, 251, 255]]];
+const tabela = Array.from({ length: 32 }, (_, i) => { const k = RAMPA.findIndex(r => r[0] >= i), [b, B] = RAMPA[k], [a, A] = RAMPA[Math.max(0, k - 1)], t = b === a ? 0 : (i - a) / (b - a); return A.map((v, j) => Math.round(v + (B[j] - v) * t)); });
 fs.writeFileSync(saida, "/* Gerado por assets/desenhos/fonte/gerar.mjs. Não editar à mão. */\nwindow.CTRL_DESENHOS = " + JSON.stringify({ n: N, tons: tabela, formas }) + ";\n");
 console.log("ok", (fs.statSync(saida).size / 1024).toFixed(0) + " KB");

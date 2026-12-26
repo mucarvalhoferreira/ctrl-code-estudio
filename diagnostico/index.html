@@ -4,17 +4,17 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Diagnóstico — Ctrl Code Estúdio</title>
-<meta name="description" content="Responda cinco perguntas rápidas e veja qual plano do Ctrl Code Estúdio combina com o seu negócio." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 159 160'%3E%3Crect x='3' y='4' width='153' height='153' rx='43' fill='%23121614' stroke='%2389938d' stroke-width='3'/%3E%3Cpath d='M43 95L80 55 117 95' stroke='%23eaf1ec' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='60' y='117' width='40' height='6' rx='3' fill='%235dea96'/%3E%3C/svg%3E" />
+<meta name="description" content="Responda cinco perguntas rápidas e veja o plano da Ctrl Code Estúdio para a sua clínica, com o valor já somado." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 159 160'%3E%3Crect x='3' y='4' width='153' height='153' rx='43' fill='%23003b48' stroke='%23bdd8df' stroke-width='3'/%3E%3Cpath d='M43 95L80 55 117 95' stroke='%23eef9fc' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='60' y='117' width='40' height='6' rx='3' fill='%2370e2f4'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 <style>
-  /* DIAGNÓSTICO — cinco perguntas, uma por vez; no fim, o plano indicado e o porquê */
+  /* DIAGNÓSTICO — cinco perguntas, uma por vez; o resultado aparece aqui mesmo */
   @font-face { font-family: "Product Design"; src: url("../assets/fontes/product-design/ProductDesign-ctrlcode.ttf") format("truetype"); font-display: swap; }
   :root {
-    --fundo: #0b0d0c; --sup: #121614; --sup2: #181d1a;
-    --tinta: #e8ede9; --suave: #8d9891; --linha: rgba(232,237,233,.09); --verde: #5fe08f;
+    --fundo: #005a6e; --sup: #003b48; --sup2: #004552;
+    --tinta: #e0fcff; --suave: #d4faff; --linha: rgba(53,235,255,0.42); --verde: #35ebff;
     --mono: "Share Tech Mono", ui-monospace, monospace;
     --texto: "IBM Plex Sans", system-ui, sans-serif;
     --titulo: "Product Design", system-ui, sans-serif;
@@ -24,35 +24,42 @@
   html { scrollbar-gutter: stable; }
   body {
     min-height: 100vh; background: var(--fundo); color: var(--tinta); font-family: var(--texto); line-height: 1.5; -webkit-font-smoothing: antialiased;
-    background-image: linear-gradient(rgba(232,237,233,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(232,237,233,.03) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(206,242,251,0.042) 1px, transparent 1px), linear-gradient(90deg, rgba(206,242,251,0.042) 1px, transparent 1px);
     background-size: 64px 64px;
   }
   a { color: inherit; text-decoration: none; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   h1, h2 { font-family: var(--titulo); font-synthesis: none; font-weight: 400; }
   .wrap { width: min(760px, 100% - 48px); margin-inline: auto; }
-  .rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #7df1ff; }
   .rotulo b { color: var(--verde); font-weight: 400; }
 
-  .topo { position: sticky; top: 0; z-index: 5; background: rgba(11,13,12,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+  .topo { position: sticky; top: 0; z-index: 5; background: rgba(0,90,110,0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
   .topo .wrap { width: min(1200px, 100% - 48px); display: flex; justify-content: space-between; align-items: center; height: 64px; }
   .marca { display: flex; align-items: center; gap: 10px; font-family: var(--titulo); font-size: 15px; letter-spacing: .03em; }
-  .marca, .voltar { white-space: nowrap; }
-  .voltar { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); transition: color .3s; }
-  .voltar:hover { color: var(--verde); }
-  @media (max-width: 520px) { .marca { font-size: 13px; } .voltar { font-size: 12px; letter-spacing: .04em; } }
+  .marca { white-space: nowrap; }
+  @media (max-width: 520px) { .marca { font-size: 13px; } }
+  /* a mesma setinha de voltar do painel */
+  .voltar { display: flex; align-items: center; gap: 12px; width: fit-content; margin-top: 28px; padding: 6px 20px 6px 6px; border: 1px solid rgba(53,235,255,0.6); border-radius: 999px; background: #003c49; font: 600 15px var(--texto); transition: border-color .2s, background .2s, transform .15s; }
+  .voltar i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--verde); color:#002f3b; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .voltar svg { width: 18px; height: 18px; }
+  .voltar:hover { border-color: var(--verde); background: #074d5a; }
+  .voltar:hover i { transform: translateX(-3px); }
+  .voltar:active { transform: scale(.97); }
+  .voltar:focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+  .linha-volta { width: min(1200px, 100% - 48px); }
 
-  .cab { padding: clamp(56px, 9vh, 96px) 0 clamp(28px, 4vh, 40px); text-align: center; }
+  .cab { padding: clamp(28px, 4vh, 56px) 0 clamp(28px, 4vh, 40px); text-align: center; }
   .cab .rotulo { display: block; margin-bottom: 18px; }
   .cab h1 { font-size: clamp(36px, 5.5vw, 72px); line-height: 1; letter-spacing: -.01em; }
-  .cab h1 span { color: var(--suave); }
+  .cab h1 span { color: var(--verde); }
   .cab p { margin: 18px auto 0; max-width: 40ch; font-size: clamp(16px, 1.4vw, 19px); color: var(--suave); }
   .cab p strong { color: var(--tinta); font-weight: 500; }
 
   .caixa { border: 1px solid var(--linha); border-radius: 20px; background: var(--sup); overflow: hidden; margin-bottom: 80px; }
   .barra { display: flex; align-items: center; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--linha); }
   .progresso { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .progresso i { height: 6px; border-radius: 3px; background: rgba(232,237,233,.1); transition: background .4s; }
+  .progresso i { height: 6px; border-radius: 3px; background: rgba(206,242,251,0.24); transition: background .4s; }
   .progresso i.on { background: var(--verde); }
   .conta { font-family: var(--mono); font-size: 12px; color: var(--suave); white-space: nowrap; }
 
@@ -60,8 +67,8 @@
   .pergunta h2 { font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; margin: 10px 0 24px; }
   .opcoes { display: grid; gap: 10px; }
   .opcao { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; border: 1px solid var(--linha); border-radius: 14px; background: var(--fundo); font-size: 16.5px; transition: border-color .3s, background .3s, transform .3s var(--ease); }
-  .opcao::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(232,237,233,.3); transition: border-color .3s, box-shadow .3s; }
-  .opcao:hover { border-color: rgba(95,224,143,.45); transform: translateX(4px); }
+  .opcao::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(53,235,255,0.6); transition: border-color .3s, box-shadow .3s; }
+  .opcao:hover { border-color: rgba(53,235,255,0.6); transform: translateX(4px); }
   .opcao.on { border-color: var(--verde); background: var(--sup2); }
   .opcao.on::before { border-color: var(--verde); box-shadow: inset 0 0 0 4px var(--fundo), inset 0 0 0 9px var(--verde); }
   .opcao:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
@@ -70,21 +77,6 @@
   .nav button:hover { color: var(--verde); }
   .nav button[hidden] { display: inline-block; visibility: hidden; }
 
-  .resultado { padding: clamp(24px, 4vw, 44px); }
-  .resultado h2 { font-size: clamp(40px, 6vw, 72px); line-height: 1; margin: 12px 0 14px; color: var(--verde); }
-  .resultado .frase { font-size: clamp(17px, 1.5vw, 20px); color: var(--suave); max-width: 44ch; }
-  .porque { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--linha); }
-  .porque ul { list-style: none; display: grid; gap: 10px; margin-top: 14px; }
-  .porque li { display: grid; grid-template-columns: 22px 1fr; align-items: baseline; font-size: 16px; }
-  .porque li::before { content: ">"; font-family: var(--mono); color: var(--verde); }
-  .inclui { margin-top: 18px; font-size: 15px; color: var(--suave); }
-  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 99px; border: 1px solid rgba(232,237,233,.2); font-family: var(--titulo); font-size: 15px; letter-spacing: .03em; transition: border-color .3s, color .3s, background .3s; }
-  .btn:hover { border-color: var(--verde); color: var(--verde); }
-  .btn.cheio { background: var(--verde); border-color: var(--verde); color: var(--fundo); }
-  .btn.cheio:hover { background: transparent; color: var(--verde); }
-  .refazer { margin-top: 22px; font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
-  .refazer:hover { color: var(--verde); }
 
   @media (prefers-reduced-motion: no-preference) {
     .entra { animation: entra .5s var(--ease); }
@@ -102,6 +94,23 @@
   @keyframes miniPisca { 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { .mini-tecla .seta, .mini-tecla .traco { animation: none; } }
   @media (max-width: 520px) { .mini-nome { height: 22px; } .mini-tecla { height: 26px; } }
+  /* ---- celular: nada cortado, letra de 12px para cima e toque de 44px (só até 640px) ---- */
+  @media (max-width: 640px) {
+    .marca { min-height: 44px; }
+  }
+  /* ---- fim celular ---- */
+
+  /* resultado, só na versão publicada */
+  .resultado { display: grid; gap: 18px; padding: clamp(24px, 4vw, 40px); }
+  .resultado h2 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; color: var(--verde); outline: none; }
+  .resultado h3 { margin-top: 8px; font: 500 18px/1.3 var(--texto); }
+  .resultado ul { display: grid; gap: 14px; list-style: none; }
+  .resultado li { padding-left: 18px; border-left: 2px solid var(--linha); color: var(--suave); }
+  .resultado .mais li { border-color: var(--verde); }
+  .resultado b { display: block; font-weight: 500; font-size: 17px; color: var(--tinta); }
+  .quero { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; margin-top: 10px; padding: 12px 26px; border-radius: 99px; background: var(--verde); color: #002f3b; font-weight: 500; font-size: 17px; }
+  .refazer { justify-self: start; min-height: 44px; color: var(--verde); text-decoration: underline; text-underline-offset: 4px; }
+  :is(.quero, .refazer):focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
 </style>
 <!-- contador de visitas e cliques (Umami); só conta no site publicado -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="3fb6fd2e-bee8-4779-bcf9-78fb8294c922" data-domains="controlcodestudio.com.br"></script>
@@ -109,15 +118,17 @@
 <body>
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="../index.html" aria-label="Ctrl Code Estúdio — voltar ao site"><span class="mini"><svg class="mini-nome" viewBox="-20 -24 610 120" aria-hidden="true"><defs><clipPath id="mini-corte"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath></defs><g transform="skewX(-14) scale(.8 .92)" fill="none" stroke-width="20" stroke-linejoin="round"><g stroke="#edf4ef"><path d="M67 0H15L0 15V57L15 72H67"/><path d="M82 0H157M119 0V82"/><path d="M181 82V0H234L248 14V26L235 39H199L248 78"/><path d="M274 -10V72H337"/></g><g transform="translate(372 -99)" stroke="#60ed9d"><path clip-path="url(#mini-corte)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z"/><path d="M181 104H224L248 128V152L224 176H181Z"/><path d="M268 104H338M268 140H323M268 176H338"/></g></g></svg><svg class="mini-tecla" viewBox="0 0 159 160" aria-hidden="true"><rect x="3" y="4" width="153" height="153" rx="43" fill="#ffffff06" stroke="#89938d" stroke-width="6"/><path class="seta" d="M43 95L80 55 117 95" stroke="#eaf1ec" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#5dea96"/></svg></span></a>
-    <a class="voltar" href="../index.html#processo">← Voltar ao site</a>
+    <a class="marca" href="../index.html#voltar" aria-label="Ctrl Code Estúdio — voltar ao site"><span class="mini"><svg class="mini-nome" viewBox="-20 -24 610 120" aria-hidden="true"><defs><clipPath id="mini-corte"><path clip-rule="evenodd" d="M-20 80H180V200H-20Z M54 140L77 111L81 114L58 143Z"/></clipPath></defs><g transform="skewX(-14) scale(.8 .92)" fill="none" stroke-width="20" stroke-linejoin="round"><g stroke="#effafc"><path d="M67 0H15L0 15V57L15 72H67"/><path d="M82 0H157M119 0V82"/><path d="M181 82V0H234L248 14V26L235 39H199L248 78"/><path d="M274 -10V72H337"/></g><g transform="translate(372 -99)" stroke="#70e2f4"><path clip-path="url(#mini-corte)" d="M77 140 C60 116 51 104 33 104 C-11 104 -11 176 33 176 C51 176 60 164 77 140 C94 116 103 104 121 104 C165 104 165 176 121 176 C103 176 94 164 77 140Z"/><path d="M181 104H224L248 128V152L224 176H181Z"/><path d="M268 104H338M268 140H323M268 176H338"/></g></g></svg><svg class="mini-tecla" viewBox="0 0 159 160" aria-hidden="true"><rect x="3" y="4" width="153" height="153" rx="43" fill="#cef2fb06" stroke="#bdd8df" stroke-width="6"/><path class="seta" d="M43 95L80 55 117 95" stroke="#eef9fc" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect class="traco" x="60" y="117" width="40" height="6" rx="3" fill="#70e2f4"/></svg></span></a>
   </div>
 </header>
+<div class="wrap linha-volta">
+  <a class="voltar" href="../index.html#lugar"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i>Voltar ao site</a>
+</div>
 <main class="wrap">
   <section class="cab">
     <span class="rotulo"><b>Passo 01</b> // diagnóstico gratuito</span>
     <h1>Qual plano <span>é o seu?</span></h1>
-    <p>Cinco perguntas rápidas sobre o negócio. <strong>No fim, o plano indicado e o porquê.</strong></p>
+    <p>Cinco perguntas rápidas sobre a clínica. <strong>No fim, o plano indicado e o porquê.</strong></p>
   </section>
   <section class="caixa" aria-live="polite">
     <div class="barra"><span class="progresso" id="progresso" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="conta" id="conta">1/5</span></div>
@@ -125,41 +136,29 @@
   </section>
 </main>
 <script>
-  const ZAP = "https://wa.me/5517996322007?text=";
-  // cada resposta soma pontos para Gestão (g) e Expansão (e) e guarda o motivo que aparece no resultado
+  // "add" é o adicional que a resposta pede (ids de SERVICOS em cliente/comercial.js).
+  // Nenhum adicional: Plano Gestão, com valor fixo. Um ou mais: Gestão + adicionais.
   const PERGUNTAS = [
-    { t: "O negócio já tem site?", rot: "presença digital", o: [
-      { r: "Ainda não tem", g: 0, e: 0, m: "O negócio ainda não tem site: o primeiro passo é ser encontrado." },
-      { r: "Tem, mas está desatualizado", g: 0, e: 0, m: "O site atual precisa de um novo, feito do zero e pensado para o celular." },
-      { r: "Tem e funciona bem", g: 0, e: 1, m: "O site já existe: dá para ir além dele." } ] },
-    { t: "Como os clientes marcam horário hoje?", rot: "agendamento", o: [
-      { r: "Não trabalho com horário marcado", g: 0, e: 0, m: null },
-      { r: "Pelo WhatsApp ou telefone", g: 2, e: 0, m: "Os horários são marcados à mão: a agenda online resolve isso." },
-      { r: "Já tenho agenda online", g: 1, e: 0, m: "A agenda pode ficar junto do resto da gestão, num lugar só." } ] },
-    { t: "Como você controla receitas e despesas?", rot: "despesas", o: [
-      { r: "Caderno ou planilha solta", g: 2, e: 0, m: "As contas estão espalhadas: o painel financeiro junta tudo." },
-      { r: "Não controlo", g: 2, e: 0, m: "Sem controle das contas: receitas, despesas e relatórios ajudam a enxergar o mês." },
-      { r: "Já tenho um sistema que funciona", g: 0, e: 0, m: null } ] },
-    { t: "Como chegam os clientes novos?", rot: "aquisição de clientes", o: [
-      { r: "Quase sempre por indicação", g: 0, e: 1, m: "Os clientes vêm por indicação: anúncios abrem outro caminho." },
-      { r: "Pelas redes sociais, sem anúncio", g: 0, e: 1, m: "As redes já trazem gente: com anúncios, trazem mais." },
-      { r: "Já faço anúncios", g: 0, e: 2, m: "Os anúncios já existem: planejamento e relatórios dizem o que funciona." } ] },
-    { t: "Qual é o objetivo principal agora?", rot: "objetivo", o: [
-      { r: "Ser encontrado na internet", g: 0, e: 0, m: "O foco agora é aparecer na internet." },
-      { r: "Organizar o negócio por dentro", g: 2, e: 0, m: "O foco agora é organizar o negócio por dentro." },
-      { r: "Atrair mais clientes", g: 0, e: 3, m: "O foco agora é atrair mais clientes." } ] }
+    { t: "Como os pacientes marcam consulta hoje?", rot: "agendamento", o: [
+      { r: "Pelo WhatsApp ou telefone", marca: "whatsapp" },
+      { r: "Já tenho agenda online", marca: "agenda" },
+      { r: "Por ordem de chegada", marca: "chegada" } ] },
+    { t: "Como a clínica faz receitas e atestados hoje?", rot: "documentos", o: [
+      { r: "À mão, um por um", add: "documentos" },
+      { r: "No computador, preenchendo tudo de novo", add: "documentos" },
+      { r: "Quase não usamos ou já temos um sistema" } ] },
+    { t: "Como você controla o dinheiro da clínica?", rot: "financeiro", o: [
+      { r: "No caderno ou em planilha", add: "financas" },
+      { r: "Ainda não controlo direito", add: "financas" },
+      { r: "Já tenho um sistema ou alguém que cuida disso" } ] },
+    { t: "Você quer receber os números do mês prontos?", rot: "relatórios", o: [
+      { r: "Sim, quero ver consultas, faltas e horários vazios", add: "relatorios" },
+      { r: "Não preciso disso agora" } ] },
+    { t: "Você quer ajuda para atrair pacientes novos?", rot: "divulgação", o: [
+      { r: "Sim, no Google e com anúncios", add: "marketing" },
+      { r: "Já tenho quem cuide da divulgação" },
+      { r: "Não, o movimento de hoje é suficiente" } ] }
   ];
-  const PLANOS = {
-    "Presença": { frase: "O site do negócio, para ser encontrado e chamado.", inclui: "Site sob medida, adaptado ao celular, com WhatsApp, redes sociais, mapa e configuração para buscas." },
-    "Gestão": { frase: "Para quem administra: o negócio inteiro em uma tela só.", inclui: "Tudo do Presença, mais painel administrativo, receitas e despesas, relatórios, cadastro de clientes e funcionários e agenda online." },
-    "Expansão": { frase: "Foco em marketing: mais gente encontrando o negócio.", inclui: "Tudo do Gestão, mais planejamento de marketing, Google Ads, anúncios no Instagram e Facebook e relatórios de resultados." }
-  };
-  // os planos são cumulativos: Expansão quando o foco é atrair clientes; Gestão quando a rotina pede organização; senão Presença
-  function recomendar(escolhas) {
-    let g = 0, e = 0;
-    escolhas.forEach((k, i) => { g += PERGUNTAS[i].o[k].g; e += PERGUNTAS[i].o[k].e; });
-    return e >= 3 ? "Expansão" : g >= 2 ? "Gestão" : "Presença";
-  }
 
   const tela = document.getElementById("tela"), barras = [...document.querySelectorAll("#progresso i")], conta = document.getElementById("conta");
   let atual = 0, escolhas = [];
@@ -179,18 +178,20 @@
     document.getElementById("voltarP").addEventListener("click", () => { atual--; mostraPergunta(); });
   }
 
+  const BASE = [["Site exclusivo","A página da clínica, com serviços, localização e WhatsApp. Também criamos o perfil da clínica no Google ou melhoramos o que ela já tem."],["Agenda online","O paciente marca pelo site. A equipe vê em cores quem confirmou, chegou ou faltou, e bloqueia férias, folgas e almoço. Um dia antes, o paciente recebe um lembrete automático no WhatsApp."],["Pacientes","Cadastro, histórico, exames e fotos, com aviso de alergias e remédios contínuos."],["Suporte e manutenção","Chat direto com a Ctrl Code e ajustes depois da entrega."]];
+  const MAIS = {"financas":["Financeiro","Entradas, despesas e faturamento num lugar só, sem planilha solta."],"comissoes":["Comissão dos profissionais","Quanto cada profissional tem para receber, calculado sozinho."],"agendacheia":["Agenda cheia","Menos horários vazios na agenda."],"documentos":["Receitas e atestados","Receitas e atestados prontos, sem escrever tudo de novo."],"marketing":["Google e anúncios","Perfil em dia, postagens e anúncios para trazer pacientes novos."],"estoque":["Estoque","Aviso para comprar o material antes de faltar."],"relatorios":["Relatórios","Mostra as faltas, os horários vazios e o que fazer no mês."],"atendezap":["Atendente no WhatsApp","Um atendente automático conversa com o paciente, marca, remarca e cancela a consulta. São até 1.000 conversas por mês."]};
   function mostraResultado() {
-    const plano = recomendar(escolhas), info = PLANOS[plano];
-    // só os motivos que apontam para o plano indicado (os planos são cumulativos)
-    const combina = o => plano === "Expansão" || (o.e === 0 && (plano === "Gestão" || o.g === 0));
-    const motivos = escolhas.map((k, i) => PERGUNTAS[i].o[k]).filter(o => o.m && combina(o)).map(o => o.m);
+    const extras = [...new Set(escolhas.map((k, i) => PERGUNTAS[i].o[k].add).filter(Boolean))].map(id => MAIS[id]);
+    const plano = extras.length ? "Gestão + adicionais" : "Gestão", li = ([t, x]) => `<li><b>${t}</b>${x}</li>`;
     barras.forEach(b => b.classList.add("on")); conta.textContent = "pronto";
     if (window.umami) umami.track("Diagnóstico concluído", { plano });
-    const texto = encodeURIComponent(`Olá! Fiz o diagnóstico no site do Ctrl Code e o plano indicado foi o ${plano}. Quero conversar sobre ele.`);
-    tela.innerHTML = `<div class="resultado entra"><span class="rotulo"><b>Resultado</b> // plano indicado</span><h2>${plano}</h2><p class="frase">${info.frase}</p>
-      <div class="porque"><span class="rotulo">por que este plano</span><ul>${motivos.map(m => `<li>${m}</li>`).join("")}</ul><p class="inclui">${info.inclui}</p></div>
-      <div class="acoes"><a class="btn cheio" data-umami-event="Diagnóstico: quero o plano" data-umami-event-plano="${plano}" href="${ZAP}${texto}" target="_blank" rel="noopener">Quero este plano →</a></div>
-      <button class="refazer" type="button" id="refazer">↺ Refazer o diagnóstico</button></div>`;
+    const texto = encodeURIComponent(`Olá! Fiz o diagnóstico no site da Ctrl Code e o plano indicado foi o ${plano}${extras.length ? " (" + extras.map(e => e[0]).join(", ") + ")" : ""}. Quero conversar sobre ele.`);
+    tela.innerHTML = `<div class="resultado entra"><span class="rotulo"><b>Resultado</b> // plano indicado</span><h2 tabindex="-1">${plano}</h2>
+      ${extras.length ? `<h3>Pelas suas respostas, vale somar</h3><ul class="mais">${extras.map(li).join("")}</ul>` : ""}
+      <h3>${extras.length ? "Já vem no Plano Gestão" : "O que vem no plano"}</h3><ul>${BASE.map(li).join("")}</ul>
+      <a class="quero" data-umami-event="Diagnóstico: quero o plano" href="https://wa.me/5517996322007?text=${texto}" target="_blank" rel="noopener">Conversar sobre este plano <span aria-hidden="true">↗</span></a>
+      <button class="refazer" type="button" id="refazer">Refazer o diagnóstico</button></div>`;
+    tela.querySelector("h2").focus({ preventScroll: true });
     document.getElementById("refazer").addEventListener("click", () => { atual = 0; escolhas = []; mostraPergunta(); });
   }
 

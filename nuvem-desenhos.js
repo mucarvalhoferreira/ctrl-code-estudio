@@ -1,9 +1,9 @@
 /* =====================================================================
    NUVEM DE PONTOS — cena 2 ("Quem é o Ctrl Code")
 
-   Um único conjunto de pontos monta, um depois do outro, os desenhos do
-   post "Manifesto" do Instagram: a tecla </>, as camadas, a órbita, o
-   terminal e a rede. Cada desenho aparece ao lado da sua frase, em lados alternados
+   Um único conjunto de pontos monta, um depois do outro, cinco desenhos de
+   saúde e tecnologia: dente, agenda, ponto no mapa, código com cruz e
+   coração. Cada desenho aparece ao lado da sua frase, em lados alternados
    (1ª frase: desenho à direita; 2ª: à esquerda; e assim por diante).
 
    A página rola normal (nada fica preso). A rolagem só diz qual desenho
@@ -127,8 +127,8 @@
       float tam = uTam * uPx * uDist / max(zc, 0.05) * pisca;
       gl_PointSize = zc < 0.4 ? 0.0 : min(tam, uTam * uPx * 1.8);
       vCor = mix(aCorA, aCorB, m);
-      if (aRnd.w > 0.84) vCor = mix(vCor, vec3(0.78, 1.0, 0.86), 0.45);   // um ponto em seis acende
-      vCor = mix(vCor * luz, vec3(0.8, 1.0, 0.88), clamp((luz - 1.2) * 0.3, 0.0, 0.55));   // crista da onda clareia
+      if (aRnd.w > 0.84) vCor = mix(vCor, vec3(0.78, 0.97, 1.0), 0.45);   // um ponto em seis acende
+      vCor = mix(vCor, vec3(0.86, 0.98, 1.0), clamp((luz - 1.0) * 0.5, 0.0, 0.7));   // crista da onda ganha cor
       vAlfa = (1.0 - 0.3 * onda) * (1.0 - min(1.0, uSolto * 1.15)) * clamp(0.8 + local.z * 2.0, 0.55, 1.0);
     }`;
   const FS = `
@@ -137,8 +137,7 @@
     void main() {
       float d = length(gl_PointCoord - 0.5);
       float a = smoothstep(0.5, 0.08, d) * vAlfa;
-      vec3 c = vCor * a * 0.95;
-      gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
+      gl_FragColor = vec4(vCor * a, a);
     }`;
 
   function compilar(tipo, fonte) {
@@ -186,7 +185,7 @@
 
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE);                       // aditivo: onde os pontos se juntam, clareia
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);       // os pontos cobrem o fundo, não somam luz
     pronto = true;
     raiz.classList.add("nuvem-ok");
     medir(); filme = alvo(); requestAnimationFrame(quadro);
