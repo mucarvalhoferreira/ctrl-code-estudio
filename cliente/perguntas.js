@@ -68,3 +68,5 @@ const PARTES = [
 return PARTES.map(([t, d, ps]) => [t, d, ps.filter(([k]) => !sabidas.includes(k.split("-")[0]) && (!contratou || contratou.includes(k.split(".")[0])))])
   .filter(p => p[2].some(([k]) => k !== "comissoes.paga")); // se a equipe já sabe tudo de comissão, o Sim ou Não também sai
 };
+window.Perguntas.obrigatorias = ["site.registro", "site.servicos", "site.endereco", "agenda.equipe", "agenda.acessos", "agenda.horarios", "agenda.atendimentos", "agenda.online", "agenda.lembrete", "agenda.numero",
+  "financas.formas", "financas.recibo", "comissoes.paga", "comissoes.regra", "comissoes.quando", "documentos.tipos", "atendezap.numero", "atendezap.precos", "atendezap.recepcao", "marketing.aprova"];

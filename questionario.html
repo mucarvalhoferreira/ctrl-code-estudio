@@ -45,6 +45,9 @@
   .de-fora { display: none; color: #35ebff; font-size: 16px; }
   [data-q]:has([data-nao]:checked) .de-fora { display: block; }
   [data-q]:has([data-nao]:checked) :is(.opcoes, .se-sim, textarea, .arquivos) { display: none; }
+  .obriga { display: block; width: fit-content; margin-bottom: 6px; padding: 2px 10px; border-radius: 6px; background: #35ebff; color: #00303b; font-size: 14px; font-weight: 600; }
+  .faltou { margin-left: -14px; padding-left: 11px !important; border-left: 3px solid #ffc36b !important; }
+  .faltou .obriga { background: #ffc36b; }
   .arquivos { margin-top: 12px; }
   .anexar { position: relative; display: inline-flex !important; align-items: center; min-height: 48px; padding: 8px 18px !important; border: 1px dashed #6ba1ae; border-radius: 12px; cursor: pointer; }
   .anexar::before { content: "+"; margin-right: 10px; color: #35ebff; font-size: 24px; line-height: 1; }
@@ -69,7 +72,8 @@
 <body><main>
 <header><p id="clinica" hidden></p><h1>Conte como a sua clínica funciona</h1>
 <p>Com as suas respostas, a Ctrl Code monta o site e o painel do jeito da clínica. Escreva como você fala: não precisa caprichar no texto.</p>
-<p>Se não quiser dar alguma informação, marque “Não quero responder”: ela não será colocada no seu site nem no seu painel. O que não souber, pode deixar em branco. O que você digita fica guardado neste aparelho, então dá para parar e continuar depois.</p></header>
+<p>As perguntas com “Obrigatória” precisam de resposta. Se não souber, escreva “não sei”. Nas outras, você pode deixar em branco ou marcar “Não quero responder”: a informação não será colocada no seu site nem no seu painel.</p>
+<p>O que você digita fica guardado neste aparelho, então dá para parar e continuar depois.</p></header>
 <div class="conta"><p id="conta" aria-live="off"></p><i></i></div>
 <form id="form" novalidate></form>
 <noscript><p>Para responder, ative o JavaScript do navegador.</p></noscript>
@@ -84,18 +88,19 @@ const PARTES = Perguntas(PEDIDO.has("partes") ? PEDIDO.get("partes").split(",") 
 const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), form = document.getElementById("form");
 const TODAS = PARTES.flatMap(p => p[2]);
 let R = {}; try { R = JSON.parse(localStorage.getItem(GUARDA)) || {}; } catch {}
+const OBRIGA = new Set(Perguntas.obrigatorias); OBRIGA.forEach(k => { if (R[k]) delete R[k].nao; }); // quem tinha marcado antes de ela virar obrigatória
 const enviados = r => (r.arqs || []).map(x => `<li>✓ ${esc(x)}</li>`).join("");
 const fechada = k => k.startsWith("comissoes.") && k !== "comissoes.paga" && (R["comissoes.paga"]?.nao || !R["comissoes.paga"]?.ops?.includes("Sim"));
 const pergunta = ([k, texto, dica, ops, ver]) => {
   const d = dica ? `<span class="dica" id="d-${k}">${esc(dica)}</span>` : "", ajuda = dica ? `aria-describedby="d-${k}"` : "", r = R[k] || {};
-  const nao = `<div><label class="nao"><input type="checkbox" data-nao="${k}" aria-label="Não quero responder: ${esc(texto)}" ${r.nao ? "checked" : ""}>Não quero responder</label><p class="de-fora">Tudo bem. Essa informação não será colocada no seu ${k.startsWith("site.") ? "site" : "painel"}.</p></div>`;
+  const selo = OBRIGA.has(k) ? '<span class="obriga">Obrigatória</span>' : "", nao = selo ? "" : `<div><label class="nao"><input type="checkbox" data-nao="${k}" aria-label="Não quero responder: ${esc(texto)}" ${r.nao ? "checked" : ""}>Não quero responder</label><p class="de-fora">Tudo bem. Essa informação não será colocada no seu ${k.startsWith("site.") ? "site" : "painel"}.</p></div>`;
   const campo = extra => `<textarea id="${k}" name="${k}" maxlength="3000" rows="2" ${extra}>${esc(r.texto || "")}</textarea>${ARQUIVOS[k] ? `<div class="arquivos"><label class="anexar"><input type="file" multiple accept="${ACEITA}" data-arq="${k}" aria-label="${ARQUIVOS[k]}: ${esc(texto)}">${ARQUIVOS[k]}</label><small>Imagem, PDF, Word ou Excel, até 10 MB cada.</small><ul id="a-${k}">${enviados(r)}</ul><p role="status" id="s-${k}"></p></div>` : ""}`;
-  if (!ops) return `<div class="campo" data-q="${k}"><label for="${k}"><span data-n></span>. ${esc(texto)}</label>${d}${campo(`placeholder="Escreva aqui" ${ajuda}`)}${nao}</div>`;
+  if (!ops) return `<div class="campo" data-q="${k}"><label for="${k}">${selo}<span data-n></span>. ${esc(texto)}</label>${d}${campo(`placeholder="Escreva aqui" ${ajuda}`)}${nao}</div>`;
   const varias = ops[0][0] === "+";
-  return `<fieldset data-q="${k}" ${ajuda}><legend><span data-n></span>. ${esc(texto)}</legend>${d}<div class="opcoes">${ops.map(o => o.replace(/^\+/, "")).map(o => `<label><input type="${varias ? "checkbox" : "radio"}" name="${k}:op" data-op="${k}" value="${esc(o)}" ${(r.ops || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>${ver ? `<div class="se-sim"><p id="v-${k}">O que essa pessoa pode ver?</p><div class="opcoes" role="group" aria-labelledby="v-${k}">${ver.map(o => `<label><input type="checkbox" data-ver="${k}" value="${esc(o)}" ${(r.ver || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div><label class="quem" for="${k}">Nome, função e e-mail de cada pessoa</label>${campo(`placeholder="Se for mais de uma pessoa, escreva o que cada uma pode ver"`)}</div>` : k === "comissoes.paga" ? "" : campo(`placeholder="Se quiser, explique melhor" aria-label="Explique melhor: ${esc(texto)}"`)}${nao}</fieldset>`;
+  return `<fieldset data-q="${k}" ${ajuda}><legend>${selo}<span data-n></span>. ${esc(texto)}</legend>${d}<div class="opcoes">${ops.map(o => o.replace(/^\+/, "")).map(o => `<label><input type="${varias ? "checkbox" : "radio"}" name="${k}:op" data-op="${k}" value="${esc(o)}" ${(r.ops || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>${ver ? `<div class="se-sim"><p id="v-${k}">O que essa pessoa pode ver?</p><div class="opcoes" role="group" aria-labelledby="v-${k}">${ver.map(o => `<label><input type="checkbox" data-ver="${k}" value="${esc(o)}" ${(r.ver || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div><label class="quem" for="${k}">Nome, função e e-mail de cada pessoa</label>${campo(`placeholder="Se for mais de uma pessoa, escreva o que cada uma pode ver"`)}</div>` : k === "comissoes.paga" ? "" : campo(`placeholder="Se quiser, explique melhor" aria-label="Explique melhor: ${esc(texto)}"`)}${nao}</fieldset>`;
 };
 form.innerHTML = PARTES.map(([t, d, ps]) => `<section><h2>${esc(t)}</h2>${d ? `<p>${esc(d)}</p>` : ""}${ps.map(pergunta).join("")}</section>`).join("")
-  + `<section class="fim"><h2>Enviar as respostas</h2><p>Confira se está tudo certo. Você pode enviar mesmo com perguntas em branco.</p><div><button class="enviar">Enviar as respostas</button><button type="button" id="baixar">Baixar uma cópia</button></div><p role="status" id="aviso"></p><button type="button" id="zap" hidden>Enviar pelo WhatsApp</button></section>`;
+  + `<section class="fim"><h2>Enviar as respostas</h2><p>Confira se está tudo certo. Só as obrigatórias precisam de resposta. As outras podem ficar em branco.</p><div><button class="enviar">Enviar as respostas</button><button type="button" id="baixar">Baixar uma cópia</button></div><p role="status" id="aviso"></p><button type="button" id="zap" hidden>Enviar pelo WhatsApp</button></section>`;
 
 const respondida = k => !fechada(k) && !!(R[k]?.nao || (k === "agenda.acessos" ? R[k]?.ops?.length : R[k]?.texto?.trim() || R[k]?.ops?.length || R[k]?.arqs?.length)), aviso = t => { document.getElementById("aviso").textContent = t; };
 function contar() {
@@ -108,6 +113,7 @@ function contar() {
 form.addEventListener("input", e => {
   const k = e.target.dataset.op || e.target.dataset.ver || e.target.dataset.nao || e.target.name; if (!k) return;
   R[k] = { ...R[k], nao: !!form.querySelector(`[data-nao="${k}"]:checked`), texto: document.getElementById(k)?.value || "", ops: [...form.querySelectorAll(`[data-op="${k}"]:checked`)].map(x => x.value), ver: [...form.querySelectorAll(`[data-ver="${k}"]:checked`)].map(x => x.value) };
+  if (respondida(k)) form.querySelector(`[data-q="${k}"]`).classList.remove("faltou");
   guardar();
 });
 function guardar() {
@@ -150,6 +156,13 @@ function baixar() {
 document.getElementById("baixar").onclick = () => { if (!TODAS.some(p => respondida(p[0]))) return aviso("Responda pelo menos uma pergunta."); baixar(); aviso("A cópia foi baixada neste aparelho."); };
 form.addEventListener("submit", async e => {
   e.preventDefault(); if (!TODAS.some(p => respondida(p[0]))) return aviso("Responda pelo menos uma pergunta antes de enviar.");
+  const faltam = TODAS.filter(([k]) => OBRIGA.has(k) && !fechada(k) && !respondida(k)).map(([k]) => form.querySelector(`[data-q="${k}"]`));
+  if (faltam.length) {
+    faltam.forEach(x => x.classList.add("faltou"));
+    aviso(faltam.length === 1 ? "Falta responder 1 pergunta obrigatória. Ela está marcada em amarelo." : `Faltam ${faltam.length} perguntas obrigatórias. Elas estão marcadas em amarelo.`);
+    faltam[0].querySelector("input, textarea").focus({ preventScroll: true });
+    return faltam[0].scrollIntoView({ block: "center" });
+  }
   if (subindo) return aviso("Espere os arquivos terminarem de enviar.");
   const { SUPABASE_URL: url, SUPABASE_CHAVE: chave } = window.CTRL_CONFIG || {}, botao = form.querySelector(".enviar"), zap = document.getElementById("zap");
   if (!EMPRESA || !url) return aviso("Esta é a página de conferência. O envio funciona no link feito para cada cliente.");
