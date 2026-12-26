@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex" />
+<title>Questionário da clínica · Ctrl Code</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 159 160'%3E%3Crect x='3' y='4' width='153' height='153' rx='43' fill='%23003b48' stroke='%23bdd8df' stroke-width='3'/%3E%3Cpath d='M43 95L80 55 117 95' stroke='%23eef9fc' stroke-width='18' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='60' y='117' width='40' height='6' rx='3' fill='%2370e2f4'/%3E%3C/svg%3E" />
+<style>
+  @font-face { font-family: "Product Design"; src: url("assets/fontes/product-design/ProductDesign-ctrlcode.ttf") format("truetype"); font-display: swap; }
+  * { margin: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body { background: #005a6e; color: #e0fcff; font: 18px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+  main { width: min(860px, 100% - 32px); margin: 0 auto; padding: clamp(28px, 6vw, 60px) 0 64px; }
+  h1, h2 { font-family: "Product Design", system-ui, sans-serif; font-weight: 400; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: clamp(32px, 6vw, 54px); }
+  h2 { font-size: clamp(21px, 3vw, 27px); color: #35ebff; }
+  header p { margin-top: 14px; max-width: 58ch; color: #f2fcff; }
+  header #clinica { margin: 0 0 8px; color: #35ebff; font-weight: 600; }
+  .conta { position: sticky; top: 0; z-index: 2; margin-top: 22px; padding: 14px 0; background: #005a6e; }
+  .conta p { font-size: 16px; }
+  .conta i { display: block; height: 8px; margin-top: 8px; border-radius: 4px; background: #003b48; overflow: hidden; }
+  .conta i::after { content: ""; display: block; height: 100%; width: var(--pct, 0%); background: #35ebff; transition: width .3s; }
+  section { margin-top: 18px; padding: clamp(20px, 4vw, 34px); border-radius: 20px; background: #003b48; }
+  section > p { margin-top: 8px; color: #c5e0e7; }
+  fieldset, .campo { min-width: 0; margin-top: 26px; padding: 0; border: 0; }
+  legend, .campo label { display: block; padding: 0; color: #fff; font-weight: 600; font-size: 18px; }
+  .dica { display: block; margin-top: 4px; color: #c5e0e7; font-size: 16px; }
+  textarea, input[type=text] { display: block; width: 100%; margin-top: 12px; padding: 13px 15px; border: 1px solid #6ba1ae; border-radius: 12px; background: #eefafc; color: #06262e; font: inherit; font-size: 17px; }
+  textarea { min-height: 84px; resize: vertical; field-sizing: content; }
+  ::placeholder { color: #51717a; opacity: 1; }
+  :focus-visible { outline: 3px solid #35ebff; outline-offset: 2px; }
+  .opcoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .opcoes label { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 16px; border: 1px solid #6ba1ae; border-radius: 12px; cursor: pointer; }
+  .opcoes label:hover { background: #00495a; }
+  .opcoes label:has(:checked) { border-color: #35ebff; background: #00566a; }
+  .opcoes input { flex: none; width: 20px; height: 20px; accent-color: #35ebff; }
+  .se-sim { margin-top: 18px; }
+  fieldset:not(:has([value="Sim"]:checked)) .se-sim { display: none; }
+  .se-sim p, .se-sim .quem { display: block; color: #fff; font-weight: 600; }
+  .se-sim .quem { margin-top: 20px; }
+  .arquivos { margin-top: 12px; }
+  .anexar { position: relative; display: inline-flex !important; align-items: center; min-height: 48px; padding: 8px 18px !important; border: 1px dashed #6ba1ae; border-radius: 12px; cursor: pointer; }
+  .anexar::before { content: "+"; margin-right: 10px; color: #35ebff; font-size: 24px; line-height: 1; }
+  .anexar:hover { background: #00495a; }
+  .anexar:has(:disabled) { opacity: .6; cursor: progress; }
+  .anexar:has(:focus-visible) { outline: 3px solid #35ebff; outline-offset: 2px; }
+  .anexar input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: inherit; }
+  .arquivos small { display: block; margin-top: 6px; color: #c5e0e7; font-size: 15px; }
+  .arquivos ul { padding: 0; list-style: none; overflow-wrap: anywhere; }
+  .arquivos li { margin-top: 6px; color: #fff; }
+  .arquivos p:not(:empty) { margin-top: 6px; color: #35ebff; }
+  .fim button { min-height: 54px; margin-top: 18px; padding: 12px 26px; border: 1px solid #6ba1ae; border-radius: 14px; background: none; color: #e0fcff; font: 600 18px/1.2 "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; }
+  .fim .enviar { border-color: #35ebff; background: #35ebff; color: #00303b; }
+  .fim button:hover { filter: brightness(1.1); }
+  .fim div { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .fim a { color: #35ebff; }
+  .fim [role=status] { min-height: 1.6em; margin-top: 16px; color: #fff; }
+  @media (max-width: 560px) { .fim button { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .conta i::after { transition: none; } }
+</style>
+</head>
+<body><main>
+<header><p id="clinica" hidden></p><h1>Conte como a sua clínica funciona</h1>
+<p>Com as suas respostas, a Ctrl Code monta o site e o painel do jeito da clínica. Escreva como você fala: não precisa caprichar no texto.</p>
+<p>Pode deixar em branco o que não souber ou não usar. O que você digita fica guardado neste aparelho, então dá para parar e continuar depois.</p></header>
+<div class="conta"><p id="conta" aria-live="off"></p><i></i></div>
+<form id="form" novalidate></form>
+<noscript><p>Para responder, ative o JavaScript do navegador.</p></noscript>
+</main>
+<script src="cliente/config.js"></script><script src="cliente/perguntas.js"></script>
+<script>
+const WHATSAPP = "5517996322007";
+const PEDIDO = new URLSearchParams(location.hash.slice(1)), CLINICA = (PEDIDO.get("clinica") || "").slice(0, 120), GUARDA = "ctrl-questionario" + (CLINICA && "-" + CLINICA);
+const ARQUIVOS = { "site.marca": "Enviar a logo", "site.fotos": "Enviar fotos", "agenda.atendimentos": "Enviar a tabela de preços", "clientes.campos": "Enviar a ficha em branco", "documentos.modelos": "Enviar os modelos", "fim.mais": "Enviar outro arquivo" };
+const EMPRESA = PEDIDO.get("empresa") || "", ACEITA = ".jpg,.jpeg,.png,.webp,.heic,.heif,.svg,.pdf,.doc,.docx,.xls,.xlsx,.csv,.ai,.eps,.psd,.cdr";
+const PARTES = Perguntas(PEDIDO.has("partes") ? PEDIDO.get("partes").split(",") : null, (PEDIDO.get("sem") || "").split(","));
+const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), form = document.getElementById("form");
+const TODAS = PARTES.flatMap(p => p[2]);
+let R = {}; try { R = JSON.parse(localStorage.getItem(GUARDA)) || {}; } catch {}
+const enviados = r => (r.arqs || []).map(x => `<li>✓ ${esc(x)}</li>`).join("");
+const fechada = k => k.startsWith("comissoes.") && k !== "comissoes.paga" && !R["comissoes.paga"]?.ops?.includes("Sim");
+const pergunta = ([k, texto, dica, ops, ver]) => {
+  const d = dica ? `<span class="dica" id="d-${k}">${esc(dica)}</span>` : "", ajuda = dica ? `aria-describedby="d-${k}"` : "", r = R[k] || {};
+  const campo = extra => `<textarea id="${k}" name="${k}" maxlength="3000" rows="2" ${extra}>${esc(r.texto || "")}</textarea>${ARQUIVOS[k] ? `<div class="arquivos"><label class="anexar"><input type="file" multiple accept="${ACEITA}" data-arq="${k}" aria-label="${ARQUIVOS[k]}: ${esc(texto)}">${ARQUIVOS[k]}</label><small>Imagem, PDF, Word ou Excel, até 10 MB cada.</small><ul id="a-${k}">${enviados(r)}</ul><p role="status" id="s-${k}"></p></div>` : ""}`;
+  if (!ops) return `<div class="campo" data-q="${k}"><label for="${k}"><span data-n></span>. ${esc(texto)}</label>${d}${campo(`placeholder="Escreva aqui" ${ajuda}`)}</div>`;
+  const varias = ops[0][0] === "+";
+  return `<fieldset data-q="${k}" ${ajuda}><legend><span data-n></span>. ${esc(texto)}</legend>${d}<div class="opcoes">${ops.map(o => o.replace(/^\+/, "")).map(o => `<label><input type="${varias ? "checkbox" : "radio"}" name="${k}:op" data-op="${k}" value="${esc(o)}" ${(r.ops || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div>${ver ? `<div class="se-sim"><p id="v-${k}">O que essa pessoa pode ver?</p><div class="opcoes" role="group" aria-labelledby="v-${k}">${ver.map(o => `<label><input type="checkbox" data-ver="${k}" value="${esc(o)}" ${(r.ver || []).includes(o) ? "checked" : ""}>${esc(o)}</label>`).join("")}</div><label class="quem" for="${k}">Nome, função e e-mail de cada pessoa</label>${campo(`placeholder="Se for mais de uma pessoa, escreva o que cada uma pode ver"`)}</div>` : k === "comissoes.paga" ? "" : campo(`placeholder="Se quiser, explique melhor" aria-label="Explique melhor: ${esc(texto)}"`)}</fieldset>`;
+};
+form.innerHTML = PARTES.map(([t, d, ps]) => `<section><h2>${esc(t)}</h2>${d ? `<p>${esc(d)}</p>` : ""}${ps.map(pergunta).join("")}</section>`).join("")
+  + `<section class="fim"><h2>Enviar as respostas</h2><p>Confira se está tudo certo. Você pode enviar mesmo com perguntas em branco.</p><div><button class="enviar">Enviar as respostas</button><button type="button" id="baixar">Baixar uma cópia</button></div><p role="status" id="aviso"></p><button type="button" id="zap" hidden>Enviar pelo WhatsApp</button></section>`;
+
+const respondida = k => !fechada(k) && !!(k === "agenda.acessos" ? R[k]?.ops?.length : R[k]?.texto?.trim() || R[k]?.ops?.length || R[k]?.arqs?.length), aviso = t => { document.getElementById("aviso").textContent = t; };
+function contar() {
+  let n = 0;
+  form.querySelectorAll("[data-q]").forEach(x => { x.hidden = fechada(x.dataset.q); if (!x.hidden) x.querySelector("[data-n]").textContent = ++n; });
+  const f = TODAS.filter(p => respondida(p[0])).length;
+  document.getElementById("conta").textContent = `${f} de ${n} respondidas`;
+  document.querySelector(".conta i").style.setProperty("--pct", `${f / n * 100}%`);
+}
+form.addEventListener("input", e => {
+  const k = e.target.dataset.op || e.target.dataset.ver || e.target.name; if (!k) return;
+  R[k] = { ...R[k], texto: document.getElementById(k)?.value || "", ops: [...form.querySelectorAll(`[data-op="${k}"]:checked`)].map(x => x.value), ver: [...form.querySelectorAll(`[data-ver="${k}"]:checked`)].map(x => x.value) };
+  guardar();
+});
+function guardar() {
+  try { localStorage.setItem(GUARDA, JSON.stringify(R)); } catch { aviso("Este navegador não está guardando as respostas. Envie antes de fechar a página."); }
+  contar();
+}
+let subindo = 0;
+form.addEventListener("change", async e => {
+  const k = e.target.dataset.arq; if (!k) return;
+  const campo = e.target, lista = [...campo.files], diz = t => { document.getElementById("s-" + k).textContent = t; }, falhas = [];
+  campo.value = "";
+  if (!lista.length) return;
+  const { SUPABASE_URL: url, SUPABASE_CHAVE: chave } = window.CTRL_CONFIG || {};
+  if (!EMPRESA || !url) return diz("Esta é a página de conferência. O envio funciona no link feito na ficha de cada cliente.");
+  campo.disabled = true; subindo++;
+  for (const [i, a] of lista.entries()) {
+    if (a.size > 10485760) { falhas.push(`“${a.name}” passa de 10 MB.`); continue; }
+    if (!ACEITA.split(",").some(x => a.name.toLowerCase().endsWith(x))) { falhas.push(`“${a.name}” não é imagem, PDF, Word nem Excel.`); continue; }
+    diz(lista.length > 1 ? `Enviando ${i + 1} de ${lista.length}…` : "Enviando…");
+    const nome = a.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w.-]+/g, "-").slice(-90);
+    try {
+      const r = await fetch(`${url}/storage/v1/object/arquivos/${EMPRESA}/${Date.now()}-questionario_${k}_${nome}`, { method: "POST", headers: { apikey: chave, Authorization: "Bearer " + chave, "Content-Type": a.type || "application/octet-stream" }, body: a });
+      if (!r.ok) throw 0;
+      R[k] = { ...R[k], arqs: [...(R[k]?.arqs || []), a.name] };
+      document.getElementById("a-" + k).innerHTML = enviados(R[k]); guardar();
+    } catch { falhas.push(`“${a.name}” não foi enviado. Tente de novo ou mande pelo WhatsApp (17) 99632-2007.`); }
+  }
+  campo.disabled = false; subindo--;
+  diz(falhas.join(" ") || (lista.length > 1 ? "Arquivos enviados." : "Arquivo enviado."));
+});
+form.addEventListener("click", e => { const x = e.target; if (x.type !== "radio") return; if (x.dataset.antes) { x.checked = false; delete x.dataset.antes; x.dispatchEvent(new Event("input", { bubbles: true })); } else { form.querySelectorAll(`[data-op="${x.dataset.op}"]`).forEach(o => delete o.dataset.antes); x.dataset.antes = 1; } });
+form.querySelectorAll("[type=radio]:checked").forEach(x => x.dataset.antes = 1);
+function texto() {
+  return `*Questionário: ${CLINICA || "clínica"}*\n` + PARTES.map(([t, , ps]) => { const l = ps.filter(p => respondida(p[0])); return l.length ? `\n*${t}*\n` + l.map(([k, q, , , ver]) => `\n${q}\n→ ${(ver && !R[k].ops?.includes("Sim") ? R[k].ops || [] : [R[k].ops?.join(", "), R[k].ver?.length && "Pode ver: " + R[k].ver.join("; "), R[k].texto?.trim(), R[k].arqs?.length && "Arquivos enviados: " + R[k].arqs.join(", ")]).filter(Boolean).join(". ")}\n`).join("") : ""; }).join("");
+}
+function baixar() {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + texto().replace(/\*/g, "").replace(/\n/g, "\r\n")], { type: "text/plain;charset=utf-8" }));
+  a.download = "questionario-da-clinica.txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.getElementById("baixar").onclick = () => { if (!TODAS.some(p => respondida(p[0]))) return aviso("Responda pelo menos uma pergunta."); baixar(); aviso("A cópia foi baixada neste aparelho."); };
+form.addEventListener("submit", async e => {
+  e.preventDefault(); if (!TODAS.some(p => respondida(p[0]))) return aviso("Responda pelo menos uma pergunta antes de enviar.");
+  if (subindo) return aviso("Espere os arquivos terminarem de enviar.");
+  const { SUPABASE_URL: url, SUPABASE_CHAVE: chave } = window.CTRL_CONFIG || {}, botao = form.querySelector(".enviar"), zap = document.getElementById("zap");
+  if (!EMPRESA || !url) return aviso("Esta é a página de conferência. O envio funciona no link feito para cada cliente.");
+  botao.disabled = true; aviso("Enviando…");
+  try {
+    const r = await fetch(`${url}/rest/v1/rpc/enviar_questionario`, { method: "POST", signal: AbortSignal.timeout(20000), headers: { apikey: chave, "Content-Type": "application/json" }, body: JSON.stringify({ p_empresa: EMPRESA, p_respostas: Object.fromEntries(TODAS.filter(([k]) => R[k]).map(([k]) => [k, R[k]])) }) });
+    if (!r.ok) throw 0;
+    zap.hidden = true; aviso("Respostas enviadas! A Ctrl Code já recebeu. Se quiser mudar algo, é só mudar aqui e enviar de novo.");
+  } catch { zap.hidden = false; aviso("Não deu para enviar agora. Suas respostas continuam guardadas aqui. Tente de novo ou envie pelo WhatsApp."); }
+  botao.disabled = false;
+});
+document.getElementById("zap").onclick = async () => {
+  const t = texto(), link = `https://wa.me/${WHATSAPP}?text=`;
+  if (encodeURIComponent(t).length < 5000) { window.open(link + encodeURIComponent(t), "_blank", "noopener"); return aviso("O WhatsApp abriu com as respostas. Toque em enviar por lá."); }
+  try { await navigator.clipboard.writeText(t); } catch { baixar(); return aviso("Não deu para copiar as respostas, então elas foram baixadas. Mande o arquivo “questionario-da-clinica.txt” pelo WhatsApp (17) 99632-2007."); }
+  const abre = link + encodeURIComponent(`Oi! Terminei o questionário${CLINICA ? " (" + CLINICA + ")" : ""}. Vou colar as respostas aqui.`);
+  window.open(abre, "_blank", "noopener");
+  aviso("As respostas foram copiadas. No WhatsApp, envie a mensagem, cole as respostas e envie de novo. ");
+  document.getElementById("aviso").insertAdjacentHTML("beforeend", `<a href="${abre}" target="_blank" rel="noopener">Não abriu? Toque aqui.</a>`); // alguns navegadores bloqueiam a janela nova
+};
+if (CLINICA) { const c = document.getElementById("clinica"); c.textContent = CLINICA; c.hidden = false; }
+addEventListener("hashchange", () => location.reload());
+contar();
+</script>
+</body>
+</html>
