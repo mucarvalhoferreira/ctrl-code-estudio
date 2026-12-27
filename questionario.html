@@ -67,6 +67,8 @@
   .fim [role=status] { min-height: 1.6em; margin-top: 16px; color: #fff; }
   @media (max-width: 560px) { .fim button { width: 100%; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .conta i::after { transition: none; } }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 32px; padding-top: 16px; border-top: 1px solid #6ba1ae; font-size: 16px; }
+  footer > * { display: inline-flex; align-items: center; min-height: 44px; } footer a { color: inherit; }
 </style>
 </head>
 <body><main>
@@ -77,6 +79,7 @@
 <div class="conta"><p id="conta" aria-live="off"></p><i></i></div>
 <form id="form" novalidate></form>
 <noscript><p>Para responder, ative o JavaScript do navegador.</p></noscript>
+<footer><span>© 2026 Ctrl Code Estúdio</span><a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a></footer>
 </main>
 <script src="cliente/config.js"></script><script src="cliente/perguntas.js"></script>
 <script>
