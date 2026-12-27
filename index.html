@@ -846,8 +846,8 @@
   .sem-gl .nuvem-trilho { display: none; }
   @media (max-width: 700px) {
     .porque { padding-bottom: 12vh; }
-    /* celular: o desenho no alto da tela, a frase no pé */
-    .titulo-pq { grid-template-columns: 1fr; align-items: end; padding-bottom: 10vh; }
+    /* celular: o desenho no alto da tela (sempre com um vão só dele), a frase no pé */
+    .titulo-pq { grid-template-columns: 1fr; grid-template-rows: minmax(36vh, 1fr) auto; align-items: end; padding-bottom: 10vh; }
     .titulo-pq .txt, .titulo-pq[data-lado="esq"] .txt { grid-column: 1; grid-row: 2; }
     .desenho-plano, .titulo-pq[data-lado="esq"] .desenho-plano { grid-column: 1; grid-row: 1; align-self: center; }
     .titulo-pq .n { margin-bottom: 14px; }

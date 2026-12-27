@@ -12,6 +12,10 @@
    e volta já no desenho seguinte, do outro lado. Um teto de velocidade
    faz a troca nunca ser pulada, mesmo numa rolagem forte.
 
+   No celular, cada desenho tem lugar fixo na página, acima da sua frase, e
+   sobe junto com ela. Na troca ele se desfaz ali mesmo: os pontos saem um a
+   um, passam soltos pelo texto e montam o próximo desenho já no lugar dele.
+
    Mouse em cima do desenho: ele inclina para o lado do cursor, o relevo
    aprofunda e acende. Clique (ou toque): um pingo cai ali e anéis de onda
    correm pelo desenho, como uma gota numa poça.
@@ -52,7 +56,7 @@
     attribute vec3 aPosA; attribute vec3 aCorA;
     attribute vec3 aPosB; attribute vec3 aCorB;
     attribute vec4 aRnd;
-    uniform float uMix, uSolto, uTempo, uMov, uAsp, uDist, uPx, uTam, uAbre;   // uAbre: quanto a nuvem se abre na troca (menos no celular)
+    uniform float uMix, uSolto, uTempo, uMov, uAsp, uDist, uPx, uTam, uAbre, uPartes;   // uAbre: quanto a nuvem se abre na troca (menos no celular); uPartes: 1 = cada ponto troca na sua hora (celular)
     uniform vec3 uCentroA, uCentroB;
     uniform float uEscA, uEscB;
     uniform vec2 uGiro;
@@ -64,10 +68,13 @@
     varying vec3 vCor; varying float vAlfa;
     mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
     void main() {
-      float m = smoothstep(0.0, 1.0, uMix);
+      // no celular cada ponto sai na sua hora: o desenho se desfaz no lugar, nunca anda inteiro
+      float vez = fract(aRnd.x * 7.13 + aRnd.w * 3.7) * 0.55 * uPartes;
+      float passo = clamp((uMix - vez) / (1.0 - 0.55 * uPartes), 0.0, 1.0);
+      float m = smoothstep(0.0, 1.0, passo);
       // a onda da troca: nula nas pontas, pico no meio
       // (max: no fim da troca o seno passa um fio abaixo de zero e a potência daria "não é número")
-      float onda = pow(max(sin(3.14159265 * uMix), 0.0), 2.2) * uMov;
+      float onda = pow(max(sin(3.14159265 * passo), 0.0), 2.2) * uMov;
       float solto = uSolto * uMov;
       vec3 local = mix(aPosA * uEscA, aPosB * uEscB, m);
       // mouse em cima: o relevo aprofunda e o desenho cresce um fio
@@ -77,10 +84,10 @@
       float t = uTempo;
       // redemoinho: gira em volta do eixo vertical, abre e joga cada ponto na sua direção
       local.xz = rot((onda + solto) * (1.5 + aRnd.x * 1.7)) * local.xz;
-      local *= 1.0 + (onda * 1.3 + solto * 2.4) * uAbre;
+      local *= 1.0 + (onda * 1.3 * (1.0 + uPartes) + solto * 2.4) * uAbre;
       vec3 dir = normalize(aRnd.yzw * 2.0 - 1.0 + 0.0001);
       if (dir.z > 0.0) dir.z *= 0.25;           // para o lado da câmera, só um quarto
-      local += dir * (onda * 0.6 + solto * 1.5) * (0.4 + aRnd.x) * uAbre;
+      local += dir * (onda * 0.6 * (1.0 + 2.0 * uPartes) + solto * 1.5) * (0.4 + aRnd.x) * uAbre;
       // cada ponto faz uma voltinha no próprio ritmo
       local += uMov * 0.0045 * vec3(sin(t * (0.7 + aRnd.y) + aRnd.z * 6.283),
                                     cos(t * (0.6 + aRnd.w) + aRnd.x * 6.283),
@@ -129,7 +136,7 @@
       vCor = mix(aCorA, aCorB, m);
       if (aRnd.w > 0.84) vCor = mix(vCor, vec3(0.78, 0.97, 1.0), 0.45);   // um ponto em seis acende
       vCor = mix(vCor, vec3(0.86, 0.98, 1.0), clamp((luz - 1.0) * 0.5, 0.0, 0.7));   // crista da onda ganha cor
-      vAlfa = (1.0 - 0.3 * onda) * (1.0 - min(1.0, uSolto * 1.15)) * clamp(0.8 + local.z * 2.0, 0.55, 1.0);
+      vAlfa = (1.0 - (0.3 + 0.25 * uPartes) * onda) * (1.0 - min(1.0, uSolto * 1.15)) * clamp(0.8 + local.z * 2.0, 0.55, 1.0);
     }`;
   const FS = `
     precision mediump float;
@@ -159,7 +166,7 @@
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     } catch (e) { console.warn("nuvem:", e); raiz.classList.add("sem-gl"); return; }
     gl.useProgram(prog);
-    for (const n of ["uMix", "uSolto", "uTempo", "uMov", "uAsp", "uDist", "uPx", "uTam", "uAbre", "uCentroA", "uCentroB", "uEscA", "uEscB", "uGiro", "uMouse", "uSobre", "uAgito", "uInclina", "uOndas"]) U[n] = gl.getUniformLocation(prog, n);
+    for (const n of ["uMix", "uSolto", "uTempo", "uMov", "uAsp", "uDist", "uPx", "uTam", "uAbre", "uPartes", "uCentroA", "uCentroB", "uEscA", "uEscB", "uGiro", "uMouse", "uSobre", "uAgito", "uInclina", "uOndas"]) U[n] = gl.getUniformLocation(prog, n);
     for (const n of ["aPosA", "aCorA", "aPosB", "aCorB", "aRnd"]) { A[n] = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(A[n]); }
 
     // celular: metade dos pontos (os pontos vêm sorteados, então a metade ainda é o desenho inteiro)
@@ -205,34 +212,26 @@
   function lugar(i) {
     const f = formas[i], lado = i % 2 === 0 ? 1 : -1;
     if (estreito()) {
-      // celular: o desenho fica no maior espaço vazio da tela (sem texto), do tamanho que couber
-      return { x: lado * asp * .04, y: vago.y, esc: Math.max(.1, Math.min(.62, (.86 * 2 * asp) / f.asp, vago.h * .86)) };
+      // celular: o desenho fica no vão acima da sua frase, preso à página, do tamanho que couber
+      const v = vao(i), r = tela.getBoundingClientRect();
+      return { x: lado * asp * .04, y: 1 - 2 * (v.meio - r.top) / r.height, esc: Math.max(.1, Math.min(.62, (.86 * 2 * asp) / f.asp, 2 * v.alt / r.height * .86)) };
     }
     return { x: lado * asp * .5, y: 0, esc: Math.min(1.1, (.46 * 2 * asp) / f.asp) };
   }
 
-  /* ---------- celular: acha o maior espaço vazio entre os textos que estão na tela ----------
-     Mede cada frase, junta as faixas ocupadas e pega a maior faixa livre (abaixo do menu).
-     O desenho vai até lá devagar, então ele migra pelos vãos conforme a rolagem. */
+  /* ---------- celular: o vão (px na janela) entre a frase anterior e a frase i ----------
+     Medido pela linha, não pelo texto, que ainda sobe um pouco quando aparece. */
   const textos = linhas.map(l => l.querySelector(".txt"));
-  const vago = { y: .4, h: .6, pronto: false };
-  function medirVago(dt) {
-    const r = tela.getBoundingClientRect(), topo = Math.max(r.top, 64), pe = Math.min(r.bottom, innerHeight);
-    const ocupado = textos.map(t => t.getBoundingClientRect()).filter(b => b.bottom > topo && b.top < pe)
-      .map(b => [b.top - 18, b.bottom + 18]).sort((a, b) => a[0] - b[0]);
-    let melhor = [topo, pe], maior = 0, de = topo;
-    for (const [a, b] of [...ocupado, [pe, pe]]) {
-      if (a - de > maior) { maior = a - de; melhor = [de, a]; }
-      de = Math.max(de, b);
-    }
-    const y = 1 - 2 * ((melhor[0] + melhor[1]) / 2 - r.top) / r.height, h = 2 * maior / r.height;
-    const k = vago.pronto ? 1 - Math.exp(-dt * 4) : 1;
-    vago.y += (y - vago.y) * k; vago.h += (h - vago.h) * k; vago.pronto = true;
+  function vao(i) {
+    const pe = l => l.getBoundingClientRect().bottom - parseFloat(getComputedStyle(l).paddingBottom);
+    const de = i ? pe(linhas[i - 1]) : linhas[0].getBoundingClientRect().top, ate = pe(linhas[i]) - textos[i].offsetHeight;
+    return { meio: (de + ate) / 2, alt: ate - de };
   }
 
   /* ---------- a rolagem dá o alvo; o "filme" corre atrás com teto de velocidade ----------
      filme -1 = nuvem espalhada antes da 1ª frase; 0..4 = desenhos; 5 = espalhada depois da última */
   function alvo() {
+    if (estreito()) return alvoCelular();
     const vh = innerHeight, segura = vh * .18;
     const c = linhas.map(l => { const r = l.getBoundingClientRect(); return r.top + r.height / 2 - vh / 2; });
     if (c[0] > 0) return -Math.min(1, Math.max(0, (c[0] - segura) / (vh * .8)));
@@ -245,6 +244,18 @@
       }
     }
     return 0;
+  }
+
+  // celular: o desenho começa a se desfazer quando encosta no menu e o próximo termina de se montar já à vista
+  function alvoCelular() {
+    const vh = innerHeight, y = linhas.map((_, i) => vao(i).meio), ult = y.length - 1, entra = vh * .7;
+    const sai = i => 64 + lugar(i).esc * tela.clientHeight / 4;   // o topo do desenho chega ao menu (64 px)
+    const entre = n => Math.min(1, Math.max(0, n));
+    if (y[0] > entra) return -entre((y[0] - entra) / (vh * .5));
+    for (let i = 0; i < ult; i++) {
+      if (y[i + 1] > entra) return i + entre((sai(i) - y[i]) / Math.max(1, sai(i) - (y[i] - y[i + 1] + entra)));
+    }
+    return ult + entre((sai(ult) - y[ult]) / (vh * .45));
   }
 
   /* ---------- mouse: a câmera gira o espaço e o cursor mexe os pontos ---------- */
@@ -291,7 +302,6 @@
     requestAnimationFrame(quadro);
     const dt = Math.min(.05, Math.max(0, (agora - (antes || agora)) / 1000)); antes = agora;
     if (!visivel) return;
-    if (estreito()) medirVago(reduzido ? 1 : dt);
 
     const a = alvo(), dif = a - filme;
     if (reduzido) filme = a;
@@ -345,7 +355,7 @@
     gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uSolto, solto);
     gl.uniform1f(U.uTempo, reduzido ? 0 : t); gl.uniform1f(U.uMov, reduzido ? 0 : 1);
     gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uDist, 2.75);
-    gl.uniform1f(U.uAbre, estreito() ? .35 : 1);
+    gl.uniform1f(U.uAbre, estreito() ? .35 : 1); gl.uniform1f(U.uPartes, estreito() ? 1 : 0);
     gl.uniform1f(U.uPx, tela.height / 2); gl.uniform1f(U.uTam, estreito() ? .0085 : .0062);
     gl.uniform3f(U.uCentroA, la.x, la.y, 0); gl.uniform3f(U.uCentroB, lb.x, lb.y, 0);
     gl.uniform1f(U.uEscA, la.esc); gl.uniform1f(U.uEscB, lb.esc);
