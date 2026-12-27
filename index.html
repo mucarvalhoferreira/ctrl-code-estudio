@@ -264,7 +264,7 @@
   .hud .c2 { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
   .hud .c3 { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
   .hud .c4 { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; border-color: rgba(53,235,255,0.6); }
-  .hud .ler { position: absolute; bottom: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(190,217,224,0.75); font-variant-numeric: tabular-nums; }
+  .hud .ler { position: absolute; bottom: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(190,217,224,0.92); font-variant-numeric: tabular-nums; }
   .hud .ler.e { left: 26px; } .hud .ler.d { right: 26px; }
   .hud .ler b { color: var(--verde); font-weight: 500; }
   @media (max-width: 700px) { .hud .c1, .hud .c2 { display: none; } .hud .ler { font-size: 11px; } }
@@ -668,9 +668,14 @@
   .led { width: 7px; height: 7px; border-radius: 50%; background: #2fb9d1; transition: background .4s, box-shadow .4s; }
   .modulo.on .led { background: var(--verde); box-shadow: 0 0 0 3px rgba(53,235,255,0.15); }
   .modulo.on .estado { color: var(--verde); }
-  .modulo .tela { flex: 1; opacity: .3; transition: opacity .6s; }
-  .modulo.on .tela { opacity: 1; }
-  .modulo .tela > * { transition: transform .7s var(--ease), opacity .7s; }
+  .modulo .tela { flex: 1; }
+  /* módulo desligado: só o desenho fica apagado; as palavras continuam legíveis (contraste de 4,5 para cima) */
+  .modulo .tela :is(.l, .av, .nm, .st, .dia, .botao) { transition: opacity .6s, color .6s, background .6s, border-color .6s; }
+  .modulo:not(.on) .tela :is(.nav, .l, .nuvem, .h, .av, .nm, svg) { opacity: .3; }
+  .modulo:not(.on) .tela :is(.dia, .st) { color: var(--suave); opacity: .8; }
+  .modulo:not(.on) .tela :is(.p, .st) { border-color: rgba(53,235,255,0.14); }
+  .modulo:not(.on) .tela .botao { color: var(--suave); background: rgba(53,235,255,0.16); }
+  .modulo .tela > * { transition: transform .7s var(--ease), opacity .7s, border-color .7s; }
 
   /* site: um mini site com a pontinha de partículas */
   .t-site { display: grid; grid-template-columns: 1fr 38%; gap: 14px; align-items: center; }
@@ -692,7 +697,7 @@
   /* agenda: uma semana com horários sendo marcados */
   .t-agenda { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; align-content: start; }
   .t-agenda .dia { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--suave); text-align: center; padding-bottom: 2px; }
-  .t-agenda .h { height: 22px; border-radius: 5px; background: rgba(206,242,251,0.084); transition: background .4s; transition-delay: calc(var(--k) * 60ms + 200ms); }
+  .t-agenda .h { height: 22px; border-radius: 5px; background: rgba(206,242,251,0.084); transition: background .4s, opacity .6s; transition-delay: calc(var(--k) * 60ms + 200ms), 0s; }
   .modulo.on .t-agenda .h.m { background: rgba(53,235,255,0.28); }
   .modulo.on .t-agenda .h.n { background: var(--verde); animation: piscar 1.6s ease-in-out infinite 1.2s; }
   @keyframes piscar { 50% { opacity: .45; } }
@@ -786,7 +791,7 @@
   .btn-proj:hover { transform: translateY(-4px) scale(1.03); }
   .btn-proj:focus-visible { outline: 2px solid var(--tinta); outline-offset: 4px; }
   .btn-proj-txt { display: grid; font-family: var(--titulo); font-synthesis: none; font-size: clamp(20px, 2.2vw, 28px); letter-spacing: .02em; line-height: 1.05; text-transform: uppercase; }
-  .btn-proj-txt small { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; opacity: .7; margin-bottom: 6px; }
+  .btn-proj-txt small { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; opacity: .8; margin-bottom: 6px; }
   .btn-proj .seta { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--fundo); color: var(--verde); font-size: 22px; transition: transform .45s var(--ease); }
   .btn-proj:hover .seta { transform: rotate(45deg); }
   .btn-proj .anel { position: absolute; inset: -1px; border-radius: inherit; border: 1px solid var(--verde); animation: anelProj 2.4s var(--ease) infinite; pointer-events: none; }
@@ -965,7 +970,7 @@
     .hero-acoes .acao, .ready .hero-acoes .acao { opacity: 1; transform: none; transition: none; }
     .rolar, nav { opacity: 1 !important; transform: none !important; transition: none !important; }
     .rolar::after { animation: none; }
-    .modulo .tela, .t-graf i, .alavanca i { transition: none !important; }
+    .modulo .tela *, .t-graf i, .alavanca i { transition: none !important; }
   }
 
   /* logo compacta do topo: CTRL e o ∞DE da logo em uma linha, e a tecla com a seta subindo devagar */
