@@ -100,7 +100,14 @@
   }
   /* ---- fim celular ---- */
   .rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 24px 0; border-top: 1px solid var(--linha); }
-  .rodape > * { display: inline-flex; align-items: center; min-height: 44px; } .rodape a:hover { color: var(--tinta); }
+  /* os links do rodapé têm cara de botão */
+  .rodape { align-items: center; gap: 12px; } .rodape > span { margin-right: auto; }
+  .rodape a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 10px 22px; border: 1px solid var(--verde); border-radius: 99px; background: #003c49; color: #e0fcff; text-decoration: none; transition: transform .3s, background .3s; }
+  .rodape a:hover { background: #0a5666; color: #fff; transform: translateY(-2px); }
+  .rodape a:focus-visible { outline: 2px solid #e0fcff; outline-offset: 3px; }
+  .rodape a.cheio { background: var(--verde); color: #002f3b; } .rodape a.cheio:hover { background: #8ff4ff; color: #002f3b; }
+  .rodape a svg { width: 20px; height: 20px; }
+  @media (max-width: 600px) { .rodape > span { flex-basis: 100%; } .rodape a { flex: 1 1 100%; } }
 
   /* resultado, só na versão publicada */
   .resultado { display: grid; gap: 18px; padding: clamp(24px, 4vw, 40px); }
@@ -137,7 +144,7 @@
     <div id="tela"></div>
   </section>
 </main>
-<footer class="wrap rotulo rodape"><span>© 2026 Ctrl Code Estúdio</span><a href="/privacidade">Política de privacidade</a></footer>
+<footer class="wrap rotulo rodape"><span>© 2026 Ctrl Code Estúdio</span><a href="/privacidade">Política de privacidade <span aria-hidden="true">→</span></a></footer>
 <script>
   // "add" é o adicional que a resposta pede (ids de SERVICOS em cliente/comercial.js).
   // Nenhum adicional: Plano Gestão, com valor fixo. Um ou mais: Gestão + adicionais.
