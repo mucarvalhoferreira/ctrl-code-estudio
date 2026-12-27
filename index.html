@@ -6,6 +6,7 @@
 <title>Ctrl Code Estúdio — Site, agenda e gestão para clínicas</title>
 <meta name="description" content="Site, agenda online e gestão para clínicas e consultórios. Você monta o plano e acompanha cada etapa pelo painel." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='6' y='6' width='108' height='108' rx='30' fill='%23005a6e' stroke='%2370e2f4' stroke-width='7'/%3E%3Cpolyline points='34,70 60,42 86,70' fill='none' stroke='%23e0fcff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='48' y1='88' x2='72' y2='88' stroke='%2370e2f4' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="preload" href="assets/fontes/product-design/ProductDesign-ctrlcode.ttf" as="font" type="font/ttf" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=IBM+Plex+Sans:wght@400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
@@ -23,6 +24,12 @@
   /* Product Design (Vladimir Nikolic, "100% Grátis" no DaFont — ver assets/fontes/product-design/LICENCA.txt), servida da pasta do site.
      Esta versão não tem as linhas-guia em volta das letras e ganhou acentos, "ç" e sinais no mesmo estilo. */
   @font-face { font-family: "Product Design"; src: url("assets/fontes/product-design/ProductDesign-ctrlcode.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  /* reservas com as medidas das fontes oficiais (na Product Design, maiúsculas e minúsculas têm proporções diferentes): o texto ocupa o mesmo espaço antes e depois de elas chegarem */
+  @font-face { font-family: "Product Design reserva"; src: local("Arial"), local("Roboto"), local("Liberation Sans"), local("Helvetica"); size-adjust: 150%; ascent-override: 46.5%; descent-override: 8.1%; line-gap-override: 0%; font-weight: 100 900; unicode-range: U+0020-0024, U+0026-002A, U+002C-002E, U+003A-003D, U+003F-0040, U+005B-00A8, U+00AA-00BF, U+00DF-00FF, U+2010-2026; }
+  @font-face { font-family: "Product Design reserva"; src: local("Arial"), local("Roboto"), local("Liberation Sans"), local("Helvetica"); size-adjust: 117%; ascent-override: 59.6%; descent-override: 10.4%; line-gap-override: 0%; font-weight: 100 900; unicode-range: U+0030-0039, U+0041-005A, U+00C0-00DE; }
+  @font-face { font-family: "Allerta reserva"; src: local("Arial"), local("Roboto"), local("Liberation Sans"), local("Helvetica"); size-adjust: 110.8%; ascent-override: 93.1%; descent-override: 22.2%; line-gap-override: 0%; font-weight: 100 900; unicode-range: U+0020-0024, U+0026-002A, U+002C-002E, U+0030-003D, U+003F-00A8, U+00AA-00FF, U+2010-2026; }
+  @font-face { font-family: "Tech Mono reserva"; src: local("Courier New"), local("Roboto Mono"), local("Liberation Mono"), local("Droid Sans Mono"), local("Menlo"); size-adjust: 90%; ascent-override: 98.3%; descent-override: 26.9%; line-gap-override: 0%; font-weight: 100 900; unicode-range: U+0020-0024, U+0026-002A, U+002C-002E, U+0030-003D, U+003F-00A8, U+00AA-00FF, U+2010-2026; }
+  @font-face { font-family: "Plex reserva"; src: local("Arial"), local("Roboto"), local("Liberation Sans"), local("Helvetica"); size-adjust: 99.5%; ascent-override: 103.0%; descent-override: 27.6%; line-gap-override: 0%; font-weight: 100 900; unicode-range: U+0020-0024, U+0026-002A, U+002C-002E, U+0030-003D, U+003F-00A8, U+00AA-00FF, U+2010-2026; }
   :root {
     --fundo: #005a6e;
     --sup: #003b48;
@@ -32,9 +39,9 @@
     --linha: rgba(53,235,255,0.42);
     --verde: #35ebff;
     --verde-esc: rgba(53,235,255,0.12);
-    --mono: "Share Tech Mono", ui-monospace, monospace;
-    --texto: "IBM Plex Sans", system-ui, sans-serif; /* textos explicativos: fácil de ler em parágrafo */
-    --titulo: "Product Design", "Allerta Stencil", system-ui, sans-serif;
+    --mono: "Share Tech Mono", "Tech Mono reserva", ui-monospace, monospace;
+    --texto: "IBM Plex Sans", "Plex reserva", system-ui, sans-serif; /* textos explicativos: fácil de ler em parágrafo */
+    --titulo: "Product Design", "Product Design reserva", "Allerta Stencil", system-ui, sans-serif;
     --ease: cubic-bezier(.7,0,.2,1);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -57,7 +64,7 @@
   /* títulos na Product Design; o resto do texto fica na Share Tech Mono */
   h1, h2, h3, .wm-main, .logo, .sala-cab .t-junto, .btn-zap { font-family: var(--titulo); font-synthesis: none; }
   /* textos pequenos (logo do menu, botão, nomes dos módulos) ficam na Allerta Stencil: a Product Design só fica legível grande */
-  .logo, .modulo .mod-cab h3 { font-family: "Allerta Stencil", system-ui, sans-serif; }
+  .logo, .modulo .mod-cab h3 { font-family: "Allerta Stencil", "Allerta reserva", system-ui, sans-serif; }
   /* botões na fonte dos títulos, como a frase da abertura */
   .acao, .btn-zap { font-family: var(--titulo); font-synthesis: none; font-weight: 400; letter-spacing: .03em; }
   .rotulo { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #7df1ff; }
@@ -98,7 +105,7 @@
   @media (max-width: 700px) { .hud .c1, .hud .c2 { display: none; } .hud .ler { font-size: 11px; } }
   /* radar e luz ambiente atrás do topo */
   .hero-fundo { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .hero-fundo .luz { position: absolute; width: 1100px; height: 1100px; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(53,235,255,0.075), transparent 60%); }
+  .hero-fundo .luz { position: absolute; inset: 0; background: radial-gradient(circle 778px, rgba(53,235,255,0.075), transparent 60%); }
   /* o centro do radar fica na borda direita: só a metade esquerda aparece */
   .radar { position: absolute; width: min(860px, 150vw, 80vh); aspect-ratio: 1; left: 100%; top: 50%; translate: -50% -50%; opacity: .7; }
   .radar svg { width: 100%; height: 100%; }
@@ -266,7 +273,7 @@
   @keyframes aparecerSimbolo { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: none; } }
   .logo-marca .simbolo { transform-box: fill-box; transform-origin: center; }
   /* a frase na fonte dos títulos, maior e em duas linhas; as palavras-chave em verde */
-  .hero-frase { font-family: var(--titulo); font-synthesis: none; font-size: clamp(21px, 2vw, 30px); line-height: 1.25; letter-spacing: .01em; max-width: 36ch; color: rgba(206,242,251,0.99); text-wrap: balance; }
+  .hero-frase { font-family: var(--titulo); font-synthesis: none; font-size: clamp(21px, 2vw, 30px); line-height: 1.25; letter-spacing: .01em; max-width: 26.42em; color: rgba(206,242,251,0.99); text-wrap: balance; }
   .hero-frase .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-top: .18em; margin-top: -.18em; } /* folga em cima para os acentos não serem cortados */
   .hero-frase .w > span { display: inline-block; transform: translateY(105%); transition: transform 1s var(--ease); }
   .ready .hero-frase .w > span { transform: none; transition-delay: calc(1.2s + var(--i) * .06s); }
@@ -299,7 +306,7 @@
   .rolar { overflow: hidden; }
 
   @media (max-width: 600px) {
-    .hero-frase { max-width: 22ch; text-wrap: balance; }
+    .hero-frase { max-width: 16.15em; text-wrap: balance; }
     .hero-acoes { flex-direction: column; align-items: stretch; width: min(100%, 300px); }
   }
 
