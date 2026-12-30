@@ -331,7 +331,7 @@
   body:not(.do-diagnostico) .recepcao h1 { margin: 0; font-size: clamp(20px, 2.4vw, 34px); line-height: 1.1; }
   
   .do-diagnostico main.g-publico { padding-top: 14px; }
-  .do-diagnostico .g-publico a.voltar:not(.btn) { display: none; }
+  .do-diagnostico:not(.pedindo) .g-publico a.voltar:not(.btn) { margin-bottom: 12px; }
   .do-diagnostico .recepcao { cursor: default; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; min-height: 0; margin-top: 0; padding: 18px; }
   .do-diagnostico :is(.palco-faixa, .montar) { display: none; }
   .do-diagnostico .palco-texto { padding: 0; text-align: center; }
@@ -690,6 +690,7 @@
   </section>
 </main>
 <main class="wrap g-publico" id="plano" hidden>
+ <a class="voltar" href="../index.html#lugar"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i>Voltar ao site</a>
  <section class="recepcao" aria-labelledby="titulo-plano">
   <i class="canto"></i><i class="canto"></i><i class="canto"></i><i class="canto"></i>
   <div class="palco-faixa"></div>
